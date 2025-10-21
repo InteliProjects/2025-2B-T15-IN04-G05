@@ -75,28 +75,21 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 ##### Forças:
 
-- **Grande domínio no mercado de furgões:** tendo o modelo “Renault Master” como protagonista neste mercado, sendo líder de vendas em 4 anos consecutivos. 
+- **Grande domínio no mercado de furgões:** tendo o modelo “Renault Master” como protagonista neste mercado, sendo líder de vendas em 4 anos consecutivos. [1]
 
-Fonte:https://www.imprensa.renault.com.br/release/item/pelo-quarto-ano-consecutivo-renault-master-furgao-e-vencedor-do-premio-lotus-campeao-de-vendas-2025
-
-- **Grande destaque na área de carros de entrada:** a Renault mantém uma posição de destaque, figurando consistentemente entre os modelos mais vendidos e competindo pelo pódio com o Fiat Mobi. Em 2024, o Fiat Mobi alcançou 67.391 unidades vendidas, enquanto o Renault Kwid registrou 57.068 unidades no mesmo período. 
-
-Fonte: https://www.webmotors.com.br/wm1/noticias/carros-mais-vendidos-brasil-2024
+- **Grande destaque na área de carros de entrada:** a Renault mantém uma posição de destaque, figurando consistentemente entre os modelos mais vendidos e competindo pelo pódio com o Fiat Mobi. Em 2024, o Fiat Mobi alcançou 67.391 unidades vendidas, enquanto o Renault Kwid registrou 57.068 unidades no mesmo período. [2]
 
 - **Serviços de qualidade e confiáveis:** A Renault é conhecida por reparos de baixo custo e dedicação à satisfação do cliente. Sua confiabilidade constrói lealdade à marca e demonstra excelência operacional.
 
 - **Compromisso com a sustentabilidade:** O compromisso da Renault com a sustentabilidade é evidente em seus processos de produção ecológicos e em seus produtos, evidenciando uma marca que reconhece a responsabilidade ambiental.
-**Serviços financeiros como fonte adicional de receita:** Além da produção, a Renault oferece serviços financeiros, resultando em fontes de receita diversificadas e maior estabilidade financeira.
+
+- **Serviços financeiros como fonte adicional de receita:** Além da produção, a Renault oferece serviços financeiros, resultando em fontes de receita diversificadas e maior estabilidade financeira.
   
 ##### Fraquezas:
 
-- **Não compete frente a frente com os modelos de carros mais vendidos no Brasil:** A Renault não figura entre as três marcas mais vendidas no segmento de SUVs — o principal e mais competitivo do mercado automotivo brasileiro. Apesar de o Brasil representar um mercado estratégico para a montadora, a empresa ainda perde espaço para modelos líderes como o Volkswagen T-Cross, Toyota Corolla Cross, Hyundai Creta, Honda HR-V e Chevrolet Tracker, que concentram grande parte das vendas nacionais nesse segmento.
+- **Não compete frente a frente com os modelos de carros mais vendidos no Brasil:** A Renault não figura entre as três marcas mais vendidas no segmento de SUVs — o principal e mais competitivo do mercado automotivo brasileiro. Apesar de o Brasil representar um mercado estratégico para a montadora, a empresa ainda perde espaço para modelos líderes como o Volkswagen T-Cross, Toyota Corolla Cross, Hyundai Creta, Honda HR-V e Chevrolet Tracker, que concentram grande parte das vendas nacionais nesse segmento. [3]
 
-Fonte: https://motorshow.com.br/quais-sao-os-suvs-mais-vendidos-do-brasil-veja-ranking
-
-- **Presença fraca ou nula de produtos premium:** No mercado brasileiro, a Renault concentra seus esforços em modelos de entrada e utilitários, não oferecendo produtos premium ou esportivos de alto desempenho. A marca não disponibiliza no país modelos da Alpine, sua divisão esportiva de alto padrão, como o Alpine A110, que é vendido em mercados internacionais. Além disso, não há presença de modelos da linha Renault Sport (R.S.) no Brasil desde a descontinuação dessa linha em 2021, quando a marca transferiu sua divisão esportiva para a Alpine. 
-
-Fonte: https://autopapo.com.br/curta/renault-acaba-com-modelos-r-s-divisao-esportiva-sera-alpine
+- **Presença fraca ou nula de produtos premium:** No mercado brasileiro, a Renault concentra seus esforços em modelos de entrada e utilitários, não oferecendo produtos premium ou esportivos de alto desempenho. A marca não disponibiliza no país modelos da Alpine, sua divisão esportiva de alto padrão, como o Alpine A110, que é vendido em mercados internacionais. Além disso, não há presença de modelos da linha Renault Sport (R.S.) no Brasil desde a descontinuação dessa linha em 2021, quando a marca transferiu sua divisão esportiva para a Alpine. [4]
 
 - **Carros chaves para a marca com tecnologia abaixo de seus concorrentes:** Os modelos Renault Logan e Sandero, mesmo com atualizações anuais, oferecem tecnologias inferiores em relação a concorrentes como Hyundai HB20, Chevrolet Onix e Toyota Corolla, especialmente em central multimídia, conectividade e assistências ao motorista.
 Questões de qualidade percebida: Os carros da Renault têm sido criticados por sua qualidade e confiabilidade em vários mercados, colocando a marca em desvantagem frente a concorrentes mais confiáveis. Problemas consistentes de qualidade podem prejudicar o valor da marca e afastar clientes.
@@ -105,25 +98,43 @@ Questões de qualidade percebida: Os carros da Renault têm sido criticados por 
 
 ##### Ameaças:
 
-- **Mudança da visão do consumidor sobre os produtos:** Com o aumento da valorização de tecnologia, conectividade e design em relação ao preço, modelos populares como o Renault Kwid podem ter uma queda significativa nas vendas. O Kwid, apesar de acessível, apresenta limitações em recursos tecnológicos, conforto e durabilidade, o que pode torná-lo menos atraente para consumidores que priorizam inovação e qualidade. 
+- **Mudança da visão do consumidor sobre os produtos:** Com o aumento da valorização de tecnologia, conectividade e design em relação ao preço, modelos populares como o Renault Kwid podem ter uma queda significativa nas vendas. O Kwid, apesar de acessível, apresenta limitações em recursos tecnológicos, conforto e durabilidade, o que pode torná-lo menos atraente para consumidores que priorizam inovação e qualidade. [5]
 
-Fonte: https://infocar.com.br/blog/perspectivas-do-mercado-automatico-em-2025/
+- **Falta de relevância no mercado elétrico:** Apesar da parceria estratégica com a Geely, a Renault ainda não se consolidou como uma opção relevante para os consumidores brasileiros no segmento de veículos elétricos. A concorrência de marcas como BYD, JAC Motors e Volkswagen já domina grande parte do mercado, o que representa um desafio significativo para a expansão da Renault neste setor. [6]
 
-- **Falta de relevância no mercado elétrico:** Apesar da parceria estratégica com a Geely, a Renault ainda não se consolidou como uma opção relevante para os consumidores brasileiros no segmento de veículos elétricos. A concorrência de marcas como BYD, JAC Motors e Volkswagen já domina grande parte do mercado, o que representa um desafio significativo para a expansão da Renault neste setor. 
-
-Fonte: https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+- **Concorrentes mais atualizados conquistem a preferência do público:** No mercado brasileiro, marcas que investem em tecnologia, design e conectividade têm ganhado destaque frente à Renault. Modelos como o Fiat Argo, Hyundai HB20, Chevrolet Onix e os elétricos da BYD oferecem maior modernidade e inovação, tornando-se mais atraentes ao consumidor. Essa diferença tecnológica tem reduzido a preferência pelo Kwid e outros modelos da Renault, que carecem de atualizações para competir em um mercado cada vez mais exigente.
 
 ##### Oportunidades:
 
-- **Crescer no mercado elétrico juntamente com a Geely:** Com um mercado em ascensão, essa parceria pode ser responsável por alavancar a montadora no cenário nacional no ramo de elétricos, podendo ser referencia futuramente.
+- **Crescer no mercado elétrico juntamente com a Geely:** Com um mercado em ascensão, essa parceria pode ser responsável por alavancar a montadora no cenário nacional no ramo de elétricos, podendo ser referencia futuramente. [7] e [8]
 
-Fonte:https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17, https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil e https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil
 
-- **Novos carros com bastante tecnologia no setor de SUVs:** Com o mercado dominante sendo SUVs e com a Boreal sendo seu novo lançamento, a Renault tem total porte financeiro e tecnológico para ser referência no mercado. Fonte: https://mundodoautomovelparapcd.com.br/suv-boreal-e-aposta-da-renault-em-segmento-muito-disputado/
+- **Novos carros com bastante tecnologia no setor de SUVs:** Com o mercado dominante sendo SUVs e com a Boreal sendo seu novo lançamento, a Renault tem total porte financeiro e tecnológico para ser referência no mercado. 
 
-- **Práticas Sustentáveis:**A Renault pode se destacar ao adotar processos de produção mais ecológicos e práticas alinhadas à economia circular, acompanhando as tendências de consumidores e legislações que valorizam a sustentabilidade. Com isso, a marca reforça sua imagem ambientalmente responsável e conquista um público cada vez mais atento às causas ambientais.
+- **Práticas Sustentáveis:** A Renault pode se destacar ao adotar processos de produção mais ecológicos e práticas alinhadas à economia circular, acompanhando as tendências de consumidores e legislações que valorizam a sustentabilidade. Com isso, a marca reforça sua imagem ambientalmente responsável e conquista um público cada vez mais atento às causas ambientais.
 
-- **Pesquisa e desenvolvimento em tecnologias de bateria:**As baterias são o coração dos veículos elétricos. Avanços nessa área podem reduzir custos e elevar o desempenho dos carros. A Renault pode investir em P&D para desenvolver baterias com maior autonomia, tempos de recarga menores e menor impacto ambiental.
+- **Pesquisa e desenvolvimento em tecnologias de bateria:** As baterias são o coração dos veículos elétricos. Avanços nessa área podem reduzir custos e elevar o desempenho dos carros. A Renault pode investir em P&D para desenvolver baterias com maior autonomia, tempos de recarga menores e menor impacto ambiental.
+
+
+Bibliografia da análise SWOT:
+
+[1] = https://www.imprensa.renault.com.br/release/item/pelo-quarto-ano-consecutivo-renault-master-furgao-e-vencedor-do-premio-lotus-campeao-de-vendas-2025
+
+[2] = https://www.webmotors.com.br/wm1/noticias/carros-mais-vendidos-brasil-2024
+
+[3] = https://motorshow.com.br/quais-sao-os-suvs-mais-vendidos-do-brasil-veja-ranking
+
+[4] = https://autopapo.com.br/curta/renault-acaba-com-modelos-r-s-divisao-esportiva-sera-alpine
+
+[5] = https://infocar.com.br/blog/perspectivas-do-mercado-automatico-em-2025/
+
+[6] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[7] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[8] = https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil 
+
+[9] = https://mundodoautomovelparapcd.com.br/suv-boreal-e-aposta-da-renault-em-segmento-muito-disputado/
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
