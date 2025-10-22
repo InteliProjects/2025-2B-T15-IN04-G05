@@ -78,11 +78,70 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+A matriz de risco é uma ferramenta que ajuda a identificar e analisar possíveis desafios que podem impactar o progresso e a finalização de um projeto, além de apontar oportunidades para expandir seu escopo. Com uma organização em linhas e colunas que conecta a probabilidade e o impacto, essa matriz mensura e categoriza riscos e oportunidades, tornando-os mais claros e, por consequência, mais fáceis de serem gerenciados. Isso possibilita a elaboração de estratégias específicas para reduzir riscos e aproveitar oportunidades (Napoleão, 2020).
+
+A conexão entre efeito e probabilidade é fundamental, uma vez que risco é igual a efeito multiplicado por probabilidade. Desta forma, a matriz passa a ser uma ferramenta estratégica que permite a alocação mais eficiente de recursos, salvaguardando o projeto contra eventuais falhas e assegurando que suas virtudes sejam potencializadas.
+
+Com base nessa abordagem, a seguir estão os principais riscos e oportunidades ligados ao projeto de um modelo preditivo voltado para o suporte ao rendimento acadêmico, além de propostas de ações para reduzir ou tirar proveito dessas situações. A figura abaixo mostra de maneira clara e detalhada junto do texto.
+
+<p align="center">Figura 4 - Matriz de Riscos</p>
+
+<p align="center"><img src="..\assets\matrix-risk.png" alt="Matriz de Riscos"/></p>
+
+<p align="center">Fonte: Material produzido pelos autores (2025).</p>
+
+### AMEAÇAS
+
+#### Falta de Conhecimento
+- Impacto: Muito Alto — A insuficiência de domínio técnico pode comprometer diretamente a implementação e os resultados esperados.
+- Frequência: 70% — Alta probabilidade de ocorrência, especialmente nas fases iniciais de desenvolvimento.
+- Plano de Ação: Promover capacitação contínua e compartilhamento de conhecimento entre os membros da equipe.
+
+#### Falhas na Integração
+- Impacto: Muito Alto — Erros de integração entre componentes podem gerar falhas no funcionamento global do sistema.
+- Frequência: 50% — Moderada, podendo ocorrer durante ajustes entre módulos de hardware e software.
+- Plano de Ação: Testar cada integração em etapas controladas, com simulações e revisões de código.
+
+#### Falhas Graves do Circuito
+- Impacto: Moderado — Podem causar interrupções temporárias, mas são passíveis de correção técnica.
+- Frequência: 50% — Média, considerando os testes e ajustes necessários ao longo da prototipagem.
+- Plano de Ação: Implementar revisões preventivas e utilizar componentes de qualidade comprovada, além da aplicação com .
+
+#### Peças com Defeito
+- Impacto: Alto — Compromete a eficiência e a confiabilidade do sistema.
+- Frequência: 30% — Baixa, tendo em vista o ambiente controlado e a facíl reposição da maioria dos componentes.
+- Plano de Ação: Realizar testes prévios de todos os componentes.
+
+#### Mudança nos Dados Finais
+- Impacto: Baixo — Pode afetar pequenas calibrações, mas não inviabiliza o funcionamento geral.
+- Frequência: 30% — Ocorrência pontual, geralmente em ajustes de software.
+- Plano de Ação: Estabelecer controle de versões e validar resultados após cada alteração.
+
+### OPORTUNIDADES
+
+#### Automatizar a Detecção de Ruídos
+- Impacto: Muito Alto — Representa o principal ganho tecnológico do projeto, com potencial de reduzir tempo de resposta e aumentar a precisão da análise.
+- Frequência: 90% — Alta, considerando o foco central da aplicação e sua viabilidade técnica.
+- Ação Estratégica: Investir em testes de calibração e otimização dos algoritmos para aprimorar o desempenho da automação.
+
+#### Melhorar a Segurança dos Dados
+- Impacto: Muito Alto — Garante maior confiabilidade do sistema e protege as informações coletadas.
+- Frequência: 50% — Média, com grande potencial de aprimoramento durante as fases de integração.
+- Ação Estratégica: Adotar protocolos de segurança digital e armazenar dados em ambientes protegidos.
+
+#### Novos Aprendizados Impacto: 
+- Alto — Proporciona crescimento técnico e metodológico para a equipe envolvida.
+- Frequência: 70% — Probabilidade alta, decorrente da prática e resolução de problemas reais.
+- Ação Estratégica: Registrar aprendizados e disseminar boas práticas entre os membros da equipe.
+
+#### Encontrar Novas Vibrações Problemáticas 
+- Impacto: Muito Alto — Permite expandir a capacidade do sistema de detecção para identificar padrões de vibração ainda não catalogados, contribuindo para a melhoria contínua do desempenho do equipamento.
+- Frequência: 70% — Alta probabilidade, considerando a natureza experimental e exploratória do projeto.
+- Ação Estratégica: Coletar e analisar novas amostras de dados vibracionais, integrando-as ao modelo para aumentar sua precisão e abrangência.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
@@ -288,3 +347,4 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 [1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
+[2] NAPOLEÃO, Bianca Minetto. Matriz de Riscos (Matriz de Probabilidade e Impacto). [S. l.], 26 jun. 2019. Disponível em: [https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/](https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/). Acesso em: 15 ago. 2025.
