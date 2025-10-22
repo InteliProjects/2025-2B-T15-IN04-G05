@@ -79,7 +79,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 - **Grande destaque na área de carros de entrada:** a Renault mantém uma posição de destaque, figurando consistentemente entre os modelos mais vendidos e competindo pelo pódio com o Fiat Mobi. Em 2024, o Fiat Mobi alcançou 67.391 unidades vendidas, enquanto o Renault Kwid registrou 57.068 unidades no mesmo período. [2]
 
-- **Serviços de qualidade e confiáveis:** A Renault é conhecida por reparos de baixo custo e dedicação à satisfação do cliente. Sua confiabilidade constrói lealdade à marca e demonstra excelência operacional.
+- **Reparos de qualidade, baratos e confiáveis:** A Renault é conhecida por reparos de baixo custo e revisões que não custam muito ao bolso de seus clientes. Sua confiabilidade constrói lealdade à marca e demonstra excelência operacional.
 
 - **Compromisso com a sustentabilidade:** O compromisso da Renault com a sustentabilidade é evidente em seus processos de produção ecológicos e em seus produtos, evidenciando uma marca que reconhece a responsabilidade ambiental.
 
@@ -100,9 +100,9 @@ Questões de qualidade percebida: Os carros da Renault têm sido criticados por 
 
 - **Mudança da visão do consumidor sobre os produtos:** Com o aumento da valorização de tecnologia, conectividade e design em relação ao preço, modelos populares como o Renault Kwid podem ter uma queda significativa nas vendas. O Kwid, apesar de acessível, apresenta limitações em recursos tecnológicos, conforto e durabilidade, o que pode torná-lo menos atraente para consumidores que priorizam inovação e qualidade. [5]
 
-- **Falta de relevância no mercado elétrico:** Apesar da parceria estratégica com a Geely, a Renault ainda não se consolidou como uma opção relevante para os consumidores brasileiros no segmento de veículos elétricos. A concorrência de marcas como BYD, JAC Motors e Volkswagen já domina grande parte do mercado, o que representa um desafio significativo para a expansão da Renault neste setor. [6]
+- **Baixa relevância no mercado elétrico:** Apesar da parceria estratégica com a Geely, a Renault ainda não se consolidou como uma opção relevante para os consumidores brasileiros no segmento de veículos elétricos. A concorrência de marcas como BYD, JAC Motors e Volkswagen já domina grande parte do mercado, o que representa um desafio significativo para a expansão da Renault neste setor. [6]
 
-- **Concorrentes mais atualizados conquistem a preferência do público:** No mercado brasileiro, marcas que investem em tecnologia, design e conectividade têm ganhado destaque frente à Renault. Modelos como o Fiat Argo, Hyundai HB20, Chevrolet Onix e os elétricos da BYD oferecem maior modernidade e inovação, tornando-se mais atraentes ao consumidor. Essa diferença tecnológica tem reduzido a preferência pelo Kwid e outros modelos da Renault, que carecem de atualizações para competir em um mercado cada vez mais exigente.
+- **Concorrência mais atualizada conquiste a preferência do público:** No mercado brasileiro, marcas que investem em tecnologia, design e conectividade têm ganhado destaque frente à Renault. Modelos como o Fiat Argo, Hyundai HB20, Chevrolet Onix e os elétricos da BYD oferecem maior modernidade e inovação, tornando-se mais atraentes ao consumidor. Essa diferença tecnológica tem reduzido a preferência pelo Kwid e outros modelos da Renault, que carecem de atualizações para competir em um mercado cada vez mais exigente.
 
 ##### Oportunidades:
 
