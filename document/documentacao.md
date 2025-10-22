@@ -86,7 +86,7 @@ Com base nessa abordagem, a seguir estão os principais riscos e oportunidades l
 
 <p align="center"><img src="..\assets\matrix-risk.png" alt="Matriz de Riscos"/></p>
 
-<p align="center">Fonte: material produzido pelos autores (2025).</p>
+<p align="center">Fonte: Material produzido pelos autores (2025).</p>
 
 ### AMEAÇAS
 
@@ -345,3 +345,4 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 [1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
+[2] NAPOLEÃO, Bianca Minetto. Matriz de Riscos (Matriz de Probabilidade e Impacto). [S. l.], 26 jun. 2019. Disponível em: [https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/](https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/). Acesso em: 15 ago. 2025.
