@@ -30,7 +30,28 @@ O problema enfrentado pela Renault está relacionado à necessidade de aprimorar
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+### Objetivo Geral
+&emsp;O principal objetivo do parceiro de negócios, **Renault**, é **aperfeiçoar o processo de análise e validação de ruídos do tipo Squeak and Rattle** em veículos automotivos, garantindo **maior precisão, consistência e agilidade** nas avaliações realizadas durante o desenvolvimento de novos modelos e componentes.  
+
+&emsp;Para contribuir com esse propósito, a equipe **LogBait** foi designada a **desenvolver um protótipo de solução IoT voltado à aquisição e armazenamento de dados experimentais**, possibilitando a criação de uma **base de dados padronizada e confiável**. Essa base servirá como **fundamento técnico para futuras análises e simulações**, apoiando o avanço dos métodos de avaliação de Squeak and Rattle dentro da Renault.  
+
+---
+
+### Objetivos Específicos
+- **Projetar e validar um sistema de aquisição de dados**, capaz de registrar sinais de aceleração e força gerados por sensores durante ensaios físicos em pistas de teste.  
+- **Consolidar os dados coletados em um banco de dados estruturado**, permitindo consultas, comparações e análises posteriores.  
+
+- **Padronizar a metodologia de coleta e armazenamento de informações**, garantindo rastreabilidade, integridade e consistência nos resultados obtidos.  
+
+- **Gerar um conjunto inicial de dados experimentais**, que possa ser utilizado como referência para calibração e aprimoramento dos modelos de simulação de *Squeak and Rattle*.  
+
+- **Fortalecer a colaboração entre a Renault e a equipe acadêmica**, promovendo a aplicação prática do conhecimento em engenharia e o desenvolvimento conjunto de soluções inovadoras.  
+
+- **Estabelecer as bases para futuras aplicações de inteligência artificial e análise automatizada**, visando otimizar o diagnóstico e a prevenção de ruídos estruturais em veículos.  
+
+- **Contribuir para práticas mais sustentáveis e eficientes**, reduzindo a dependência de testes físicos extensivos e otimizando o uso de recursos experimentais.  
+
+
 
 ## 1.2 Proposta da solução
 
