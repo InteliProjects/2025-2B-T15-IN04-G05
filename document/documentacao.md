@@ -124,7 +124,7 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 <sub>Persona Carlos - Cliente Final.</sub>
 <br>
 <br>
-<img src="./outros/persona-1.jpg">
+<img src="./assets/persona-1.jpg">
 <br>
 <br>
 <sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
@@ -138,7 +138,20 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 <sub>Persona Juliana - Piloto de Testes.</sub>
 <br>
 <br>
-<img src="./outros/persona-2.jpg">
+<img src="./assets/persona-2.jpg">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+<br>
+<div align="center" width="100%">
+
+<sub>Persona 3.</sub>
+<br>
+<br>
+<img src="./assets/persona-3.jpg">
 <br>
 <br>
 <sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
