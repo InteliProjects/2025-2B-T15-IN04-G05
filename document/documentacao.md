@@ -76,7 +76,19 @@ O Canvas de Proposta de Valor é uma ferramenta estratégica que auxilia na cria
 Dessa forma, utilizaremos o Canvas em nosso projeto para alinhar nossa solução com as necessidades de nosso parceiro de negócios, e para isso iremos identificaremos suas dores (pains), seus ganhos (gains) e as tarefas do cliente (customer jobs). Em seguida, definiremos nossa solução com base nos seguintes elementos: analgésicos (pain relievers), criadores de ganhos (gain creators) e, por fim, produtos e serviços (products & services).
 Pensando nos consumidores, os analgésicos representam como a solução aliviará suas dores, enquanto os criadores de ganhos são aspectos da solução capazes de entregar valor. Por fim, em produtos e serviços, são apresentados os principais entregáveis, ou seja, a solução proposta de forma concisa.
 
+<br>
+<div align="center" width="100%">
 
+<sub>Canvas Proposta de Valor.</sub>
+<br>
+<br>
+<img src="./outros/canvas_proposta.png">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+<br>
 ### 1. Dores:
 
 As dores dos clientes são os problemas que impactam suas atividades. São esses fatores que motivam a busca por uma solução.
