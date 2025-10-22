@@ -24,7 +24,9 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+A Renault do Brasil é uma das principais montadoras automotivas do país, integrante do Grupo Renault, com sede no Complexo Ayrton Senna, em São José dos Pinhais (PR). Reconhecida pela inovação e pela busca contínua por qualidade, a empresa investe fortemente em pesquisa e desenvolvimento para aprimorar seus processos de engenharia e testes veiculares.
+
+O problema enfrentado pela Renault está relacionado à necessidade de aprimorar as análises do tipo e-line, que exigem um sinal de entrada baseado em deslocamento, tempo e força. A ausência de um padrão genérico de excitação limita a precisão das medições de Squeak and Rattle, essenciais para o conforto acústico e a durabilidade dos componentes internos.
 
 ## 1.1 Objetivos
 
