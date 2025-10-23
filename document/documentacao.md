@@ -74,7 +74,71 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._
+O Canvas de Proposta de Valor é uma ferramenta estratégica que auxilia na criação e análise de propostas de valor de produtos ou serviços, alinhando as necessidades dos clientes aos benefícios oferecidos pela empresa. Desenvolvido por Alexander Osterwalder, ele permite mapear de forma visual e estruturada os ganhos, dores e tarefas dos clientes, conectando-os às soluções propostas pela organização, promovendo um entendimento claro de como o produto ou serviço agrega valor. Essa metodologia é amplamente utilizada em processos de inovação e desenvolvimento de negócios, sendo essencial para empresas que buscam se diferenciar no mercado (OSTERWALDER et al., 2014).
+Dessa forma, utilizaremos o Canvas em nosso projeto para alinhar nossa solução com as necessidades de nosso parceiro de negócios, e para isso iremos identificaremos suas dores (pains), seus ganhos (gains) e as tarefas do cliente (customer jobs). Em seguida, definiremos nossa solução com base nos seguintes elementos: analgésicos (pain relievers), criadores de ganhos (gain creators) e, por fim, produtos e serviços (products & services).
+Pensando nos consumidores, os analgésicos representam como a solução aliviará suas dores, enquanto os criadores de ganhos são aspectos da solução capazes de entregar valor. Por fim, em produtos e serviços, são apresentados os principais entregáveis, ou seja, a solução proposta de forma concisa.
+
+<br>
+<div align="center" width="100%">
+
+<sub>Canvas Proposta de Valor.</sub>
+<br>
+<br>
+<img src="./outros/canvas_proposta.png">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+<br>
+### 1. Dores:
+
+As dores dos clientes são os problemas que impactam suas atividades. São esses fatores que motivam a busca por uma solução.
+
+- **Falta de dados históricos para análise de tendências:** a falta desses dados faz com que nosso cliente (Renault) tome decisões às cegas sobre os materiais utilizados nos carros e seus respectivos ruídos.
+-**Dificuldade em padronizar medições entre diferentes pistas e condições:** as variações entre tipos de pista afetam as medições de vibrações e ruídos variam bastante, dificultando comparações consistentes entre testes e comprometendo a confiabilidade das análises.
+-**Testes físicos caros, demorados e com alta variabilidade:** o processo atual exige muitos recursos, tempo e pessoal especializado, além de gerar resultados que podem variar conforme as condições do ambiente, o que atrasa o desenvolvimento e encarece o processo de validação dos veículos.
+
+### 2. Ganhos:
+
+Aqui são descritos os benefícios que os clientes obterão caso consigam a solução correta. Para essa seção do Canvas de Proposta de Valor, consideram-se os desejos do cliente, ou seja, o cenário ideal.
+
+-**Maior precisão e rastreabilidade nas análises de Squeak & Rattle:** os dados coletados pelo sistema IoT permitirão análises mais detalhadas e consistentes, garantindo maior confiança nas decisões técnicas da Renault.
+-**Otimização de recursos e tempo de engenharia:** a automação da coleta e transmissão de dados reduz a necessidade de testes repetitivos e libera a equipe para focar em atividades de maior valor agregado.
+-**Melhoria contínua da qualidade e conforto veicular:** com a obtenção de dados precisos sobre vibração e ruído, torna-se possível identificar e corrigir as causas de desconforto acústico e estrutural ainda nas fases iniciais de desenvolvimento. Isso garante veículos mais silenciosos, confortáveis e alinhados aos padrões de qualidade da Renault, fortalecendo a satisfação e confiança dos consumidores.
+
+### 3. Tarefas do consumidor:
+
+Essa seção do Canvas de Proposta de Valor busca compreender as tarefas que o cliente deseja realizar. Isso ajuda a deixar claro que tipo de solução precisa ser obtida.
+
+-**Coletar dados de vibrações em diferentes tipos de pista:** o cliente precisa de um sistema que registre com precisão os dados de aceleração e força sob diversas condições de rodagem.
+-**Reduzir tempo e custo de testes físicos:**a Renault busca uma maneira de otimizar os ensaios, reduzindo o uso de pistas físicas e equipamentos caros, sem perder qualidade nas medições.
+-**Melhorar a qualidade e conforto acústico dos veículos:** ao entender melhor as causas de ruídos e vibrações, é possível desenvolver veículos mais silenciosos, confortáveis e competitivos.
+
+### 4. Analgésicos:
+
+Os analgésicos descrevem como o produto aliviará as dores do cliente. propõe soluções que minimizem ou eliminem os problemas propostas na análise feita anteriormente.
+
+-**Coleta automática de dados de vibração e aceleração:** elimina a necessidade de monitoramento manual e reduz erros humanos durante os testes.
+-**Geração de relatórios automatizados com indicadores:** proporciona uma análise imediata e padronizada, facilitando a interpretação e comparação dos resultados entre diferentes testes.
+-**Redução da dependência de testes físicos:** ao fornecer dados confiáveis e reproduzíveis, o sistema reduz a necessidade de ensaios longos e repetitivos em pista, economizando tempo e recursos.
+
+### 5. Criadores de ganho:
+
+Aqui são descritas as funcionalidades capazes de gerar valor, superando as expectativas do cliente.
+
+-**Identificação de padrões de vibração e áreas de desgaste:** o sistema permite detectar comportamentos anômalos nos veículos, indicando regiões com possíveis falhas ou desgaste precoce.
+-**Suporte à expansão futura com IA e algoritmos de classificação:** possibilita a evolução da solução para análises preditivas e automação inteligente, agregando valor tecnológico à Renault.
+-**Sistema embarcado com comunicação IoT integrada:** garante conectividade constante e envio rápido dos dados coletados para a plataforma, facilitando a análise remota e a integração com outras ferramentas.
+
+### 6. Produtos e Serviços:
+
+Nesta seção, com base nas dores, desejos e tarefas do cliente, propõe-se a solução final, que visa resolver os problemas identificados.
+
+-**Módulo de hardware embarcado:** conjunto de sensores piezoelétricos e acelerômetros conectados a um microcontrolador capaz de coletar e enviar dados em tempo real.
+-**Relatórios técnicos e comparativos automáticos:** ferramenta de análise que organiza os dados coletados e apresenta indicadores de vibração e desgaste.
+-**API MQTT para integração com sistema:** protocolo de comunicação que permite enviar os dados diretamente para plataformas de armazenamento e visualização, garantindo interoperabilidade e escalabilidade.
+
 
 ### 3.1.5. Matriz de Riscos (sprint 1)
 
@@ -347,4 +411,6 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 [1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
-[2] NAPOLEÃO, Bianca Minetto. Matriz de Riscos (Matriz de Probabilidade e Impacto). [S. l.], 26 jun. 2019. Disponível em: [https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/](https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/). Acesso em: 15 ago. 2025.
+
+[2] OSTERWALDER, Alexander; PIGNEUR, Yves; BERNARDA, Greg; SMITH, Alan.
+Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
