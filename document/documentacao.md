@@ -116,7 +116,15 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 ### 3.2.1. Personas
 
-&nbsp;&nbsp;&nbsp;&nbsp;O projeto de Desenvolvimento de Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle em Veículos automotivos, realizado em parceria com a Renault do Brasil, visa otimizar a identificação e análise de ruídos indesejados em veículos. Atualmente, esse processo pode ser demorado e consumir muitos recursos, afetando a eficiência dos testes e a percepção de qualidade dos automóveis. A ausência de dados padronizados e a subjetividade na avaliação dos ruídos são desafios que dificultam a tomada de decisões e o aprimoramento contínuo dos produtos.
+&emsp; No desenvolvimento de produtos e serviços — especialmente em projetos de tecnologia, engenharia e experiência do usuário — o uso de **personas** é uma prática amplamente adotada para orientar decisões de design e desenvolvimento. Uma persona é uma representação fictícia, porém plausível, de um usuário-alvo, construída a partir de dados qualitativos e quantitativos sobre seus comportamentos, necessidades, motivações e objetivos. Essa abordagem ajuda as equipes a manterem o foco nas expectativas reais do público, reduzindo suposições e alinhando o projeto às demandas concretas.  
+
+&emsp; De acordo com **Cooper et al. (2014)**, personas funcionam como arquétipos que sintetizam as principais características de determinados segmentos de usuários, permitindo que designers, engenheiros e desenvolvedores fundamentem suas escolhas em evidências, e não em opiniões subjetivas. Quando aplicadas em documentos técnicos e estratégicos, elas garantem que o produto final seja relevante, funcional e verdadeiramente centrado no usuário. 
+
+&emsp; O projeto tem como objetivo o desenvolvimento de um **protótipo IoT** capaz de coletar dados de **aceleração (A × t)** e **força (F × t)** a partir de sensores piezoelétricos e acelerômetros instalados em veículos durante ensaios de pista. Esses dados serão transmitidos via protocolo **MQTT** para uma **plataforma as a service**, gerando uma **base de dados padronizada e acessível** para futuras análises de ruídos do tipo *Squeak and Rattle*.  
+
+&emsp; Para garantir que a solução atenda às reais necessidades dos envolvidos no processo, foram elaboradas três **personas representativas dos principais perfis impactados pelo sistema**. Cada uma foi definida com base em na compreensão das responsabilidades técnicas dentro do contexto Renault. 
+
+&emsp; Segue abaixo as 3 personas desenvolvidas:
 
 <br>
 <div align="center" width="100%">
@@ -158,9 +166,20 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 </div>
 
+&emsp; A partir da criação das três personas e da análise do impacto da solução proposta, foi possível compreender de forma mais clara como diferentes perfis dentro da Renault são afetados pelos problemas relacionados aos ruídos do tipo *Squeak and Rattle*, bem como identificar como a aplicação IoT pode melhorar seus processos e experiências.
+
+&emsp; Primeiro, **Carlos Henrique Oliveira** representa o **cliente final**, que vivencia diretamente os efeitos da qualidade percebida nos veículos Renault. Ele é impactado pela solução de forma indireta, uma vez que o aprimoramento dos testes e a criação do banco de dados contribuem para carros mais silenciosos, confortáveis e confiáveis.
+
+&emsp; Em seguida, **Juliana Martins da Silva**, **piloto de testes**, é a persona **secundária**, sendo uma das principais usuárias do sistema IoT. Ela utiliza sensores piezoelétricos e acelerômetros para coletar dados durante os testes, enviando essas informações para o banco de dados que servirá de base para as análises e melhorias no processo de validação dos veículos.
+
+&emsp; Por fim, **Rafael Moreira Alves** , **engenheiro de produção**, é a persona **terciária**. Ele utiliza os dados estruturados e consolidados no banco para ajustar parâmetros de montagem, reduzir falhas e melhorar a eficiência da linha de produção. Dessa forma, o sistema desenvolvido contribui para a integração entre testes e manufatura, fortalecendo o controle de qualidade e a tomada de decisões baseada em dados.
+
+&emsp; Essa análise conjunta das personas permite compreender como a solução impacta diferentes níveis do processo — desde os testes em pista até a percepção final do cliente — tornando o desenvolvimento do sistema mais direcionado, eficiente e alinhado às necessidades reais da Renault.
+
+
 <br>
 
-&nbsp;&nbsp;&nbsp;Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
+&emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
 
