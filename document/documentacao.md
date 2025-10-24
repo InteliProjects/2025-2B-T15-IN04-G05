@@ -54,7 +54,34 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 _O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
 <br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+
+### 3.1.1.2
+## 5 Forças de Porter
+
+ &nbsp; &nbsp; &nbsp; &nbsp;Segundo o livro "Entendendo Michael Porter", escrito por Magretta (2019) e que destrincha a teoria de Michael Porter, o modelo de 5 forças de Porter consiste em um framework de análise de um setor de mercado que contém os seguintes itens: rivalidade entre concorrentes, poder de barganha dos clientes, poder de barganha dos fornecedores, ameaça de novos entrantes e ameaças de produtos substitutos. Além disso, ele explicita o nível de competitividade nele, fornecendo um panorama setorial significativo.
+Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é necessário uma modelagem das 5 forças de Porter nesse contexto,  a figura a seguir mostra essa modelagem de forma resumida e logo após uma explicação mais aprofundada e como se aplica ao projeto.
+<br>
+<p align = "center" > Figura 2 - 5 Forças de Porter </p>
+<div align = "center">
+<img src="../assets/5-forcas-de-porter.png">
+</div>
+<p align="center"> Fonte: https://blognagarage.com.br</p>
+
+#### Rivalidade entre concorrentes: <br>
+&nbsp; &nbsp; &nbsp; &nbsp;A Renault opera em um dos setores mais competitivos do mundo, a qual acaba enfrentando intensa rivalidade de diversos concorrentes globais, entre eles, a líder de mercado europeu Volkswagen, a Toyota, FIAT, Ford, GM e até empresas de carros elétricos como a BYD, GWM e Caoa Chery. Ademais, a intensidade da rivalidade é evidenciada pela guerra de preços, onde a concorrência força uma redução estratégica de preços em todo o setor. Além da inovação tecnológica acelerada, onde a corrida pela eletrificação intensificou a competição.
+
+#### Ameaça de novos entrantes: <br>
+&nbsp; &nbsp; &nbsp; &nbsp;Inicialmente o setor automobilístico apresentava altas barreiras de entrada, mas isso nos últimos anos mudou significativamente, com a entrada de novos players chineses, entre eles marcas como BYD, GWM e Caoa Chery estão expandindo agressivamente no Brasil, com uma política governamental de incentivo a eletrificação facilitando a entrada desses concorrentes, com uma isenção de IPVA em estados como São Paulo e Paraná e redução de impostos de importação (até 2026) como exemplo.
+
+#### Poder de negociação dos Fornecedores:
+&nbsp; &nbsp; &nbsp; &nbsp;A Renault Brasil possui sua operação concentrada no Complexo Industrial Ayrton Senna em São José dos Pinhais, no Paraná, um centro de engenharia com cerca de mil engenheiros e um centro de design. Essa estrutura demonstra uma significativa capacidade de produção própria, mas a empresa ainda depende fortemente de fornecedores externos. Dessa forma, segundo um artigo acadêmico publicado na Revista Econômica de Niterói, evidencia que a Renault Brasil possui cerca de 168 fornecedores, sendo 35 deles, 20% do total classificado como de primeiro nível (aquele que fornece diretamente para sua empresa matéria prima para a produção final), as peças e componentes fornecidos por esses fornecedores correspondem 58% da composição dos veículos produzidos, essa concentração significa que poucos fornecedores controlam parcela significativa do valor agregado, aumentando seu poder de barganha. Entretanto, a transição para veículos eletrificados e híbridos aumenta significativamente a dependência de fornecedores especializados em baterias, eletrônica embarcada e sistemas de propulsão elétrica, isso é evidenciado pela parceria entre a Renault com a Geely, para produção de motores híbridos, exemplificando como a empresa busca garantir acesso a tecnologias escassas, mas também demonstra  a necessidade de compartilhar controle sobre componentes estratégicos.
+
+#### Poder de negociação dos Clientes:
+&nbsp; &nbsp; &nbsp; &nbsp;O poder de barganha dos clientes é de dimensão moderada, a qual varia significativamente entre canais e segmentos. A Renault, que chegou a disputar a quarta colocação no mercado nacional na década de 2010, agora fica em sexto lugar no ranking de vendas de 2025, parte desse declínio está ligado ao segmento de vendas, a medida que, historicamente a empresa dependia muito de vendas diretas (aquelas ligadas diretamente com empresas, locadoras ou órgãos públicos), esses clientes possuem poder de barganha extremamente elevado devido ao volume de compras, podendo negociar descontos significativos, essa dependência garantia volume de vendas, mas espremiam as margens de lucro e afastavam o consumidor final da marca. Outro ponto válido a ser observado é a sensibilidade de preços existente no Brasil, onde o consumidor brasileiro é altamente sensível nesse tópico, especialmente no segmento de entrada onde a Renault sempre teve forte presença com modelos como Kwid, Sandero e Logan. Ademais, para aumentar a diferenciação e reduzir o poder de barganha dos clientes, a empresa investe em tecnologias e serviços, como exemplo o Kardian, eleito o carro do ano de 2025, oferece tecnologia superior em seu segmento.
+
+#### Ameaça de produtos substitutos:
+&nbsp; &nbsp; &nbsp; &nbsp;Primeiramente, é válido pontuar que o mercado brasileiro apresenta diversas alternativas de mobilidade que competem com a necessidade de possuir um veículo individual próprio. Os aplicativos de transporte como Uber e 99 reduziram significativamente a necessidade de possuir um veículo próprio, especialmente em grandes centros urbanos, porém a Renault reconhece essa tendência e oferece seus modelos como Kwid e Sandero especificamente para motoristas de aplicativo. Outrossim, a invasão chinesa é outro aspecto importante a ser levado em consideração, a medida que, na realidade as montadoras chinesas estão se consolidando como produtos substitutos diretos em vários aspectos, transformando radicalmente a dinâmica competitiva do setor, como exemplo, a BYD superou a Renault em vendas nesse ano de 2025, e se consolidou como a oitava fabricante com mais vendas de automóveis no Brasil.
+
 
 ### 3.1.2. Análise SWOT (sprint 1)
 
@@ -409,6 +436,27 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
+CANAL VE. BYD supera Renault e Nissan em vendas no ano de 2025 no Brasil. CanalVE, 08 maio 2025. Disponível em: https://canalve.com.br/byd-supera-renault-e-nissan-em-vendas-no-ano-de-2025-no-brasil/. Acesso em: 24 out. 2025.
+
+GAZETA DO POVO. Comparativo Renault Kwid chama para briga os rivais do degrau acima. Gazeta do Povo, 06 out. 2024. Disponível em: https://www.gazetadopovo.com.br/automoveis/comparativo-renault-kwid-chama-para-briga-os-rivais-do-degrau-acima-0w8hflaoxqhxz120yx2vx1ckd/. Acesso em: 24 out. 2025.
+
+INVESTNEWS. Renault no divã: novos carros, Geely e o desafio de voltar a ser relevante no Brasil. InvestNews, 18 ago. 2025. Disponível em: https://investnews.com.br/negocios/renault-no-diva-novos-carros-geely-e-o-desafio-de-voltar-a-ser-relevante-no-brasil/. Acesso em: 24 out. 2025.
+
+USEBARATAO. Motores em transição: o mercado automotivo brasileiro em 2025. Use Baratao, 05 ago. 2025. Disponível em: https://usebaratao.com.br/motores-em-transicao-o-mercado-automotivo-brasileiro-em-2025/. Acesso em: 24 out. 2025.
+
+RENAULT BRASIL. Renault no Brasil. Renault.com.br, 2025. Disponível em: https://www.renault.com.br/renault-no-brasil.html. Acesso em: 24 out. 2025.
+
+DCF MODELING. Renault SA (RNO.PA): Porter's 5 Forces Analysis. DCF Modeling, 31 dez. 2022. Disponível em: https://dcfmodeling.com/products/rnopa-porters-five-forces-analysis. Acesso em: 24 out. 2025.
+
+IG CARROS. Marcas chinesas Brasil 2025. IG, 15 jan. 2025. Disponível em: https://carros.ig.com.br/2025-01-15/marcas-chinesas-brasil-2025.html. Acesso em: 24 out. 2025.
+
+AUTO ESPORTE. Renault Kardian carro do ano 2025: vencedor categoria. AutoEsporte, 15 nov. 2024. Disponível em: https://autoesporte.globo.com/conteudo-de-marca/carro-do-ano/noticia/2024/11/renault-kardian-carro-do-ano-2025-vencedor-categoria.ghtml. Acesso em: 24 out. 2025.
+
+ESTAPAR. Tendências mobilidade 2025: 5 inovações que estão transformando o setor. Estapar, 2025. Disponível em: https://site.estapar.com.br/blog/tendencias-mobilidade-2025-5-inovacoes-que-estao-transformando-setor. Acesso em: 24 out. 2025.
+
+TORRES, Ricardo Lobato; CARIO, Silvio Antônio Ferraz. A governança da cadeia global de valor na indústria automobilística: um estudo de caso. Revista Econômica de Niterói, v. 14, n. 1, p. 73-91, jun. 2012. Disponível em: https://www.periodicos.uff.br/revistaeconomica/article/viewFile/34841/20097. Acesso em: 24 out. 2025.
+
+MAGRETTA, Joan. Entendendo Michael Porter. Rio de Janeiro: Elsevier, 2019. 312 p.
 
 [1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
 
