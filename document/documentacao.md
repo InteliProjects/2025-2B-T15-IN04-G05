@@ -24,7 +24,9 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+A Renault do Brasil é uma das principais montadoras automotivas do país, integrante do Grupo Renault, com sede no Complexo Ayrton Senna, em São José dos Pinhais (PR). Reconhecida pela inovação e pela busca contínua por qualidade, a empresa investe fortemente em pesquisa e desenvolvimento para aprimorar seus processos de engenharia e testes veiculares.
+
+O problema enfrentado pela Renault está relacionado à necessidade de aprimorar as análises do tipo e-line, que exigem um sinal de entrada baseado em deslocamento, tempo e força. A ausência de um padrão genérico de excitação limita a precisão das medições de Squeak and Rattle, essenciais para o conforto acústico e a durabilidade dos componentes internos.
 
 ## 1.1 Objetivos
 
@@ -72,11 +74,134 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._
+O Canvas de Proposta de Valor é uma ferramenta estratégica que auxilia na criação e análise de propostas de valor de produtos ou serviços, alinhando as necessidades dos clientes aos benefícios oferecidos pela empresa. Desenvolvido por Alexander Osterwalder, ele permite mapear de forma visual e estruturada os ganhos, dores e tarefas dos clientes, conectando-os às soluções propostas pela organização, promovendo um entendimento claro de como o produto ou serviço agrega valor. Essa metodologia é amplamente utilizada em processos de inovação e desenvolvimento de negócios, sendo essencial para empresas que buscam se diferenciar no mercado (OSTERWALDER et al., 2014).
+Dessa forma, utilizaremos o Canvas em nosso projeto para alinhar nossa solução com as necessidades de nosso parceiro de negócios, e para isso iremos identificaremos suas dores (pains), seus ganhos (gains) e as tarefas do cliente (customer jobs). Em seguida, definiremos nossa solução com base nos seguintes elementos: analgésicos (pain relievers), criadores de ganhos (gain creators) e, por fim, produtos e serviços (products & services).
+Pensando nos consumidores, os analgésicos representam como a solução aliviará suas dores, enquanto os criadores de ganhos são aspectos da solução capazes de entregar valor. Por fim, em produtos e serviços, são apresentados os principais entregáveis, ou seja, a solução proposta de forma concisa.
+
+<br>
+<div align="center" width="100%">
+
+<sub>Canvas Proposta de Valor.</sub>
+<br>
+<br>
+<img src="./outros/canvas_proposta.png">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+<br>
+### 1. Dores:
+
+As dores dos clientes são os problemas que impactam suas atividades. São esses fatores que motivam a busca por uma solução.
+
+- **Falta de dados históricos para análise de tendências:** a falta desses dados faz com que nosso cliente (Renault) tome decisões às cegas sobre os materiais utilizados nos carros e seus respectivos ruídos.
+-**Dificuldade em padronizar medições entre diferentes pistas e condições:** as variações entre tipos de pista afetam as medições de vibrações e ruídos variam bastante, dificultando comparações consistentes entre testes e comprometendo a confiabilidade das análises.
+-**Testes físicos caros, demorados e com alta variabilidade:** o processo atual exige muitos recursos, tempo e pessoal especializado, além de gerar resultados que podem variar conforme as condições do ambiente, o que atrasa o desenvolvimento e encarece o processo de validação dos veículos.
+
+### 2. Ganhos:
+
+Aqui são descritos os benefícios que os clientes obterão caso consigam a solução correta. Para essa seção do Canvas de Proposta de Valor, consideram-se os desejos do cliente, ou seja, o cenário ideal.
+
+-**Maior precisão e rastreabilidade nas análises de Squeak & Rattle:** os dados coletados pelo sistema IoT permitirão análises mais detalhadas e consistentes, garantindo maior confiança nas decisões técnicas da Renault.
+-**Otimização de recursos e tempo de engenharia:** a automação da coleta e transmissão de dados reduz a necessidade de testes repetitivos e libera a equipe para focar em atividades de maior valor agregado.
+-**Melhoria contínua da qualidade e conforto veicular:** com a obtenção de dados precisos sobre vibração e ruído, torna-se possível identificar e corrigir as causas de desconforto acústico e estrutural ainda nas fases iniciais de desenvolvimento. Isso garante veículos mais silenciosos, confortáveis e alinhados aos padrões de qualidade da Renault, fortalecendo a satisfação e confiança dos consumidores.
+
+### 3. Tarefas do consumidor:
+
+Essa seção do Canvas de Proposta de Valor busca compreender as tarefas que o cliente deseja realizar. Isso ajuda a deixar claro que tipo de solução precisa ser obtida.
+
+-**Coletar dados de vibrações em diferentes tipos de pista:** o cliente precisa de um sistema que registre com precisão os dados de aceleração e força sob diversas condições de rodagem.
+-**Reduzir tempo e custo de testes físicos:**a Renault busca uma maneira de otimizar os ensaios, reduzindo o uso de pistas físicas e equipamentos caros, sem perder qualidade nas medições.
+-**Melhorar a qualidade e conforto acústico dos veículos:** ao entender melhor as causas de ruídos e vibrações, é possível desenvolver veículos mais silenciosos, confortáveis e competitivos.
+
+### 4. Analgésicos:
+
+Os analgésicos descrevem como o produto aliviará as dores do cliente. propõe soluções que minimizem ou eliminem os problemas propostas na análise feita anteriormente.
+
+-**Coleta automática de dados de vibração e aceleração:** elimina a necessidade de monitoramento manual e reduz erros humanos durante os testes.
+-**Geração de relatórios automatizados com indicadores:** proporciona uma análise imediata e padronizada, facilitando a interpretação e comparação dos resultados entre diferentes testes.
+-**Redução da dependência de testes físicos:** ao fornecer dados confiáveis e reproduzíveis, o sistema reduz a necessidade de ensaios longos e repetitivos em pista, economizando tempo e recursos.
+
+### 5. Criadores de ganho:
+
+Aqui são descritas as funcionalidades capazes de gerar valor, superando as expectativas do cliente.
+
+-**Identificação de padrões de vibração e áreas de desgaste:** o sistema permite detectar comportamentos anômalos nos veículos, indicando regiões com possíveis falhas ou desgaste precoce.
+-**Suporte à expansão futura com IA e algoritmos de classificação:** possibilita a evolução da solução para análises preditivas e automação inteligente, agregando valor tecnológico à Renault.
+-**Sistema embarcado com comunicação IoT integrada:** garante conectividade constante e envio rápido dos dados coletados para a plataforma, facilitando a análise remota e a integração com outras ferramentas.
+
+### 6. Produtos e Serviços:
+
+Nesta seção, com base nas dores, desejos e tarefas do cliente, propõe-se a solução final, que visa resolver os problemas identificados.
+
+-**Módulo de hardware embarcado:** conjunto de sensores piezoelétricos e acelerômetros conectados a um microcontrolador capaz de coletar e enviar dados em tempo real.
+-**Relatórios técnicos e comparativos automáticos:** ferramenta de análise que organiza os dados coletados e apresenta indicadores de vibração e desgaste.
+-**API MQTT para integração com sistema:** protocolo de comunicação que permite enviar os dados diretamente para plataformas de armazenamento e visualização, garantindo interoperabilidade e escalabilidade.
+
 
 ### 3.1.5. Matriz de Riscos (sprint 1)
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+A matriz de risco é uma ferramenta que ajuda a identificar e analisar possíveis desafios que podem impactar o progresso e a finalização de um projeto, além de apontar oportunidades para expandir seu escopo. Com uma organização em linhas e colunas que conecta a probabilidade e o impacto, essa matriz mensura e categoriza riscos e oportunidades, tornando-os mais claros e, por consequência, mais fáceis de serem gerenciados. Isso possibilita a elaboração de estratégias específicas para reduzir riscos e aproveitar oportunidades (Napoleão, 2020).
+
+A conexão entre efeito e probabilidade é fundamental, uma vez que risco é igual a efeito multiplicado por probabilidade. Desta forma, a matriz passa a ser uma ferramenta estratégica que permite a alocação mais eficiente de recursos, salvaguardando o projeto contra eventuais falhas e assegurando que suas virtudes sejam potencializadas.
+
+Com base nessa abordagem, a seguir estão os principais riscos e oportunidades ligados ao projeto de um modelo preditivo voltado para o suporte ao rendimento acadêmico, além de propostas de ações para reduzir ou tirar proveito dessas situações. A figura abaixo mostra de maneira clara e detalhada junto do texto.
+
+<p align="center">Figura 4 - Matriz de Riscos</p>
+
+<p align="center"><img src="..\assets\matrix-risk.png" alt="Matriz de Riscos"/></p>
+
+<p align="center">Fonte: Material produzido pelos autores (2025).</p>
+
+### AMEAÇAS
+
+#### Falta de Conhecimento
+- Impacto: Muito Alto — A insuficiência de domínio técnico pode comprometer diretamente a implementação e os resultados esperados.
+- Frequência: 70% — Alta probabilidade de ocorrência, especialmente nas fases iniciais de desenvolvimento.
+- Plano de Ação: Promover capacitação contínua e compartilhamento de conhecimento entre os membros da equipe.
+
+#### Falhas na Integração
+- Impacto: Muito Alto — Erros de integração entre componentes podem gerar falhas no funcionamento global do sistema.
+- Frequência: 50% — Moderada, podendo ocorrer durante ajustes entre módulos de hardware e software.
+- Plano de Ação: Testar cada integração em etapas controladas, com simulações e revisões de código.
+
+#### Falhas Graves do Circuito
+- Impacto: Moderado — Podem causar interrupções temporárias, mas são passíveis de correção técnica.
+- Frequência: 50% — Média, considerando os testes e ajustes necessários ao longo da prototipagem.
+- Plano de Ação: Implementar revisões preventivas e utilizar componentes de qualidade comprovada, além da aplicação com .
+
+#### Peças com Defeito
+- Impacto: Alto — Compromete a eficiência e a confiabilidade do sistema.
+- Frequência: 30% — Baixa, tendo em vista o ambiente controlado e a facíl reposição da maioria dos componentes.
+- Plano de Ação: Realizar testes prévios de todos os componentes.
+
+#### Mudança nos Dados Finais
+- Impacto: Baixo — Pode afetar pequenas calibrações, mas não inviabiliza o funcionamento geral.
+- Frequência: 30% — Ocorrência pontual, geralmente em ajustes de software.
+- Plano de Ação: Estabelecer controle de versões e validar resultados após cada alteração.
+
+### OPORTUNIDADES
+
+#### Automatizar a Detecção de Ruídos
+- Impacto: Muito Alto — Representa o principal ganho tecnológico do projeto, com potencial de reduzir tempo de resposta e aumentar a precisão da análise.
+- Frequência: 90% — Alta, considerando o foco central da aplicação e sua viabilidade técnica.
+- Ação Estratégica: Investir em testes de calibração e otimização dos algoritmos para aprimorar o desempenho da automação.
+
+#### Melhorar a Segurança dos Dados
+- Impacto: Muito Alto — Garante maior confiabilidade do sistema e protege as informações coletadas.
+- Frequência: 50% — Média, com grande potencial de aprimoramento durante as fases de integração.
+- Ação Estratégica: Adotar protocolos de segurança digital e armazenar dados em ambientes protegidos.
+
+#### Novos Aprendizados Impacto: 
+- Alto — Proporciona crescimento técnico e metodológico para a equipe envolvida.
+- Frequência: 70% — Probabilidade alta, decorrente da prática e resolução de problemas reais.
+- Ação Estratégica: Registrar aprendizados e disseminar boas práticas entre os membros da equipe.
+
+#### Encontrar Novas Vibrações Problemáticas 
+- Impacto: Muito Alto — Permite expandir a capacidade do sistema de detecção para identificar padrões de vibração ainda não catalogados, contribuindo para a melhoria contínua do desempenho do equipamento.
+- Frequência: 70% — Alta probabilidade, considerando a natureza experimental e exploratória do projeto.
+- Ação Estratégica: Coletar e analisar novas amostras de dados vibracionais, integrando-as ao modelo para aumentar sua precisão e abrangência.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
@@ -310,3 +435,6 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 [1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
+
+[2] OSTERWALDER, Alexander; PIGNEUR, Yves; BERNARDA, Greg; SMITH, Alan.
+Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
