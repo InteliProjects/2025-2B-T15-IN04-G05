@@ -205,34 +205,58 @@ Com base nessa abordagem, a seguir estão os principais riscos e oportunidades l
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto.
+_A Lei nº 13.709/2018, conhecida como Lei Geral de Proteção de Dados Pessoais (LGPD), define diretrizes essenciais e obrigatórias para a coleta, o tratamento e o armazenamento de dados pessoais. Inspirada na GDPR (General Data Protection Regulation), em vigor desde 2018 na União Europeia, essa legislação trouxe impactos significativos para empresas e consumidores. A LGPD tem papel fundamental na garantia dos direitos fundamentais de privacidade e liberdade, sendo aplicável tanto a grandes empresas quanto a pequenos negócios._
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
+O Inteli - Insituto de Tecnologia e Liderança, pessoa jurídica de direito privado, localizado na Av. Prof. Almeida Prado, 532 - Butantã - São Paulo / SP, inscrita no CNPJ/MF sob o nº 28.226.170/0001-08 a sua privacidade é levada totalmente a sério e preza pela segurança e proteção de dados de todos os clientes, parceiros e usuários.
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
+O tratamento de Dados Pessoais se refere a qualquer tipo de ação realizada sobre dados pessoais, seja de forma automatizada ou manual. Isso inclui atividades como coleta, registro, organização, categorização, armazenamento, modificação, atualização, acesso, consulta, uso, compartilhamento, disseminação, disponibilização, combinação, limitação, exclusão ou destruição dos dados. Além disso, é considerado tratamento qualquer outra atividade relacionada aos dados pessoais conforme definido pela legislação aplicada.
+Leis de Proteção de Dados incluem todas as normas e regulamentos que tratam do uso e manipulação de dados pessoais, incluindo, entre outras, a Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD).
+
 
 #### 3.1.6.3 Quais são os dados coletados
+Os dados coletados estarão relacionados apenas a força, aceleração e tipo de pista.
 
 #### 3.1.6.4 Onde os dados são coletados
+Os dados são coletados através de dispositivos de IoT, por meio de sensores colocados no dispositivo, que será acoplado no carro.
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+Os dados coletados serão usados para desenvolver um **sinal de entrada genérico** destinado à análise do tipo *e-line* em veículos automotivos.  
+Esse sinal ajudará na identificação de ruídos do tipo **Squeak and Rattle**, permitindo:
+
+1. **Melhorar a precisão e a confiabilidade** das análises de **NVH (Noise, Vibration, and Harshness)**;  
+2. **Criar um padrão de excitação** que represente diferentes condições de uso do veículo;  
+3. **Viabilizar, futuramente, a automação e a padronização** desse tipo de avaliação em projetos **Renault**.  
+
+Além disso, a implementação do **protótipo IoT** com transmissão de dados via **MQTT** permitirá o **monitoramento contínuo** e a **aquisição de dados em tempo real**, facilitando a **detecção precoce de anomalias** e contribuindo para a **manutenção preditiva** dos equipamentos de teste envolvidos.
+
 
 #### 3.1.6.6 Onde os dados ficam armazenados
+Os dados coletados serão armazenados em um banco de dados, como nos notebooks dos integrantes do grupo no desenvolvimento do projeto.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
+ Os dados de força, aceleração e tipo de pista podem ser retidos por 10 semanas, a plena realização do projeto e desenvolvimento do dispositivo.
+
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+O uso de cookies é dispensável, uma vez que a solução é dedicada à monitoração de equipamentos via IoT, sem envolvimento de portais web ou interação com usuários finais.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
+O compartilhamento de dados é feito apenas entre os integrantes da turma 15, professores do Inteli e os parceiros de projeto, como a Renault. Esse acesso serve somente para o desenvolvimento do sistema, seguindo as regras de segurança e privacidade da LGPD.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+Nosso grupo implementa medidas técnicas e administrativas alinhadas à Lei Geral de Proteção de Dados (LGPD) para garantir a segurança das informações pessoais sob nossa responsabilidade.
+
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
+Você tem o direito de, a qualquer momento, solicitar: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados inadequados, portabilidade para outro provedor (respeitados nossos segredos comerciais), exclusão de dados baseados em consentimento (dentro dos limites legais), informação sobre compartilhamento com terceiros, esclarecimentos sobre recusa de consentimento e revogação do mesmo. Seus pedidos serão analisados com cuidado, podendo ser solicitada confirmação de identidade para segurança, mas o atendimento pode sofrer restrições devido a obrigações legais.
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
+Se você deseja exercer algum dos direitos mencionados na Política de Privacidade e/ou nas Leis de Proteção de Dados, ou tiver dúvidas sobre o Tratamento dos seus Dados Pessoais, entre em contato pelo e-mail [inteli@inteli.edu.br](https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=inteli@inteli.edu.br)
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
-
+O Encarregado de Proteção de Dados (Data Protection Officer – DPO) tem a função essencial de assegurar que a organização esteja em conformidade com as diretrizes da Autoridade Nacional de Proteção de Dados (ANPD). Para entrar em contato com o DPO, utilize o e-mail [inteli@inteli.edu.br](https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=inteli@inteli.edu.br)
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 
 \_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
