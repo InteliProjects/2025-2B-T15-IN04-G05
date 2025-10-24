@@ -118,7 +118,7 @@ Os dados coletados serão armazenados em um banco de dados, como nos notebooks d
 O uso de cookies é dispensável, uma vez que a solução é dedicada à monitoração de equipamentos via IoT, sem envolvimento de portais web ou interação com usuários finais.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
-O compartilhamento de dados está restrito aos integrantes da turma 15, exclusivamente para fins de desenvolvimento e operação do sistema. Este acesso é realizado em estrita conformidade com os protocolos de segurança e privacidade estabelecidos pela LGPD.
+O compartilhamento de dados é feito apenas entre os integrantes da turma 15, professores do Inteli e os parceiros de projeto, como a Renault. Esse acesso serve somente para o desenvolvimento do sistema, seguindo as regras de segurança e privacidade da LGPD.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 Nosso grupo implementa medidas técnicas e administrativas alinhadas à Lei Geral de Proteção de Dados (LGPD) para garantir a segurança das informações pessoais sob nossa responsabilidade.
