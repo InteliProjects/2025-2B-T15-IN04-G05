@@ -1,0 +1,695 @@
+# Documentação IoTDoc - Módulo 4 - Inteli
+
+**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+
+## Nome do Grupo
+
+#### Nomes dos integrantes do grupo
+
+<img src="../assets/inteli.png">
+
+## Sumário
+
+[1. Introdução](#c1)
+
+[2. Metodologia](#c2)
+
+[3. Desenvolvimento e Resultados](#c3)
+
+[4. Conclusões e Recomendações](#c4)
+
+[5. Referências](#c5)
+
+<br>
+
+# <a name="c1"></a>1. Introdução (sprint 1)
+
+A Renault do Brasil é uma das principais montadoras automotivas do país, integrante do Grupo Renault, com sede no Complexo Ayrton Senna, em São José dos Pinhais (PR). Reconhecida pela inovação e pela busca contínua por qualidade, a empresa investe fortemente em pesquisa e desenvolvimento para aprimorar seus processos de engenharia e testes veiculares.
+
+O problema enfrentado pela Renault está relacionado à necessidade de aprimorar as análises do tipo e-line, que exigem um sinal de entrada baseado em deslocamento, tempo e força. A ausência de um padrão genérico de excitação limita a precisão das medições de Squeak and Rattle, essenciais para o conforto acústico e a durabilidade dos componentes internos.
+
+## 1.1 Objetivos
+
+### Objetivo Geral
+&emsp;O principal objetivo do parceiro de negócios, **Renault**, é **aperfeiçoar o processo de análise e validação de ruídos do tipo Squeak and Rattle** em veículos automotivos, garantindo **maior precisão, consistência e agilidade** nas avaliações realizadas durante o desenvolvimento de novos modelos e componentes.  
+
+&emsp;Para contribuir com esse propósito, a equipe **LogBait** foi designada a **desenvolver um protótipo de solução IoT voltado à aquisição e armazenamento de dados experimentais**, possibilitando a criação de uma **base de dados padronizada e confiável**. Essa base servirá como **fundamento técnico para futuras análises e simulações**, apoiando o avanço dos métodos de avaliação de Squeak and Rattle dentro da Renault.  
+
+---
+
+### Objetivos Específicos
+- **Projetar e validar um sistema de aquisição de dados**, capaz de registrar sinais de aceleração e força gerados por sensores durante ensaios físicos em pistas de teste.  
+- **Consolidar os dados coletados em um banco de dados estruturado**, permitindo consultas, comparações e análises posteriores.  
+
+- **Padronizar a metodologia de coleta e armazenamento de informações**, garantindo rastreabilidade, integridade e consistência nos resultados obtidos.  
+
+- **Gerar um conjunto inicial de dados experimentais**, que possa ser utilizado como referência para calibração e aprimoramento dos modelos de simulação de *Squeak and Rattle*.  
+
+- **Fortalecer a colaboração entre a Renault e a equipe acadêmica**, promovendo a aplicação prática do conhecimento em engenharia e o desenvolvimento conjunto de soluções inovadoras.  
+
+- **Estabelecer as bases para futuras aplicações de inteligência artificial e análise automatizada**, visando otimizar o diagnóstico e a prevenção de ruídos estruturais em veículos.  
+
+- **Contribuir para práticas mais sustentáveis e eficientes**, reduzindo a dependência de testes físicos extensivos e otimizando o uso de recursos experimentais.  
+
+
+
+## 1.2 Proposta da solução
+
+A proposta consiste em desenvolver um sistema IoT embarcado, aplicado aos veículos de teste, para detectar, classificar e quantificar eventos de Squeak & Rattle (S&R) de forma objetiva e ágil. Sensores como acelerômetros triaxiais e piezoelétricos serão instalados em pontos críticos de vibração; durante os ensaios, o piloto selecionará o tipo de pista e os dados de aceleração e força serão adquiridos, pré-processados no dispositivo (filtros, sincronização e marcação de eventos) e enviados para a nuvem. No processamento em nuvem, um pipeline de qualidade de dados fará limpeza, e remoção de outliers. Modelos híbridos combinarão regras físicas e aprendizado de máquina para diferenciar Squeak (alta frequência, baixa amplitude) de Rattle (menor frequência, maior amplitude), atribuir severidade, localizar a provável origem por correlação entre canais e gerar diagnósticos acionáveis. Engenheiros visualizarão resultados em um dashboard com espectrogramas, timelines, mapas de calor e comparativos por pista e sessão, recebendo relatórios automáticos com recomendações. Essa abordagem substitui um processo manual, caro e demorado por um fluxo digital reprodutível, elevando a precisão do diagnóstico, reduzindo ciclos de prototipagem e horas de engenharia, e melhorando a qualidade percebida pelo cliente final. O sucesso será medido pela acurácia na identificação de S&R frente a testes físicos de validação, pela redução do tempo médio de diagnóstico e do custo por teste, e pela queda do ruído residual em protótipos após correções. O caminho de implementação prevê um piloto instrumentalizado em 2–3 tipos de pista, calibração e construção de baselines.
+
+## 1.3 Justificativa
+
+_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+
+# <a name="c2"></a>2. Metodologia (sprint 3)
+
+A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
+
+# <a name="c3"></a>3. Desenvolvimento e Resultados
+
+## 3.1. Domínio de Fundamentos de Negócio
+
+_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
+
+### 3.1.1. Contexto da Indústria (sprint 1)
+
+De acordo com o livro "Engenharia de Produção e a Indústria 4.0", de Luiz Henrique Domingues, a contextualização da indústria se refere a um processo de transformação socioeconômica profunda. Ele observa que a indústria enfrenta atualmente um mundo cada vez mais globalizado e conectado, exigindo agilidade e assertividade para inovar e atender às demandas mais personalizadas dos clientes.
+
+Contextualização
+
+A Renault atua no setor automobilístico, um dos mais complexos e competitivos do mundo. Atualmente a empresa passa por fase de metamorfose que é apoiada principalmente por quatro principais vetores, dentre eles está a digitalização que basicamente é quando o carro passa a ser uma plataforma de hardware controlada por software, com arquitetura eletrônica centralizada, conectividade plena e atualizações OTA (over-the-air), a eletrificação que consiste na migração do powertrain de motores a combustão (ICE) para soluções eletrificadas: híbridos (HEV/MHEV), híbridos plug‑in (PHEV) e elétricos puros (BEV), além de células a combustível em nicho, diminuindo a poluição global. Novas formas de mobilidade de uso, isto consiste em migrar do “ownership” tradicional para formatos flexíveis : assinatura, leasing, car‑sharing, ride‑hailing, micromobilidade; foco em frotas urbanas e logística de última milha. Por fim a reconfiguração da cadeia de suprimentos que é a reestruturação global para lidar com baterias, semicondutores e riscos geopolíticos/logísticos; nearshoring/reshoring; maior verticalização em itens críticos.
+
+Dinâmica competitiva global
+
+A Renault tem concorrentes tradicionais como Toyota, Volkswagen, Ford, GM, Fiat entre outros. Todos estes são concorrentes em escala global e como já estão inseridos no mercado faz tempo, possuem amplos portfólios e reconhecimento populacional. Como toda indústria, a Renault também sofre com novos entrantes, no caso atualmente o mercado automobilístico está sendo dominado por aqueles que estão sendo chamados de “pure players”, carros elétricos de empresas como Tesla, BYD, NIO e muitas empresas chinesas que se destacam pela sua eficiência, reduzindo cada vez mais o tempo de entrega de projeto e oferecendo carros elétricos que não emitem nenhum tipo de ruído que é um diferencial importante do mercado tendo em vista que para um usuário qualquer tipo de ruído contínuo durante o uso do produto pode ser considerada um defeito ou uma falha, consequentemente a User Experience é prejudicada. Estão deixando os antigos modelos obsoletos pelo seu diferencial de não consumir combustível fóssil, além de puxar o ritmo de inovação em EVs e software.
+
+Tendências tecnológicas e regulatórias
+Atualmente a Renault vem investindo forte em eletrificação dos veículos (EVs, híbridos e PHEVs): Metas de CO2 na UE e outras regiões aceleram o mix de EVs que visam a neutralidade climática até 2050, com objetivos intermediários para reduzir as emissões de gases de efeito estufa. Baterias: foco em LFP/LFMP para custo, NMC para autonomia; verticalização e reciclagem (economia circular) ganham relevância. Software-defined vehicle: Arquiteturas eletrônicas centralizadas, atualizações OTA, serviços conectados e monetização pós-venda (features on demand). ADAS e segurança: Adoção crescente de sistemas de assistência (nível 2/2+) como diferenciador; computação embarcada e sensores mais acessíveis Sustentabilidade e ESG: Ciclo de vida do produto (LCA), conteúdo reciclado, energia renovável em fábricas, rastreabilidade da cadeia de suprimentos. No cenário competitivo atual, com a chegada de novas marcas e a eletrificação, a Renault pretende fortalecer sua identidade e se diferenciar no mercado brasileiro.
+
+### 3.1.1.2
+## 5 Forças de Porter
+
+ &nbsp; &nbsp; &nbsp; &nbsp;Segundo o livro "Entendendo Michael Porter", escrito por Magretta (2019) e que destrincha a teoria de Michael Porter, o modelo de 5 forças de Porter consiste em um framework de análise de um setor de mercado que contém os seguintes itens: rivalidade entre concorrentes, poder de barganha dos clientes, poder de barganha dos fornecedores, ameaça de novos entrantes e ameaças de produtos substitutos. Além disso, ele explicita o nível de competitividade nele, fornecendo um panorama setorial significativo.
+Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é necessário uma modelagem das 5 forças de Porter nesse contexto,  a figura a seguir mostra essa modelagem de forma resumida e logo após uma explicação mais aprofundada e como se aplica ao projeto.
+<br>
+<p align = "center" > Figura 2 - 5 Forças de Porter </p>
+<div align = "center">
+<img src="../assets/5-forcas-de-porter.png">
+</div>
+<p align="center"> Fonte: https://blognagarage.com.br</p>
+
+#### Rivalidade entre concorrentes: <br>
+&nbsp; &nbsp; &nbsp; &nbsp;A Renault opera em um dos setores mais competitivos do mundo, a qual acaba enfrentando intensa rivalidade de diversos concorrentes globais, entre eles, a líder de mercado europeu Volkswagen, a Toyota, FIAT, Ford, GM e até empresas de carros elétricos como a BYD, GWM e Caoa Chery. Ademais, a intensidade da rivalidade é evidenciada pela guerra de preços, onde a concorrência força uma redução estratégica de preços em todo o setor. Além da inovação tecnológica acelerada, onde a corrida pela eletrificação intensificou a competição.
+
+#### Ameaça de novos entrantes: <br>
+&nbsp; &nbsp; &nbsp; &nbsp;Inicialmente o setor automobilístico apresentava altas barreiras de entrada, mas isso nos últimos anos mudou significativamente, com a entrada de novos players chineses, entre eles marcas como BYD, GWM e Caoa Chery estão expandindo agressivamente no Brasil, com uma política governamental de incentivo a eletrificação facilitando a entrada desses concorrentes, com uma isenção de IPVA em estados como São Paulo e Paraná e redução de impostos de importação (até 2026) como exemplo.
+
+#### Poder de negociação dos Fornecedores:
+&nbsp; &nbsp; &nbsp; &nbsp;A Renault Brasil possui sua operação concentrada no Complexo Industrial Ayrton Senna em São José dos Pinhais, no Paraná, um centro de engenharia com cerca de mil engenheiros e um centro de design. Essa estrutura demonstra uma significativa capacidade de produção própria, mas a empresa ainda depende fortemente de fornecedores externos. Dessa forma, segundo um artigo acadêmico publicado na Revista Econômica de Niterói, evidencia que a Renault Brasil possui cerca de 168 fornecedores, sendo 35 deles, 20% do total classificado como de primeiro nível (aquele que fornece diretamente para sua empresa matéria prima para a produção final), as peças e componentes fornecidos por esses fornecedores correspondem 58% da composição dos veículos produzidos, essa concentração significa que poucos fornecedores controlam parcela significativa do valor agregado, aumentando seu poder de barganha. Entretanto, a transição para veículos eletrificados e híbridos aumenta significativamente a dependência de fornecedores especializados em baterias, eletrônica embarcada e sistemas de propulsão elétrica, isso é evidenciado pela parceria entre a Renault com a Geely, para produção de motores híbridos, exemplificando como a empresa busca garantir acesso a tecnologias escassas, mas também demonstra  a necessidade de compartilhar controle sobre componentes estratégicos.
+
+#### Poder de negociação dos Clientes:
+&nbsp; &nbsp; &nbsp; &nbsp;O poder de barganha dos clientes é de dimensão moderada, a qual varia significativamente entre canais e segmentos. A Renault, que chegou a disputar a quarta colocação no mercado nacional na década de 2010, agora fica em sexto lugar no ranking de vendas de 2025, parte desse declínio está ligado ao segmento de vendas, a medida que, historicamente a empresa dependia muito de vendas diretas (aquelas ligadas diretamente com empresas, locadoras ou órgãos públicos), esses clientes possuem poder de barganha extremamente elevado devido ao volume de compras, podendo negociar descontos significativos, essa dependência garantia volume de vendas, mas espremiam as margens de lucro e afastavam o consumidor final da marca. Outro ponto válido a ser observado é a sensibilidade de preços existente no Brasil, onde o consumidor brasileiro é altamente sensível nesse tópico, especialmente no segmento de entrada onde a Renault sempre teve forte presença com modelos como Kwid, Sandero e Logan. Ademais, para aumentar a diferenciação e reduzir o poder de barganha dos clientes, a empresa investe em tecnologias e serviços, como exemplo o Kardian, eleito o carro do ano de 2025, oferece tecnologia superior em seu segmento.
+
+#### Ameaça de produtos substitutos:
+&nbsp; &nbsp; &nbsp; &nbsp;Primeiramente, é válido pontuar que o mercado brasileiro apresenta diversas alternativas de mobilidade que competem com a necessidade de possuir um veículo individual próprio. Os aplicativos de transporte como Uber e 99 reduziram significativamente a necessidade de possuir um veículo próprio, especialmente em grandes centros urbanos, porém a Renault reconhece essa tendência e oferece seus modelos como Kwid e Sandero especificamente para motoristas de aplicativo. Outrossim, a invasão chinesa é outro aspecto importante a ser levado em consideração, a medida que, na realidade as montadoras chinesas estão se consolidando como produtos substitutos diretos em vários aspectos, transformando radicalmente a dinâmica competitiva do setor, como exemplo, a BYD superou a Renault em vendas nesse ano de 2025, e se consolidou como a oitava fabricante com mais vendas de automóveis no Brasil.
+
+
+### 3.1.2. Análise SWOT (sprint 1)
+
+&emsp;Segundo Rother e Shook (2012), a Análise SWOT é uma ferramenta de planejamento estratégico que organiza visualmente as forças, fraquezas, oportunidades e ameaças de um negócio. Seu objetivo é auxiliar na avaliação do ambiente interno e externo de uma empresa ou projeto, e orientar uma tomada de decisão mais embasada na realidade.
+  
+
+&emsp;Dessa maneira, a função dessa análise é crucial para um planejamento estratégico para uma solução completa para a montadora Renault. Já que fornece informações essenciais para debates sobre o projeto de uma forma eficiente, fechando a compreensão de quais são as oportunidades ou os desafios.
+
+<div align="center">
+
+   <sub>Figura 2: Análise Swot </sub>
+
+   <img src="../assets/AnáliseSWOT.jpeg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+&emsp; Na figura acima temos:
+
+##### Forças:
+
+- **Grande domínio no mercado de furgões:** tendo o modelo “Renault Master” como protagonista neste mercado, sendo líder de vendas em 4 anos consecutivos. [1]
+
+- **Grande destaque na área de carros de entrada:** a Renault mantém uma posição de destaque, figurando consistentemente entre os modelos mais vendidos e competindo pelo pódio com o Fiat Mobi. Em 2024, o Fiat Mobi alcançou 67.391 unidades vendidas, enquanto o Renault Kwid registrou 57.068 unidades no mesmo período. [2]
+
+- **Reparos de qualidade, baratos e confiáveis:** A Renault é conhecida por reparos de baixo custo e revisões que não custam muito ao bolso de seus clientes. Sua confiabilidade constrói lealdade à marca e demonstra excelência operacional.
+
+- **Compromisso com a sustentabilidade:** O compromisso da Renault com a sustentabilidade é evidente em seus processos de produção ecológicos e em seus produtos, evidenciando uma marca que reconhece a responsabilidade ambiental.
+
+- **Serviços financeiros como fonte adicional de receita:** Além da produção, a Renault oferece serviços financeiros, resultando em fontes de receita diversificadas e maior estabilidade financeira.
+  
+##### Fraquezas:
+
+- **Não compete frente a frente com os modelos de carros mais vendidos no Brasil:** A Renault não figura entre as três marcas mais vendidas no segmento de SUVs — o principal e mais competitivo do mercado automotivo brasileiro. Apesar de o Brasil representar um mercado estratégico para a montadora, a empresa ainda perde espaço para modelos líderes como o Volkswagen T-Cross, Toyota Corolla Cross, Hyundai Creta, Honda HR-V e Chevrolet Tracker, que concentram grande parte das vendas nacionais nesse segmento. [3]
+
+- **Presença fraca ou nula de produtos premium:** No mercado brasileiro, a Renault concentra seus esforços em modelos de entrada e utilitários, não oferecendo produtos premium ou esportivos de alto desempenho. A marca não disponibiliza no país modelos da Alpine, sua divisão esportiva de alto padrão, como o Alpine A110, que é vendido em mercados internacionais. Além disso, não há presença de modelos da linha Renault Sport (R.S.) no Brasil desde a descontinuação dessa linha em 2021, quando a marca transferiu sua divisão esportiva para a Alpine. [4]
+
+- **Carros chaves para a marca com tecnologia abaixo de seus concorrentes:** Os modelos Renault Logan e Sandero, mesmo com atualizações anuais, oferecem tecnologias inferiores em relação a concorrentes como Hyundai HB20, Chevrolet Onix e Toyota Corolla, especialmente em central multimídia, conectividade e assistências ao motorista.
+Questões de qualidade percebida: Os carros da Renault têm sido criticados por sua qualidade e confiabilidade em vários mercados, colocando a marca em desvantagem frente a concorrentes mais confiáveis. Problemas consistentes de qualidade podem prejudicar o valor da marca e afastar clientes.
+
+- **Questões de qualidade percebida:** Os carros da Renault têm sido criticados por sua qualidade e confiabilidade em vários mercados, colocando a marca em desvantagem frente a concorrentes mais confiáveis. Problemas consistentes de qualidade podem prejudicar o valor da marca e afastar clientes.
+
+##### Ameaças:
+
+- **Mudança da visão do consumidor sobre os produtos:** Com o aumento da valorização de tecnologia, conectividade e design em relação ao preço, modelos populares como o Renault Kwid podem ter uma queda significativa nas vendas. O Kwid, apesar de acessível, apresenta limitações em recursos tecnológicos, conforto e durabilidade, o que pode torná-lo menos atraente para consumidores que priorizam inovação e qualidade. [5]
+
+- **Baixa relevância no mercado elétrico:** Apesar da parceria estratégica com a Geely, a Renault ainda não se consolidou como uma opção relevante para os consumidores brasileiros no segmento de veículos elétricos. A concorrência de marcas como BYD, JAC Motors e Volkswagen já domina grande parte do mercado, o que representa um desafio significativo para a expansão da Renault neste setor. [6]
+
+- **Concorrência mais atualizada conquiste a preferência do público:** No mercado brasileiro, marcas que investem em tecnologia, design e conectividade têm ganhado destaque frente à Renault. Modelos como o Fiat Argo, Hyundai HB20, Chevrolet Onix e os elétricos da BYD oferecem maior modernidade e inovação, tornando-se mais atraentes ao consumidor. Essa diferença tecnológica tem reduzido a preferência pelo Kwid e outros modelos da Renault, que carecem de atualizações para competir em um mercado cada vez mais exigente.
+
+##### Oportunidades:
+
+- **Crescer no mercado elétrico juntamente com a Geely:** Com um mercado em ascensão, essa parceria pode ser responsável por alavancar a montadora no cenário nacional no ramo de elétricos, podendo ser referencia futuramente. [7] e [8]
+
+
+- **Novos carros com bastante tecnologia no setor de SUVs:** Com o mercado dominante sendo SUVs e com a Boreal sendo seu novo lançamento, a Renault tem total porte financeiro e tecnológico para ser referência no mercado. 
+
+- **Práticas Sustentáveis:** A Renault pode se destacar ao adotar processos de produção mais ecológicos e práticas alinhadas à economia circular, acompanhando as tendências de consumidores e legislações que valorizam a sustentabilidade. Com isso, a marca reforça sua imagem ambientalmente responsável e conquista um público cada vez mais atento às causas ambientais.
+
+- **Pesquisa e desenvolvimento em tecnologias de bateria:** As baterias são o coração dos veículos elétricos. Avanços nessa área podem reduzir custos e elevar o desempenho dos carros. A Renault pode investir em P&D para desenvolver baterias com maior autonomia, tempos de recarga menores e menor impacto ambiental.
+
+
+Bibliografia da análise SWOT:
+
+[1] = https://www.imprensa.renault.com.br/release/item/pelo-quarto-ano-consecutivo-renault-master-furgao-e-vencedor-do-premio-lotus-campeao-de-vendas-2025
+
+[2] = https://www.webmotors.com.br/wm1/noticias/carros-mais-vendidos-brasil-2024
+
+[3] = https://motorshow.com.br/quais-sao-os-suvs-mais-vendidos-do-brasil-veja-ranking
+
+[4] = https://autopapo.com.br/curta/renault-acaba-com-modelos-r-s-divisao-esportiva-sera-alpine
+
+[5] = https://infocar.com.br/blog/perspectivas-do-mercado-automatico-em-2025/
+
+[6] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[7] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[8] = https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil 
+
+[9] = https://mundodoautomovelparapcd.com.br/suv-boreal-e-aposta-da-renault-em-segmento-muito-disputado/
+
+### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
+
+#### 3.1.3.1 Qual é o problema a ser resolvido
+&nbsp; &nbsp; &nbsp; &nbsp;Para entender o problema a ser resolvido, é necessário analisar o problema físico centra o qual a Renault enfrenta: Squeak, atrito intermitente entre duas superfícies, onde gera vibrações de baixa amplitude e alta frequência e Rattle, problema relacionado com o impacto ou folga entre componentes, gerando vibrações de maior amplitude e menor frequência, sendo ambos ligados ao modo como as peças do carro respondem às excitações externas, ou seja, ao modo de vibração da estrutura, devido a irregularidades de uma determinada pista. Dessa forma, esses ruídos não apenas afetam a percepção de qualidade do cliente final, como também, aumentam o tempo e o custo de desenvolvimento e manutenção do veículo. Portanto, o desafio trazido pela Renault é detectar, compreender e fornecer dados a respeito das vibrações causadas pelos fenômenos físicos supracitados.
+
+
+#### 3.1.3.2 Qual a solução proposta (visão de negócios)
+&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema Iot embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
+
+
+#### 3.1.3.3 Como a solução proposta deverá ser utilizada
+&nbsp; &nbsp; &nbsp; &nbsp;O sistema Iot será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
+
+
+#### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+&nbsp; &nbsp; &nbsp; &nbsp;O primeiro benefício trazido seria a redução significativa de tempo e custo nos testes, eliminando a necessidade de múltiplos protótipos físicos. Ademais, o aumento da precisão na raiz do problema, graças ao uso de dados objetivos e análises matemáticas. Outrossim, com a solução desenvolvida os clientes finais terão uma maior qualidade de entrega do produto, gerando assim uma grande satisfação percebida. Por fim, uma automação do diagnóstico, reduzindo a dependência da percepção humana de ruído.
+
+
+#### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+&nbsp; &nbsp; &nbsp; &nbsp; O projeto será bem sucedido se o sistema for capaz de garantir os seguintes requisitos: Detecção e classificação corretamente dos eventos de Squeak e Rattle, diferenciando-os de ruídos normais de operação. Geração de dados consistentes e de alta fidelidade, que possam ser de bom uso para os engenheiros da Renault. Por fim, a redução do tempo médio de diagnóstico das vibrações em relação ao processo atual. A medida usada para o avaliar será a taxa de acerto na identificação dos fenômenos físicos centrais ( comparando resultados automáticos com testes físicos de validação), além do tempo médio de detecção  e análise (antes e depois da implementação do sistema). Em adição, o custo médio por teste (redução em comparação com o processo manual) e o índice de ruído residual em protótipos finais (comparando níveis de vibração antes e depois das correções).
+
+
+### 3.1.4. Value Proposition Canvas (sprint 1)
+
+O Canvas de Proposta de Valor é uma ferramenta estratégica que auxilia na criação e análise de propostas de valor de produtos ou serviços, alinhando as necessidades dos clientes aos benefícios oferecidos pela empresa. Desenvolvido por Alexander Osterwalder, ele permite mapear de forma visual e estruturada os ganhos, dores e tarefas dos clientes, conectando-os às soluções propostas pela organização, promovendo um entendimento claro de como o produto ou serviço agrega valor. Essa metodologia é amplamente utilizada em processos de inovação e desenvolvimento de negócios, sendo essencial para empresas que buscam se diferenciar no mercado (OSTERWALDER et al., 2014).
+Dessa forma, utilizaremos o Canvas em nosso projeto para alinhar nossa solução com as necessidades de nosso parceiro de negócios, e para isso iremos identificaremos suas dores (pains), seus ganhos (gains) e as tarefas do cliente (customer jobs). Em seguida, definiremos nossa solução com base nos seguintes elementos: analgésicos (pain relievers), criadores de ganhos (gain creators) e, por fim, produtos e serviços (products & services).
+Pensando nos consumidores, os analgésicos representam como a solução aliviará suas dores, enquanto os criadores de ganhos são aspectos da solução capazes de entregar valor. Por fim, em produtos e serviços, são apresentados os principais entregáveis, ou seja, a solução proposta de forma concisa.
+
+<br>
+<div align="center" width="100%">
+
+<sub>Canvas Proposta de Valor.</sub>
+<br>
+<br>
+<img src="./outros/canvas_proposta.png">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+<br>
+### 1. Dores:
+
+As dores dos clientes são os problemas que impactam suas atividades. São esses fatores que motivam a busca por uma solução.
+
+- **Falta de dados históricos para análise de tendências:** a falta desses dados faz com que nosso cliente (Renault) tome decisões às cegas sobre os materiais utilizados nos carros e seus respectivos ruídos.
+-**Dificuldade em padronizar medições entre diferentes pistas e condições:** as variações entre tipos de pista afetam as medições de vibrações e ruídos variam bastante, dificultando comparações consistentes entre testes e comprometendo a confiabilidade das análises.
+-**Testes físicos caros, demorados e com alta variabilidade:** o processo atual exige muitos recursos, tempo e pessoal especializado, além de gerar resultados que podem variar conforme as condições do ambiente, o que atrasa o desenvolvimento e encarece o processo de validação dos veículos.
+
+### 2. Ganhos:
+
+Aqui são descritos os benefícios que os clientes obterão caso consigam a solução correta. Para essa seção do Canvas de Proposta de Valor, consideram-se os desejos do cliente, ou seja, o cenário ideal.
+
+-**Maior precisão e rastreabilidade nas análises de Squeak & Rattle:** os dados coletados pelo sistema IoT permitirão análises mais detalhadas e consistentes, garantindo maior confiança nas decisões técnicas da Renault.
+-**Otimização de recursos e tempo de engenharia:** a automação da coleta e transmissão de dados reduz a necessidade de testes repetitivos e libera a equipe para focar em atividades de maior valor agregado.
+-**Melhoria contínua da qualidade e conforto veicular:** com a obtenção de dados precisos sobre vibração e ruído, torna-se possível identificar e corrigir as causas de desconforto acústico e estrutural ainda nas fases iniciais de desenvolvimento. Isso garante veículos mais silenciosos, confortáveis e alinhados aos padrões de qualidade da Renault, fortalecendo a satisfação e confiança dos consumidores.
+
+### 3. Tarefas do consumidor:
+
+Essa seção do Canvas de Proposta de Valor busca compreender as tarefas que o cliente deseja realizar. Isso ajuda a deixar claro que tipo de solução precisa ser obtida.
+
+-**Coletar dados de vibrações em diferentes tipos de pista:** o cliente precisa de um sistema que registre com precisão os dados de aceleração e força sob diversas condições de rodagem.
+-**Reduzir tempo e custo de testes físicos:**a Renault busca uma maneira de otimizar os ensaios, reduzindo o uso de pistas físicas e equipamentos caros, sem perder qualidade nas medições.
+-**Melhorar a qualidade e conforto acústico dos veículos:** ao entender melhor as causas de ruídos e vibrações, é possível desenvolver veículos mais silenciosos, confortáveis e competitivos.
+
+### 4. Analgésicos:
+
+Os analgésicos descrevem como o produto aliviará as dores do cliente. propõe soluções que minimizem ou eliminem os problemas propostas na análise feita anteriormente.
+
+-**Coleta automática de dados de vibração e aceleração:** elimina a necessidade de monitoramento manual e reduz erros humanos durante os testes.
+-**Geração de relatórios automatizados com indicadores:** proporciona uma análise imediata e padronizada, facilitando a interpretação e comparação dos resultados entre diferentes testes.
+-**Redução da dependência de testes físicos:** ao fornecer dados confiáveis e reproduzíveis, o sistema reduz a necessidade de ensaios longos e repetitivos em pista, economizando tempo e recursos.
+
+### 5. Criadores de ganho:
+
+Aqui são descritas as funcionalidades capazes de gerar valor, superando as expectativas do cliente.
+
+-**Identificação de padrões de vibração e áreas de desgaste:** o sistema permite detectar comportamentos anômalos nos veículos, indicando regiões com possíveis falhas ou desgaste precoce.
+-**Suporte à expansão futura com IA e algoritmos de classificação:** possibilita a evolução da solução para análises preditivas e automação inteligente, agregando valor tecnológico à Renault.
+-**Sistema embarcado com comunicação IoT integrada:** garante conectividade constante e envio rápido dos dados coletados para a plataforma, facilitando a análise remota e a integração com outras ferramentas.
+
+### 6. Produtos e Serviços:
+
+Nesta seção, com base nas dores, desejos e tarefas do cliente, propõe-se a solução final, que visa resolver os problemas identificados.
+
+-**Módulo de hardware embarcado:** conjunto de sensores piezoelétricos e acelerômetros conectados a um microcontrolador capaz de coletar e enviar dados em tempo real.
+-**Relatórios técnicos e comparativos automáticos:** ferramenta de análise que organiza os dados coletados e apresenta indicadores de vibração e desgaste.
+-**API MQTT para integração com sistema:** protocolo de comunicação que permite enviar os dados diretamente para plataformas de armazenamento e visualização, garantindo interoperabilidade e escalabilidade.
+
+
+### 3.1.5. Matriz de Riscos (sprint 1)
+
+A matriz de risco é uma ferramenta que ajuda a identificar e analisar possíveis desafios que podem impactar o progresso e a finalização de um projeto, além de apontar oportunidades para expandir seu escopo. Com uma organização em linhas e colunas que conecta a probabilidade e o impacto, essa matriz mensura e categoriza riscos e oportunidades, tornando-os mais claros e, por consequência, mais fáceis de serem gerenciados. Isso possibilita a elaboração de estratégias específicas para reduzir riscos e aproveitar oportunidades (Napoleão, 2020).
+
+A conexão entre efeito e probabilidade é fundamental, uma vez que risco é igual a efeito multiplicado por probabilidade. Desta forma, a matriz passa a ser uma ferramenta estratégica que permite a alocação mais eficiente de recursos, salvaguardando o projeto contra eventuais falhas e assegurando que suas virtudes sejam potencializadas.
+
+Com base nessa abordagem, a seguir estão os principais riscos e oportunidades ligados ao projeto de um modelo preditivo voltado para o suporte ao rendimento acadêmico, além de propostas de ações para reduzir ou tirar proveito dessas situações. A figura abaixo mostra de maneira clara e detalhada junto do texto.
+
+<p align="center">Figura 4 - Matriz de Riscos</p>
+
+<p align="center"><img src="..\assets\matrix-risk.png" alt="Matriz de Riscos"/></p>
+
+<p align="center">Fonte: material produzido pelos autores (2025).</p>
+<p align="center">Fonte: Material produzido pelos autores (2025).</p>
+
+### AMEAÇAS
+
+#### Falta de Conhecimento
+- Impacto: Muito Alto — A insuficiência de domínio técnico pode comprometer diretamente a implementação e os resultados esperados.
+- Frequência: 70% — Alta probabilidade de ocorrência, especialmente nas fases iniciais de desenvolvimento.
+- Plano de Ação: Promover capacitação contínua e compartilhamento de conhecimento entre os membros da equipe.
+
+#### Falhas na Integração
+- Impacto: Muito Alto — Erros de integração entre componentes podem gerar falhas no funcionamento global do sistema.
+- Frequência: 50% — Moderada, podendo ocorrer durante ajustes entre módulos de hardware e software.
+- Plano de Ação: Testar cada integração em etapas controladas, com simulações e revisões de código.
+
+#### Falhas Graves do Circuito
+- Impacto: Moderado — Podem causar interrupções temporárias, mas são passíveis de correção técnica.
+- Frequência: 50% — Média, considerando os testes e ajustes necessários ao longo da prototipagem.
+- Plano de Ação: Implementar revisões preventivas e utilizar componentes de qualidade comprovada, além da aplicação com .
+
+#### Peças com Defeito
+- Impacto: Alto — Compromete a eficiência e a confiabilidade do sistema.
+- Frequência: 30% — Baixa, tendo em vista o ambiente controlado e a facíl reposição da maioria dos componentes.
+- Plano de Ação: Realizar testes prévios de todos os componentes.
+
+#### Mudança nos Dados Finais
+- Impacto: Baixo — Pode afetar pequenas calibrações, mas não inviabiliza o funcionamento geral.
+- Frequência: 30% — Ocorrência pontual, geralmente em ajustes de software.
+- Plano de Ação: Estabelecer controle de versões e validar resultados após cada alteração.
+
+### OPORTUNIDADES
+
+#### Automatizar a Detecção de Ruídos
+- Impacto: Muito Alto — Representa o principal ganho tecnológico do projeto, com potencial de reduzir tempo de resposta e aumentar a precisão da análise.
+- Frequência: 90% — Alta, considerando o foco central da aplicação e sua viabilidade técnica.
+- Ação Estratégica: Investir em testes de calibração e otimização dos algoritmos para aprimorar o desempenho da automação.
+
+#### Melhorar a Segurança dos Dados
+- Impacto: Muito Alto — Garante maior confiabilidade do sistema e protege as informações coletadas.
+- Frequência: 50% — Média, com grande potencial de aprimoramento durante as fases de integração.
+- Ação Estratégica: Adotar protocolos de segurança digital e armazenar dados em ambientes protegidos.
+
+#### Novos Aprendizados Impacto: 
+- Alto — Proporciona crescimento técnico e metodológico para a equipe envolvida.
+- Frequência: 70% — Probabilidade alta, decorrente da prática e resolução de problemas reais.
+- Ação Estratégica: Registrar aprendizados e disseminar boas práticas entre os membros da equipe.
+
+#### Encontrar Novas Vibrações Problemáticas 
+- Impacto: Muito Alto — Permite expandir a capacidade do sistema de detecção para identificar padrões de vibração ainda não catalogados, contribuindo para a melhoria contínua do desempenho do equipamento.
+- Frequência: 70% — Alta probabilidade, considerando a natureza experimental e exploratória do projeto.
+- Ação Estratégica: Coletar e analisar novas amostras de dados vibracionais, integrando-as ao modelo para aumentar sua precisão e abrangência.
+
+### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
+
+_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto.
+_A Lei nº 13.709/2018, conhecida como Lei Geral de Proteção de Dados Pessoais (LGPD), define diretrizes essenciais e obrigatórias para a coleta, o tratamento e o armazenamento de dados pessoais. Inspirada na GDPR (General Data Protection Regulation), em vigor desde 2018 na União Europeia, essa legislação trouxe impactos significativos para empresas e consumidores. A LGPD tem papel fundamental na garantia dos direitos fundamentais de privacidade e liberdade, sendo aplicável tanto a grandes empresas quanto a pequenos negócios._
+
+#### 3.1.6.1 Informações gerais sobre a empresa / organização
+O Inteli - Insituto de Tecnologia e Liderança, pessoa jurídica de direito privado, localizado na Av. Prof. Almeida Prado, 532 - Butantã - São Paulo / SP, inscrita no CNPJ/MF sob o nº 28.226.170/0001-08 a sua privacidade é levada totalmente a sério e preza pela segurança e proteção de dados de todos os clientes, parceiros e usuários.
+
+#### 3.1.6.2 Informações sobre o tratamento de dados
+O tratamento de Dados Pessoais se refere a qualquer tipo de ação realizada sobre dados pessoais, seja de forma automatizada ou manual. Isso inclui atividades como coleta, registro, organização, categorização, armazenamento, modificação, atualização, acesso, consulta, uso, compartilhamento, disseminação, disponibilização, combinação, limitação, exclusão ou destruição dos dados. Além disso, é considerado tratamento qualquer outra atividade relacionada aos dados pessoais conforme definido pela legislação aplicada.
+Leis de Proteção de Dados incluem todas as normas e regulamentos que tratam do uso e manipulação de dados pessoais, incluindo, entre outras, a Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD).
+
+
+#### 3.1.6.3 Quais são os dados coletados
+Os dados coletados estarão relacionados apenas a força, aceleração e tipo de pista.
+
+#### 3.1.6.4 Onde os dados são coletados
+Os dados são coletados através de dispositivos de IoT, por meio de sensores colocados no dispositivo, que será acoplado no carro.
+
+#### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+Os dados coletados serão usados para desenvolver um **sinal de entrada genérico** destinado à análise do tipo *e-line* em veículos automotivos.  
+Esse sinal ajudará na identificação de ruídos do tipo **Squeak and Rattle**, permitindo:
+
+1. **Melhorar a precisão e a confiabilidade** das análises de **NVH (Noise, Vibration, and Harshness)**;  
+2. **Criar um padrão de excitação** que represente diferentes condições de uso do veículo;  
+3. **Viabilizar, futuramente, a automação e a padronização** desse tipo de avaliação em projetos **Renault**.  
+
+Além disso, a implementação do **protótipo IoT** com transmissão de dados via **MQTT** permitirá o **monitoramento contínuo** e a **aquisição de dados em tempo real**, facilitando a **detecção precoce de anomalias** e contribuindo para a **manutenção preditiva** dos equipamentos de teste envolvidos.
+
+
+#### 3.1.6.6 Onde os dados ficam armazenados
+Os dados coletados serão armazenados em um banco de dados, como nos notebooks dos integrantes do grupo no desenvolvimento do projeto.
+
+#### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
+ Os dados de força, aceleração e tipo de pista podem ser retidos por 10 semanas, a plena realização do projeto e desenvolvimento do dispositivo.
+
+
+#### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+O uso de cookies é dispensável, uma vez que a solução é dedicada à monitoração de equipamentos via IoT, sem envolvimento de portais web ou interação com usuários finais.
+
+#### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
+O compartilhamento de dados é feito apenas entre os integrantes da turma 15, professores do Inteli e os parceiros de projeto, como a Renault. Esse acesso serve somente para o desenvolvimento do sistema, seguindo as regras de segurança e privacidade da LGPD.
+
+#### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+Nosso grupo implementa medidas técnicas e administrativas alinhadas à Lei Geral de Proteção de Dados (LGPD) para garantir a segurança das informações pessoais sob nossa responsabilidade.
+
+
+#### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
+Você tem o direito de, a qualquer momento, solicitar: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados inadequados, portabilidade para outro provedor (respeitados nossos segredos comerciais), exclusão de dados baseados em consentimento (dentro dos limites legais), informação sobre compartilhamento com terceiros, esclarecimentos sobre recusa de consentimento e revogação do mesmo. Seus pedidos serão analisados com cuidado, podendo ser solicitada confirmação de identidade para segurança, mas o atendimento pode sofrer restrições devido a obrigações legais.
+
+#### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
+Se você deseja exercer algum dos direitos mencionados na Política de Privacidade e/ou nas Leis de Proteção de Dados, ou tiver dúvidas sobre o Tratamento dos seus Dados Pessoais, entre em contato pelo e-mail [inteli@inteli.edu.br](https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=inteli@inteli.edu.br)
+
+#### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+O Encarregado de Proteção de Dados (Data Protection Officer – DPO) tem a função essencial de assegurar que a organização esteja em conformidade com as diretrizes da Autoridade Nacional de Proteção de Dados (ANPD). Para entrar em contato com o DPO, utilize o e-mail [inteli@inteli.edu.br](https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=inteli@inteli.edu.br)
+### 3.1.7. Bill of Material (BOM) (sprint 1)
+A Bill of Material, ou simplesmente BOM, é uma ferramenta importante em qualquer projeto de engenharia. Ela funciona como uma lista completa de todos os componentes necessários para construir um produto, atuando como uma espécie de “receita” do projeto. Cada item da BOM traz informações, como o código do componente, o preço unitário e a quantidade necessária para finalizar o trabalho. Além de orientar a montagem, essa lista também ajuda no orçamento, na compra de materiais e no controle do estoque. Com o objetivo de estimar melhor o custo dos componentes, foram utilizadas diversas fontes para pequisa, que estão listadas abaixo. A partir dessa pesquisa e do uso da BOM, foi criada a tabela apresentada a seguir.
+
+| Peça                                   | Quantidade | Preço aproximado em 2025 (R$)| Fonte |
+|----------------------------------------|-------------|------------------|--------|
+| Acelerômetro MMA845x                   | 1 | R$ 24,16 | [Mercado Livre – Módulo Sensor Acelerômetro 3 Eixos MMA8452](https://produto.mercadolivre.com.br/MLB-1343810724-modulo-sensor-acelermetro-3-eixos-mma8452-gy-45-_JM?utm_source=chatgpt.com) |
+| Módulo Piezo (sensor de vibração)      | 1 | R$ 24,90 | [Mercado Livre – Sensor Vibração Toque Piezoelétrico 20mm](https://www.mercadolivre.com.br/modulo-piezoeletrico-sensor-de-toque-e-vibraco/p/MLB32811259#polycard_client=search-nordic&search_layout=grid&position=3&type=product&tracking_id=38db1751-b8a2-4d31-800b-be3257931750&wid=MLB3690224609&sid=search) |
+| Módulo Wi-Fi ESP8266                   | 1 | R$ 29,90 | [Mercado Livre – Módulo Wi-Fi ESP8266 ESP12F](https://www.mercadolivre.com.br/modulo-wifi-esp8266-esp-01-wireless-serial-iot-sem-fio/p/MLB32625848?pdp_filters=item_id:MLB3615300835#is_advertising=true&searchVariation=MLB32625848&backend_model=search-backend&position=1&search_layout=grid&type=pad&tracking_id=ab7e0f73-675f-4be2-b32b-7725c586c6c9&ad_domain=VQCATCORE_LST&ad_position=1&ad_click_id=ZmFkNGI3OTEtNWUxYi00MzQ3LWJkMDAtNDgzNTAyMzQ1NmYx) |
+| Display LCD 16×2                       | 1 | R$ 26,90 | [Curto Circuito – Display LCD 16x2 BackLight Azul](https://curtocircuito.com.br/display-lcd-16x2-backlight-azul.html?srsltid=AfmBOorcmZ7ofMizs1qw3Rr1Ukg5qs-7zhGpUsm_x7zcvPJvuzyAt-iB&utm_source=chatgpt.com) |
+| LED (kit 25 × 5 mm)                   | 1 | R$ 29,75 | [Kit 25 Led Vermelho 25 Verde 5mm Difuso Arduino Eletronica Cor da luz Verde e Vermelho](https://www.mercadolivre.com.br/kit-25-led-vermelho-25-verde-5mm-difuso-arduino-eletronica-cor-da-luz-verde-e-vermelho/p/MLB28877577#polycard_client=search-nordic&search_layout=stack&position=24&type=product&tracking_id=5a3d6344-ea96-49ba-97ea-fb987d8fecf4&wid=MLB4296281748&sid=search) |
+| Regulador de tensão 7805               | 1 | R$ 24,12 | [Mercado Livre – Regulador de Tensão 7805 5V](https://www.mercadolivre.com.br/10-unidades-7805-lm7805-regulador-tenso-5v-to-220-arduino/p/MLB2041083812#polycard_client=search-nordic&search_layout=grid&position=1&type=product&tracking_id=f2397a38-37ff-427c-a1da-68564ee99a86&wid=MLB3381375037&sid=search) |
+
+A criação da Bill of Material representa uma etapa essencial em qualquer projeto que envolva a construção ou montagem de um produto. Essa lista detalhada permite que os profissionais tenham uma compreensão completa dos recursos e componentes necessários para o desenvolvimento do projeto. No caso analisado, com base na BOM e nas informações obtidas nas diversas fontes citadas, foi possível calcular um custo total aproximado de R$ 132,83. Apesar de ser uma estimativa, esse valor oferece um ponto de referência confiável para o planejamento financeiro e para orientar decisões estratégicas. Além disso, a BOM também especifica a quantidade de cada componente, informação indispensável para garantir uma montagem eficiente e evitar falhas ou desperdícios. Em síntese, a Bill of Material não apenas organiza e estrutura o processo de planejamento, mas também serve como um guia prático para assegurar a execução precisa e bem-sucedida do projeto.
+
+
+## 3.2. Domínio de Fundamentos de Experiência de Usuário
+
+### 3.2.1. Personas
+
+&emsp; No desenvolvimento de produtos e serviços — especialmente em projetos de tecnologia, engenharia e experiência do usuário — o uso de **personas** é uma prática amplamente adotada para orientar decisões de design e desenvolvimento. Uma persona é uma representação fictícia, porém plausível, de um usuário-alvo, construída a partir de dados qualitativos e quantitativos sobre seus comportamentos, necessidades, motivações e objetivos. Essa abordagem ajuda as equipes a manterem o foco nas expectativas reais do público, reduzindo suposições e alinhando o projeto às demandas concretas.  
+
+&emsp; De acordo com **Cooper et al. (2014)**, personas funcionam como arquétipos que sintetizam as principais características de determinados segmentos de usuários, permitindo que designers, engenheiros e desenvolvedores fundamentem suas escolhas em evidências, e não em opiniões subjetivas. Quando aplicadas em documentos técnicos e estratégicos, elas garantem que o produto final seja relevante, funcional e verdadeiramente centrado no usuário. 
+
+&emsp; O projeto tem como objetivo o desenvolvimento de um **protótipo IoT** capaz de coletar dados de **aceleração (A × t)** e **força (F × t)** a partir de sensores piezoelétricos e acelerômetros instalados em veículos durante ensaios de pista. Esses dados serão transmitidos via protocolo **MQTT** para uma **plataforma as a service**, gerando uma **base de dados padronizada e acessível** para futuras análises de ruídos do tipo *Squeak and Rattle*.  
+
+&emsp; Para garantir que a solução atenda às reais necessidades dos envolvidos no processo, foram elaboradas três **personas representativas dos principais perfis impactados pelo sistema**. Cada uma foi definida com base em na compreensão das responsabilidades técnicas dentro do contexto Renault. 
+
+&emsp; Segue abaixo as 3 personas desenvolvidas:
+
+<br>
+<div align="center" width="100%">
+
+<sub>Persona Carlos - Cliente Final.</sub>
+<br>
+<br>
+<img src="./assets/persona-1.jpg">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+<br>
+
+<br>
+<div align="center" width="100%">
+
+<sub>Persona Juliana - Piloto de Testes.</sub>
+<br>
+<br>
+<img src="./assets/persona-2.jpg">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+<br>
+<div align="center" width="100%">
+
+<sub>Persona 3.</sub>
+<br>
+<br>
+<img src="./assets/persona-3.jpg">
+<br>
+<br>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+&emsp; A partir da criação das três personas e da análise do impacto da solução proposta, foi possível compreender de forma mais clara como diferentes perfis dentro da Renault são afetados pelos problemas relacionados aos ruídos do tipo *Squeak and Rattle*, bem como identificar como a aplicação IoT pode melhorar seus processos e experiências.
+
+&emsp; Primeiro, **Carlos Henrique Oliveira** representa o **cliente final**, que vivencia diretamente os efeitos da qualidade percebida nos veículos Renault. Ele é impactado pela solução de forma indireta, uma vez que o aprimoramento dos testes e a criação do banco de dados contribuem para carros mais silenciosos, confortáveis e confiáveis.
+
+&emsp; Em seguida, **Juliana Martins da Silva**, **piloto de testes**, é a persona **secundária**, sendo uma das principais usuárias do sistema IoT. Ela utiliza sensores piezoelétricos e acelerômetros para coletar dados durante os testes, enviando essas informações para o banco de dados que servirá de base para as análises e melhorias no processo de validação dos veículos.
+
+&emsp; Por fim, **Rafael Moreira Alves** , **engenheiro de produção**, é a persona **terciária**. Ele utiliza os dados estruturados e consolidados no banco para ajustar parâmetros de montagem, reduzir falhas e melhorar a eficiência da linha de produção. Dessa forma, o sistema desenvolvido contribui para a integração entre testes e manufatura, fortalecendo o controle de qualidade e a tomada de decisões baseada em dados.
+
+&emsp; Essa análise conjunta das personas permite compreender como a solução impacta diferentes níveis do processo — desde os testes em pista até a percepção final do cliente — tornando o desenvolvimento do sistema mais direcionado, eficiente e alinhado às necessidades reais da Renault.
+
+
+<br>
+
+&emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
+
+### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+
+_Coloque aqui seu Mapa de Jornada do Usuário:_
+
+- _Ferramenta visual da sequência de interações do usuário._
+- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
+- _Identifica oportunidades de melhoria na experiência._
+- _Fazer pelo menos um mapa de jornada do usuário_
+
+_Coloque aqui seu Storyboard:_
+
+- _Ilustração sequencial da interação do usuário com a solução._
+- _Enfatiza fluxo, interações e narrativa visual._
+- _Destaca pontos de atrito ou oportunidades na experiência._
+- _Criar ao menos um storyboard._
+
+## 3.3. Solução Técnica
+
+_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
+
+### 3.3.1. Requisitos Funcionais (sprint 1)
+
+Os requisitos funcionais e as regras de negócio são elementos essenciais no desenvolvimento de projetos, especialmente em sistemas e soluções tecnológicas. Os requisitos funcionais definem as funcionalidades específicas que o sistema deve executar, descrevendo o comportamento esperado em resposta às interações do usuário ou do ambiente. Já as regras de negócio estabelecem as políticas, restrições e condições que orientam os processos e decisões da organização, garantindo que o sistema esteja alinhado aos objetivos estratégicos e às necessidades do negócio (SOMMERVILLE, 2011).
+A definição clara de requisitos funcionais e regras de negócio é crucial para o sucesso de um projeto, pois eles fornecem a base para o planejamento, desenvolvimento e validação da solução. Esses elementos asseguram que o sistema atenda às expectativas dos stakeholders, promovendo alinhamento entre as necessidades do negócio e a implementação técnica. Além disso, minimizam riscos de retrabalho, falhas de comunicação e desvios de escopo, contribuindo para a entrega de um produto eficiente, funcional e alinhado aos objetivos estratégicos (SOMMERVILLE, 2011).
+A tabela a seguir descreve os Requisitos Funcionais (RF) do protótipo de Sistema IoT para Aquisição e Análise de Dados de Squeak and Rattle, conforme as demandas do projeto Renault/Inteli e os critérios de avaliação para nota máxima.
+
+Os requisitos foram elaborados para cobrir as funcionalidades essenciais do MVP (Produto Mínimo Viável), que incluem a aquisição de dados, a comu 'nicação IoT e a preparação para visualização em plataforma as a service.
+
+| **RF#** | **Descrição (Visão de Funcionalidades)** | **Regra de Negócio** |
+|:--------|:------------------------------------------|:----------------------|
+| **RF01** | O sistema embarcado deve realizar a coleta contínua e simultânea de dados de aceleração (A x t) e força (F x t) através dos sensores (MPU6050 e Potenciômetro). | A frequência de amostragem dos sensores deve ser alta o suficiente para capturar sinais dinâmicos associados ao Squeak and Rattle. |
+| **RF02** | O sistema deve se conectar à rede Wi-Fi configurada para estabelecer a comunicação IoT. | A solução deve tentar a reconexão automática em caso de perda de sinal Wi-Fi, garantindo a continuidade da transmissão de dados. |
+| **RF03** | O sistema deve transmitir os dados de aceleração e força, em tempo real, utilizando o protocolo MQTT para um endpoint de plataforma as a service. | Os dados devem ser formatados em um payload JSON padronizado antes do envio via MQTT, contendo metadados como timestamp e ID do dispositivo. |
+| **RF04** | O sistema deve exibir no display LCD (16x2) os valores atuais de aceleração e força, permitindo o monitoramento local em tempo real. | A exibição no LCD deve ser atualizada em intervalos regulares (ex: 500ms) e deve ser clara para o operador. |
+| **RF05** | O sistema deve acionar um indicador visual (LED) quando a magnitude da aceleração exceder um limite de criticidade pré-definido (simulando um alerta de S&R). | O limite de aceleração crítica é definido em 15.0 m/s² (valor de exemplo) e o LED deve permanecer aceso enquanto a condição for verdadeira. |
+| **RF06** | O sistema deve permitir que o operador acione um botão físico para registrar os valores de pico de aceleração e força desde o início da sessão de teste. | O registro de pico deve ser exibido no Serial Monitor e no LCD (indicador 'P'), e os valores máximos devem ser mantidos até o próximo reset do sistema. |
+| **RF07** | A plataforma as a service deve receber os dados via MQTT e armazená-los em uma estrutura básica de banco de dados para posterior análise. | A estrutura do banco de dados deve garantir a rastreabilidade e integridade dos dados (armazenando ID do dispositivo, timestamp, aceleração e força). |
+| **RF08** | A plataforma as a service deve fornecer uma representação gráfica (dashboard) dos dados de aceleração e força em função do tempo. | O dashboard deve permitir a visualização dos dados mais recentes e o histórico de uma sessão de teste. |
+| **RF09** | O sistema deve incluir uma chave de identificação única para o dispositivo (Device ID) no payload de transmissão MQTT. | O Device ID deve ser configurado no código e ser utilizado pela plataforma para identificar e segregar os dados de diferentes equipamentos de teste. |
+| **RF10** | O sistema deve permitir a configuração inicial dos parâmetros de conexão (SSID, Senha, Broker MQTT, Tópico) de forma acessível. | Os parâmetros de conexão devem ser definidos como constantes no código (ou lidos de uma fonte de configuração) e não devem ser alteráveis durante a execução. |
+
+
+
+Relação com as Demandas e Problemas de Negócios
+
+Estes requisitos funcionais atacam diretamente o Problema de Negócio (a necessidade de um sinal de entrada padronizado para a análise e-line de Squeak and Rattle) e o Objetivo do projeto (Desenvolver um protótipo IoT para aquisição e transmissão de dados).
+
+•
+RF01, RF03, RF07: Garantem a Aquisição e Armazenamento dos sinais dinâmicos (A x t e F x t), que é a base para a criação do "sinal de entrada genérico" desejado pela Renault.
+
+•
+RF05, RF06: Introduzem a Lógica de Criticidade e Registro de Eventos, permitindo que os engenheiros da Renault identifiquem e analisem os momentos exatos em que o fenômeno S&R ocorre.
+
+•
+RF02, RF08, RF09: Asseguram a Conectividade IoT e a Visualização, transformando os dados brutos em informação acessível e rastreável (MVP), o que é fundamental para a "melhor precisão nas análises e-line".
+
+A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto, levará à implementação do MVP e à consolidação da base tecnológica para futuras expansões, como a análise automatizada com IA (diferencial desejável).
+
+
+
+### 3.3.2. Requisitos Não Funcionais (sprint 2)
+
+_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+
+| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
+| -------- | --------------------------------------------------------- | ------------------------------------ |
+| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
+| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
+
+### 3.3.3. Arquitetura da Solução (sprint 3)
+
+_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+
+\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+
+Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+
+O diagrama de arquitetura deve:\_
+
+- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
+- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
+- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
+- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
+- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
+- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+
+### 3.3.4. Arquitetura do Protótipo(sprint 4)
+
+_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+
+\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+
+Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+
+- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
+- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
+- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
+- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
+- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
+- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
+  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+
+| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
+| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+
+### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
+
+\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+
+Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+
+A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+
+## 3.4. Resultados
+
+_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
+
+### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+
+Veja aqui o [protótipo dentro do simuador do wokwi](https://wokwi.com/projects/445738885646935041)
+
+
+O Wokwi nos possibilita testar lógica e comportamento de componentes antes da implementação física. Como alguns componentes não estão disponíveis no simulador — por exemplo, o **sensor piezoelétrico**, que utilizaremos na solução final —, adaptamos o protótipo para utilizar um **potenciômetro**, que permite simular alterações de frequência e entender como o sistema reagiria a mudanças de potencial.
+
+Como teste inicial, utilizamos o **diferencial do potenciômetro** para acionar um **LED**, indicando a leitura de sinais em função da mudança de potencial. Esse teste mostrou que é possível alcançar o objetivo de monitorar variações de frequência, mesmo usando componentes simulados. Como segue na tabela a seguir nos números 01 e 02. Para mais informações assista ao vídeo [demonstrativo dessa situação de teste.](\..\..\assets\testeprototipo.mp4)
+
+---
+
+### Situações de Teste no Simulador
+
+| #  | Bloco | Componente de entrada | Leitura da entrada | Componente de saída | Leitura da saída | Descrição |
+|----|-------|----------------------|------------------|-------------------|-----------------|-----------|
+| 01 | Leitura de frequência simulada | Potenciômetro | Valor < 2000 | LED vermelho | Desligado | Quando o potenciômetro está abaixo do limiar, o LED permanece apagado |
+| 02 | Leitura de frequência simulada | Potenciômetro | Valor ≥ 2000 | LED vermelho | Acendido | Quando o potenciômetro ultrapassa o limiar, o LED acende indicando mudança de potencial |  
+
+
+| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
+| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
+| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
+
+### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
+
+_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
+Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+
+| **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
+| ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
+
+_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
+Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+
+| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+
+_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
+**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
+Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+### 3.4.5. Protótipo Final do Projeto (sprint 5)
+
+_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
+Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+## <a name="c4"></a>4. Conclusões e Recomendações
+
+_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+
+## <a name="c5"></a>5. Referências
+CANAL VE. BYD supera Renault e Nissan em vendas no ano de 2025 no Brasil. CanalVE, 08 maio 2025. Disponível em: https://canalve.com.br/byd-supera-renault-e-nissan-em-vendas-no-ano-de-2025-no-brasil/. Acesso em: 24 out. 2025.
+
+GAZETA DO POVO. Comparativo Renault Kwid chama para briga os rivais do degrau acima. Gazeta do Povo, 06 out. 2024. Disponível em: https://www.gazetadopovo.com.br/automoveis/comparativo-renault-kwid-chama-para-briga-os-rivais-do-degrau-acima-0w8hflaoxqhxz120yx2vx1ckd/. Acesso em: 24 out. 2025.
+
+INVESTNEWS. Renault no divã: novos carros, Geely e o desafio de voltar a ser relevante no Brasil. InvestNews, 18 ago. 2025. Disponível em: https://investnews.com.br/negocios/renault-no-diva-novos-carros-geely-e-o-desafio-de-voltar-a-ser-relevante-no-brasil/. Acesso em: 24 out. 2025.
+
+USEBARATAO. Motores em transição: o mercado automotivo brasileiro em 2025. Use Baratao, 05 ago. 2025. Disponível em: https://usebaratao.com.br/motores-em-transicao-o-mercado-automotivo-brasileiro-em-2025/. Acesso em: 24 out. 2025.
+
+RENAULT BRASIL. Renault no Brasil. Renault.com.br, 2025. Disponível em: https://www.renault.com.br/renault-no-brasil.html. Acesso em: 24 out. 2025.
+
+DCF MODELING. Renault SA (RNO.PA): Porter's 5 Forces Analysis. DCF Modeling, 31 dez. 2022. Disponível em: https://dcfmodeling.com/products/rnopa-porters-five-forces-analysis. Acesso em: 24 out. 2025.
+
+IG CARROS. Marcas chinesas Brasil 2025. IG, 15 jan. 2025. Disponível em: https://carros.ig.com.br/2025-01-15/marcas-chinesas-brasil-2025.html. Acesso em: 24 out. 2025.
+
+AUTO ESPORTE. Renault Kardian carro do ano 2025: vencedor categoria. AutoEsporte, 15 nov. 2024. Disponível em: https://autoesporte.globo.com/conteudo-de-marca/carro-do-ano/noticia/2024/11/renault-kardian-carro-do-ano-2025-vencedor-categoria.ghtml. Acesso em: 24 out. 2025.
+
+ESTAPAR. Tendências mobilidade 2025: 5 inovações que estão transformando o setor. Estapar, 2025. Disponível em: https://site.estapar.com.br/blog/tendencias-mobilidade-2025-5-inovacoes-que-estao-transformando-setor. Acesso em: 24 out. 2025.
+
+TORRES, Ricardo Lobato; CARIO, Silvio Antônio Ferraz. A governança da cadeia global de valor na indústria automobilística: um estudo de caso. Revista Econômica de Niterói, v. 14, n. 1, p. 73-91, jun. 2012. Disponível em: https://www.periodicos.uff.br/revistaeconomica/article/viewFile/34841/20097. Acesso em: 24 out. 2025.
+
+MAGRETTA, Joan. Entendendo Michael Porter. Rio de Janeiro: Elsevier, 2019. 312 p.
+
+[1] RD Station. _O que é Persona? Entenda a importância e como criar para sua empresa_. Disponível em: [https://www.rdstation.com/blog/o-que-e-persona/](https://www.rdstation.com/blog/o-que-e-persona/). Acesso em: 20 out. 2025.
+
+[2] OSTERWALDER, Alexander; PIGNEUR, Yves; BERNARDA, Greg; SMITH, Alan.
+Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
+
+[3] SOMMERVILLE, I. Engenharia de Software. 9. ed. São Paulo: Pearson, 2011.
