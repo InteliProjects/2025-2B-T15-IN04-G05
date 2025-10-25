@@ -90,14 +90,24 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+&nbsp; &nbsp; &nbsp; &nbsp;Para entender o problema a ser resolvido, é necessário analisar o problema físico centra o qual a Renault enfrenta: Squeak, atrito intermitente entre duas superfícies, onde gera vibrações de baixa amplitude e alta frequência e Rattle, problema relacionado com o impacto ou folga entre componentes, gerando vibrações de maior amplitude e menor frequência, sendo ambos ligados ao modo como as peças do carro respondem às excitações externas, ou seja, ao modo de vibração da estrutura, devido a irregularidades de uma determinada pista. Dessa forma, esses ruídos não apenas afetam a percepção de qualidade do cliente final, como também, aumentam o tempo e o custo de desenvolvimento e manutenção do veículo. Portanto, o desafio trazido pela Renault é detectar, compreender e fornecer dados a respeito das vibrações causadas pelos fenômenos físicos supracitados.
+
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema Iot embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
+
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+&nbsp; &nbsp; &nbsp; &nbsp;O sistema Iot será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
+
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+&nbsp; &nbsp; &nbsp; &nbsp;O primeiro benefício trazido seria a redução significativa de tempo e custo nos testes, eliminando a necessidade de múltiplos protótipos físicos. Ademais, o aumento da precisão na raiz do problema, graças ao uso de dados objetivos e análises matemáticas. Outrossim, com a solução desenvolvida os clientes finais terão uma maior qualidade de entrega do produto, gerando assim uma grande satisfação percebida. Por fim, uma automação do diagnóstico, reduzindo a dependência da percepção humana de ruído.
+
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+&nbsp; &nbsp; &nbsp; &nbsp; O projeto será bem sucedido se o sistema for capaz de garantir os seguintes requisitos: Detecção e classificação corretamente dos eventos de Squeak e Rattle, diferenciando-os de ruídos normais de operação. Geração de dados consistentes e de alta fidelidade, que possam ser de bom uso para os engenheiros da Renault. Por fim, a redução do tempo médio de diagnóstico das vibrações em relação ao processo atual. A medida usada para o avaliar será a taxa de acerto na identificação dos fenômenos físicos centrais ( comparando resultados automáticos com testes físicos de validação), além do tempo médio de detecção  e análise (antes e depois da implementação do sistema). Em adição, o custo médio por teste (redução em comparação com o processo manual) e o índice de ruído residual em protótipos finais (comparando níveis de vibração antes e depois das correções).
+
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
