@@ -6,29 +6,28 @@
 
 <br>
 
-# Nome do projeto
+# Detector de Ruidos
 
-## Nome do grupo
+## LogBait
 
 ## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
+- <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
+- <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a> 
+- <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">Lucas Lopes</a>
+- <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">Guilherme Schmidt</a>
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Claudio André</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Bruna Mayer</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Rafael Ricado</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">André Godoi</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">Geraldo Magela</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Ana Cristina</a> 
 
 ## 📜 Descrição
 
@@ -58,7 +57,7 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2023
+* 0.5.0 - 24/10/2023
     * 
 * 0.4.0 - XX/XX/2023
     * 
