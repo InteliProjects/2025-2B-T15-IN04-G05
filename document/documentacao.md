@@ -288,6 +288,7 @@ Com base nessa abordagem, a seguir estão os principais riscos e oportunidades l
 
 <p align="center"><img src="..\assets\matrix-risk.png" alt="Matriz de Riscos"/></p>
 
+<p align="center">Fonte: material produzido pelos autores (2025).</p>
 <p align="center">Fonte: Material produzido pelos autores (2025).</p>
 
 ### AMEAÇAS
@@ -341,6 +342,7 @@ Com base nessa abordagem, a seguir estão os principais riscos e oportunidades l
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
+_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto.
 _A Lei nº 13.709/2018, conhecida como Lei Geral de Proteção de Dados Pessoais (LGPD), define diretrizes essenciais e obrigatórias para a coleta, o tratamento e o armazenamento de dados pessoais. Inspirada na GDPR (General Data Protection Regulation), em vigor desde 2018 na União Europeia, essa legislação trouxe impactos significativos para empresas e consumidores. A LGPD tem papel fundamental na garantia dos direitos fundamentais de privacidade e liberdade, sendo aplicável tanto a grandes empresas quanto a pequenos negócios._
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
@@ -598,10 +600,22 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+Veja aqui o [protótipo dentro do simuador do wokwi](https://wokwi.com/projects/445738885646935041)
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+
+O Wokwi nos possibilita testar lógica e comportamento de componentes antes da implementação física. Como alguns componentes não estão disponíveis no simulador — por exemplo, o **sensor piezoelétrico**, que utilizaremos na solução final —, adaptamos o protótipo para utilizar um **potenciômetro**, que permite simular alterações de frequência e entender como o sistema reagiria a mudanças de potencial.
+
+Como teste inicial, utilizamos o **diferencial do potenciômetro** para acionar um **LED**, indicando a leitura de sinais em função da mudança de potencial. Esse teste mostrou que é possível alcançar o objetivo de monitorar variações de frequência, mesmo usando componentes simulados. Como segue na tabela a seguir nos números 01 e 02. Para mais informações assista ao vídeo [demonstrativo dessa situação de teste.](\..\..\assets\testeprototipo.mp4)
+
+---
+
+### Situações de Teste no Simulador
+
+| #  | Bloco | Componente de entrada | Leitura da entrada | Componente de saída | Leitura da saída | Descrição |
+|----|-------|----------------------|------------------|-------------------|-----------------|-----------|
+| 01 | Leitura de frequência simulada | Potenciômetro | Valor < 2000 | LED vermelho | Desligado | Quando o potenciômetro está abaixo do limiar, o LED permanece apagado |
+| 02 | Leitura de frequência simulada | Potenciômetro | Valor ≥ 2000 | LED vermelho | Acendido | Quando o potenciômetro ultrapassa o limiar, o LED acende indicando mudança de potencial |  
+
 
 | **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
 | ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
