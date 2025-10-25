@@ -11,12 +11,12 @@
 ## LogBait
 
 ## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/victorbarq/">Eduardo Jesus</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Lucas Pomin</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">João Agmont</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Leandro Filho</a> 
+- <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
+- <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
+- <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a> 
+- <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a> 
 - <a href="https://www.linkedin.com/in/victorbarq/">Lucas Lopes</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Leonardo Corbi</a> 
+- <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a> 
 - <a href="https://www.linkedin.com/in/victorbarq/">Guilherme Schmidt</a>
 
 ## 👩‍🏫 Professores:
