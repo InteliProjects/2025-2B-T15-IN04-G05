@@ -63,7 +63,7 @@ _Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenci
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados
 
