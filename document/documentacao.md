@@ -1,8 +1,6 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
-## Nome do Grupo
+## LogBait
 
 #### Nomes dos integrantes do grupo
 
@@ -499,11 +497,37 @@ _Coloque aqui seu Mapa de Jornada do Usuário:_
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
+## 3.2.2.2 Storyboards
 
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
+
+&emsp; No contexto do presente projeto, em que a Renault implementa um sistema IoT para detecção e análise de ruídos (Squeak & Rattle) em veículos, a utilização de storyboards permitiu visualizar de forma concreta o fluxo de interação entre o piloto de testes e o sistema, bem como a experiência final do cliente. Com isso foi possível identificar pontos críticos, alinhar decisões de design e maximizar o valor percebido pelo usuário.
+
+&emsp; A seguir, apresentam-se dois storyboards detalhados: um voltado para a jornada da piloto de testes e outro para a experiência do cliente final: 
+
+<div align="center">
+
+   <sub>Figura X: Storyboard da Persona Juliana Martins (Piloto de Testes) </sub>
+
+   <img src="../assets/">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+### DESCREVER TODA A STORYBOARD COM BASE NO GIRTHUB QUE ETSÁ NO CARD DO GRUPO
+
+<div align="center">
+
+   <sub>Figura X: Storyboard da Persona Carlos Henrique (Cliente Final) </sub>
+
+   <img src="../assets/">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+### DESCREVER TODA A STORYBOARD COM BASE NO GIRTHUB QUE ETSÁ NO CARD DO GRUPO
 
 ## 3.3. Solução Técnica
 
