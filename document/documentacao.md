@@ -551,12 +551,35 @@ A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Os requisitos não funcionais representam as propriedades e restrições de qualidade que definem como o sistema deve se comportar durante sua operação. Diferentemente dos requisitos funcionais, que especificam o que o sistema faz, os não funcionais estabelecem parâmetros de desempenho, segurança, confiabilidade, disponibilidade, manutenção e usabilidade, assegurando que o sistema atenda aos padrões esperados de eficiência. De acordo com Sommerville (2011), os requisitos não funcionais são determinantes para a aceitação e qualidade global de uma solução tecnológica, pois influenciam diretamente a experiência do usuário e a viabilidade operacional do produto.
 
-| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
-| -------- | --------------------------------------------------------- | ------------------------------------ |
-| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
-| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
+
+No contexto deste projeto, que envolve o desenvolvimento de um sistema IoT, os requisitos não funcionais têm papel fundamental na garantia da precisão dos dados coletados, na segurança da transmissão via MQTT, e na eficiência do processamento em nuvem. A definição criteriosa desses requisitos assegura que o protótipo opere com desempenho confiável, mesmo em condições experimentais de pista, mantendo integridade, rastreabilidade e disponibilidade das informações. A tabela a seguir apresenta os Requisitos Não Funcionais (RNF) do sistema proposto, elaborados conforme as demandas técnicas e operacionais do projeto e os critérios de qualidade necessários para a validação do protótipo.
+
+
+| RF#   | Descrição (Visão de Funcionalidades) | Regra de Negócio |
+|:------|:-------------------------------------|:-----------------|
+| **RNF01** | O sistema embarcado deve operar em tempo quase real, garantindo aquisição e transmissão contínua dos dados de aceleração e força durante os ensaios. | O intervalo máximo de atraso entre a aquisição do dado e seu envio à nuvem não deve ultrapassar 500 ms, assegurando a coerência temporal das amostras. |
+| **RNF02** | O sistema deve garantir alta confiabilidade na comunicação entre o dispositivo embarcado e a nuvem. | A taxa de perda de pacotes MQTT deve permanecer inferior a 1% e o sistema deve realizar conexões automáticas em caso de falha de rede. |
+| **RNF03** | Os dados coletados e armazenados devem manter integridade e rastreabilidade completas. | Cada registro deve conter timestamp, ID do dispositivo, ID da sessão e tipo de pista, assegurando a reconstrução total de qualquer teste. |
+| **RNF04** | O sistema deve garantir a segurança das informações transmitidas e armazenadas. | Todas as transmissões MQTT devem ocorrer sob protocolo TLS/SSL. |
+| **RNF05** | O sistema deve ser tolerante a falhas e permitir retomada automática da coleta após interrupções. | Em caso de reinicialização ou perda de energia, o dispositivo deve retomar a coleta a partir da última sessão salva localmente (buffer interno). |
+| **RNF06** | O sistema deve ser portátil e compatível com diferentes configurações de hardware de teste. | O firmware deve permitir parametrização via arquivo de configuração (sem necessidade de recompilação), para ajuste de sensores, tópicos MQTT e Wi-Fi. |
+| **RNF07** | O sistema deve apresentar desempenho estável durante longos períodos de teste em campo. | Deve suportar operações contínuas de no mínimo 4 horas sem travamentos, vazamento de memória ou perda de dados. |
+| **RNF08** | O sistema deve atender às boas práticas de sustentabilidade e eficiência energética. | O consumo elétrico total dos sensores e microcontrolador não deve ultrapassar 15% da capacidade nominal da bateria em um ciclo completo de teste. |
+| **RNF09** | O sistema deve garantir compatibilidade com as políticas internas de segurança da Renault e com a LGPD. | Nenhum dado pessoal identificável deve ser coletado, e todos os registros devem seguir o princípio de minimização de dados e uso exclusivo para fins de análise técnica. |
+
+Os requisitos não funcionais definidos sustentam diretamente as demandas e os desafios de negócio do projeto, garantindo que o sistema IoT desenvolvido atenda não apenas às funcionalidades esperadas, mas também aos padrões de qualidade, desempenho e segurança exigidos pela Renault e pelo contexto de testes Squeak and Rattle.
+
+• RNF01, RNF02, RNF07: Asseguram o desempenho em tempo quase real, a confiabilidade da comunicação e a estabilidade operacional, fatores essenciais para garantir a coerência temporal e a integridade dos dados durante os ensaios.
+
+• RNF03, RNF04, RNF09: Estabelecem as bases de segurança, integridade e conformidade legal, garantindo que os dados coletados sejam rastreáveis, protegidos e em conformidade com as políticas internas da Renault e com a LGPD.
+
+• RNF05, RNF06: Promovem tolerância a falhas e portabilidade do sistema, assegurando que o dispositivo possa se recuperar automaticamente de interrupções e ser facilmente configurado em diferentes ambientes de teste, sem necessidade de recompilação.
+
+• RNF08: Enfatiza a eficiência energética e sustentabilidade, reduzindo o consumo de energia e aumentando a autonomia do dispositivo durante os ensaios em campo.
+
+Assim, os requisitos não funcionais contribuem para que o sistema desenvolvido seja confiável, seguro, eficiente e escalável, garantindo a continuidade operacional e fortalecendo a qualidade das análises e-line, alinhando-se às exigências técnicas e estratégicas da Renault.
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
