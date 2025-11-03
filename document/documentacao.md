@@ -515,6 +515,22 @@ _Coloque aqui seu Storyboard:_
 
 </div>
 
+&emsp; Para se orientar com as imagens, abaixo está em texto o que está aconetecendo em cadsa imagem:
+
+&emsp; **Imagem 1:** Juliana instala os sensores nas suspensões do veículo protótipo e prepara o carro para iniciar o ciclo de testes.
+
+&emsp; **Imagem 2:** Com os sensores instalados, Juliana acessa a plataforma IoT no tablet, calibra o sistema e inicia o processo de sincronização.
+
+&emsp; **Imagem 3:**Juliana conduz o veículo na pista de testes, seguindo o roteiro planejado enquanto o sistema coleta e registra os dados.
+
+&emsp; **Imagem 4:** A equipe recebe os dados enviados em tempo real e analisa os eventos registrados, identificando pontos críticos e ruídos detectados.
+
+&emsp; **Imagem 5:** Juliana e a equipe técnica revisam gráficos e relatórios detalhados, comparando frequências e mapeando possíveis origens dos ruídos.
+
+&emsp; **Imagem 6:** Após a análise, a equipe consolida os resultados, documenta correções e define as próximas etapas do ciclo de validação.
+
+&emsp; Agora para ter uma descrição mais detalhada, fizemos uma pequena história de como pode ocorrer a utilização de nosso produto:
+
 &emsp; Na manhã clara de testes na pista da Renault, Juliana se posiciona ao lado do veículo protótipo no pátio técnico. Com o nosso pŕojeto e um tablet em mãos, ela inicia a preparação do protótipo. Seguindo o plano previamente definido, ela instala cada sensor cuidadosamente nos pontos estratégicos do veículo — áreas previamente identificadas com maior incidência de ruídos S&R, neste caso, nas suspensẽos do carro. À medida que fixa cada sensor, o LED de status se acende e o tablet confirma a conexão exibindo “Sensor detectado”. Com tudo posicionado e checado, Juliana confirma a instalação no tablet e aciona a função de sincronização dos sensores, preparando o ambiente para a fase seguinte. Este texto se refere à imagem 1.
 
 &emsp; Com os sensores instalados, Juliana acessa a plataforma IoT pelo tablet. Na interface, visualiza a lista dos dispositivos conectados, indicadores MQTT e botões de controle como “Sincronizar” e “Iniciar Teste”. Ela executa a calibração automática, definindo o perfil de teste – optando entre “pista lisa”, “pista de paralelepipedo” ou “pista de terra”, além de selecionar o carro que está fazendo os testes. A plataforma valida os sensores, ajusta o nível de referência e exibe gráficos em tempo real com o comportamento base do sistema. Assim que o status muda para “Pronto para Teste”, ela seleciona “Iniciar Teste”, enquanto a equipe libera a pista. Este texto se refere à imagem 2.
