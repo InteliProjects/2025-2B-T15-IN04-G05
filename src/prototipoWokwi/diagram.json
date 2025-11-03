@@ -46,13 +46,6 @@
       "attrs": { "pins": "i2c" }
     },
     {
-      "type": "wokwi-mpu6050",
-      "id": "imu1",
-      "top": 301.42,
-      "left": -189.68,
-      "attrs": {}
-    },
-    {
       "type": "wokwi-resistor",
       "id": "r1",
       "top": -15.25,
@@ -107,15 +100,7 @@
     ["btn1:2.l", "bb1:21t.e", "", ["$bb"]],
     ["btn1:1.r", "bb1:23b.j", "", ["$bb"]],
     ["btn1:2.r", "bb1:21b.j", "", ["$bb"]],
-    ["esp:5V", "lcd1:VCC", "red", ["h9.75", "v38.4", "h153.6", "v-124.8"]],
-    ["imu1:INT", "bb2:4b.j", "", ["$bb"]],
-    ["imu1:AD0", "bb2:5b.j", "", ["$bb"]],
-    ["imu1:XCL", "bb2:6b.j", "", ["$bb"]],
-    ["imu1:XDA", "bb2:7b.j", "", ["$bb"]],
-    ["imu1:SDA", "bb2:8b.j", "", ["$bb"]],
-    ["imu1:SCL", "bb2:9b.j", "", ["$bb"]],
-    ["imu1:GND", "bb2:10b.j", "", ["$bb"]],
-    ["imu1:VCC", "bb2:11b.j", "", ["$bb"]]
+    ["esp:5V", "lcd1:VCC", "red", ["h9.75", "v38.4", "h153.6", "v-124.8"]]
   ],
   "dependencies": {}
 }
