@@ -557,7 +557,7 @@ Os requisitos não funcionais representam as propriedades e restrições de qual
 No contexto deste projeto, que envolve o desenvolvimento de um sistema IoT, os requisitos não funcionais têm papel fundamental na garantia da precisão dos dados coletados, na segurança da transmissão via MQTT, e na eficiência do processamento em nuvem. A definição criteriosa desses requisitos assegura que o protótipo opere com desempenho confiável, mesmo em condições experimentais de pista, mantendo integridade, rastreabilidade e disponibilidade das informações. A tabela a seguir apresenta os Requisitos Não Funcionais (RNF) do sistema proposto, elaborados conforme as demandas técnicas e operacionais do projeto e os critérios de qualidade necessários para a validação do protótipo.
 
 
-| RF#   | Descrição (Visão de Funcionalidades) | Regra de Negócio |
+| RNF#   | Descrição (Visão de Funcionalidades) | Regra de Negócio |
 |:------|:-------------------------------------|:-----------------|
 | **RNF01** | O sistema embarcado deve operar em tempo quase real, garantindo aquisição e transmissão contínua dos dados de aceleração e força durante os ensaios. | O intervalo máximo de atraso entre a aquisição do dado e seu envio à nuvem não deve ultrapassar 500 ms, assegurando a coerência temporal das amostras. |
 | **RNF02** | O sistema deve garantir alta confiabilidade na comunicação entre o dispositivo embarcado e a nuvem. | A taxa de perda de pacotes MQTT deve permanecer inferior a 1% e o sistema deve realizar conexões automáticas em caso de falha de rede. |
