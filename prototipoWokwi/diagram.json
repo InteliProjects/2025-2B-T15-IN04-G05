@@ -10,8 +10,20 @@
       "left": -237.2,
       "attrs": { "color": "#eeefed" }
     },
-    { "type": "wokwi-breadboard", "id": "bb2", "top": 64.2, "left": -237.2, "attrs": {} },
-    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -350.36, "attrs": {} },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb2",
+      "top": 64.2,
+      "left": -237.2,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": -350.36,
+      "attrs": {}
+    },
     {
       "type": "wokwi-led",
       "id": "led1",
@@ -25,9 +37,39 @@
       "top": -67.6,
       "left": -50.8,
       "rotate": 270,
-      "attrs": { "color": "green", "xray": "1" }
+      "attrs": { "color": "blue", "label": "Selecionar Pista" }
     },
-    { "type": "wokwi-potentiometer", "id": "pot1", "top": -145.3, "left": -134.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -67.6,
+      "left": 20,
+      "rotate": 270,
+      "attrs": { "color": "green", "label": "Start" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": -67.6,
+      "left": 90.8,
+      "rotate": 270,
+      "attrs": { "color": "red", "label": "Reset" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": -67.6,
+      "left": 161.6,
+      "rotate": 270,
+      "attrs": { "color": "yellow", "label": "Voltar" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -145.3,
+      "left": -134.6,
+      "attrs": {}
+    },
     {
       "type": "wokwi-lcd1602",
       "id": "lcd1",
@@ -35,7 +77,13 @@
       "left": 24.8,
       "attrs": { "pins": "i2c" }
     },
-    { "type": "wokwi-mpu6050", "id": "imu1", "top": 157.42, "left": -208.88, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": 157.42,
+      "left": -208.88,
+      "attrs": {}
+    },
     {
       "type": "wokwi-resistor",
       "id": "r1",
@@ -52,33 +100,51 @@
     }
   ],
   "connections": [
-    [ "esp:25", "led1:A", "green", [] ],
-    [ "led1:C", "esp:GND", "black", [] ],
-    [ "esp:23", "btn1:1.l", "blue", [] ],
-    [ "btn1:2.l", "esp:GND", "black", [] ],
-    [ "esp:34", "pot1:SIG", "blue", [] ],
-    [ "pot1:GND", "esp:GND", "black", [] ],
-    [ "pot1:VCC", "esp:3V3", "red", [] ],
-    [ "lcd1:VCC", "esp:3V3", "red", [] ],
-    [ "lcd1:GND", "esp:GND", "black", [] ],
-    [ "lcd1:SDA", "esp:21", "yellow", [] ],
-    [ "lcd1:SCL", "esp:22", "magenta", [] ],
-    [ "led1:A", "bb1:5b.h", "", [ "$bb" ] ],
-    [ "led1:C", "bb1:4b.h", "", [ "$bb" ] ],
-    [ "btn1:1.l", "bb1:20b.h", "", [ "$bb" ] ],
-    [ "btn1:2.l", "bb1:22b.h", "", [ "$bb" ] ],
-    [ "btn1:1.r", "bb1:20t.c", "", [ "$bb" ] ],
-    [ "btn1:2.r", "bb1:22t.c", "", [ "$bb" ] ],
-    [ "lcd1:VCC", "bb2:26t.a", "", [ "$bb" ] ],
-    [ "lcd1:SDA", "bb2:26t.b", "", [ "$bb" ] ],
-    [ "lcd1:SCL", "bb2:26t.c", "", [ "$bb" ] ],
-    [ "r1:1", "bb1:5b.i", "", [ "$bb" ] ],
-    [ "r1:2", "bb1:11b.i", "", [ "$bb" ] ],
-    [ "r2:1", "bb1:24b.i", "", [ "$bb" ] ],
-    [ "r2:2", "bb1:30b.i", "", [ "$bb" ] ],
-    [ "pot1:GND", "bb1:12t.c", "", [ "$bb" ] ],
-    [ "pot1:SIG", "bb1:13t.c", "", [ "$bb" ] ],
-    [ "pot1:VCC", "bb1:14t.c", "", [ "$bb" ] ]
+    ["esp:25", "led1:A", "green", []],
+    ["led1:C", "esp:GND", "black", []],
+    ["esp:23", "btn1:1.l", "blue", []],
+    ["btn1:2.l", "esp:GND", "black", []],
+    ["esp:19", "btn2:1.l", "green", []],
+    ["btn2:2.l", "esp:GND", "black", []],
+    ["esp:18", "btn3:1.l", "red", []],
+    ["btn3:2.l", "esp:GND", "black", []],
+    ["esp:5", "btn4:1.l", "yellow", []],
+    ["btn4:2.l", "esp:GND", "black", []],
+    ["esp:34", "pot1:SIG", "blue", []],
+    ["pot1:GND", "esp:GND", "black", []],
+    ["pot1:VCC", "esp:3V3", "red", []],
+    ["lcd1:VCC", "esp:3V3", "red", []],
+    ["lcd1:GND", "esp:GND", "black", []],
+    ["lcd1:SDA", "esp:21", "yellow", []],
+    ["lcd1:SCL", "esp:22", "magenta", []],
+    ["led1:A", "bb1:5b.h", "", ["$bb"]],
+    ["led1:C", "bb1:4b.h", "", ["$bb"]],
+    ["btn1:1.l", "bb1:20b.h", "", ["$bb"]],
+    ["btn1:2.l", "bb1:22b.h", "", ["$bb"]],
+    ["btn1:1.r", "bb1:20t.c", "", ["$bb"]],
+    ["btn1:2.r", "bb1:22t.c", "", ["$bb"]],
+    ["btn2:1.l", "bb1:30b.h", "", ["$bb"]],
+    ["btn2:2.l", "bb1:32b.h", "", ["$bb"]],
+    ["btn2:1.r", "bb1:30t.c", "", ["$bb"]],
+    ["btn2:2.r", "bb1:32t.c", "", ["$bb"]],
+    ["btn3:1.l", "bb1:40b.h", "", ["$bb"]],
+    ["btn3:2.l", "bb1:42b.h", "", ["$bb"]],
+    ["btn3:1.r", "bb1:40t.c", "", ["$bb"]],
+    ["btn3:2.r", "bb1:42t.c", "", ["$bb"]],
+    ["btn4:1.l", "bb1:50b.h", "", ["$bb"]],
+    ["btn4:2.l", "bb1:52b.h", "", ["$bb"]],
+    ["btn4:1.r", "bb1:50t.c", "", ["$bb"]],
+    ["btn4:2.r", "bb1:52t.c", "", ["$bb"]],
+    ["lcd1:VCC", "bb2:26t.a", "", ["$bb"]],
+    ["lcd1:SDA", "bb2:26t.b", "", ["$bb"]],
+    ["lcd1:SCL", "bb2:26t.c", "", ["$bb"]],
+    ["r1:1", "bb1:5b.i", "", ["$bb"]],
+    ["r1:2", "bb1:11b.i", "", ["$bb"]],
+    ["r2:1", "bb1:24b.i", "", ["$bb"]],
+    ["r2:2", "bb1:30b.i", "", ["$bb"]],
+    ["pot1:GND", "bb1:12t.c", "", ["$bb"]],
+    ["pot1:SIG", "bb1:13t.c", "", ["$bb"]],
+    ["pot1:VCC", "bb1:14t.c", "", ["$bb"]]
   ],
   "dependencies": {}
 }
