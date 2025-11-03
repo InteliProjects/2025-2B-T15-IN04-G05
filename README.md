@@ -1,7 +1,7 @@
-# Inteli - Instituto de Tecnologia e Liderança 
+# Inteli - Instituto de Tecnologia e Liderança
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "https://www.inteli.edu.br/"><img src="./document/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
 </p>
 
 <br>
@@ -10,31 +10,35 @@
 
 ## LogBait
 
-## 👨‍🎓 Integrantes: 
+## 👨‍🎓 Integrantes:
+
 - <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
 - <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
-- <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a> 
-- <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a> 
+- <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a>
+- <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a>
 - <a href="https://www.linkedin.com/in/victorbarq/">Lucas Lopes</a>
-- <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a> 
+- <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a>
 - <a href="https://www.linkedin.com/in/victorbarq/">Guilherme Schmidt</a>
 
 ## 👩‍🏫 Professores:
-### Orientador(a) 
+
+### Orientador(a)
+
 - <a href="https://www.linkedin.com/in/victorbarq/">Claudio André</a>
+
 ### Instrutores
+
 - <a href="https://www.linkedin.com/in/victorbarq/">Bruna Mayer</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Rafael Ricado</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">André Godoi</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">Rafael Ricado</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">André Godoi</a>
 - <a href="https://www.linkedin.com/in/victorbarq/">Geraldo Magela</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Ana Cristina</a> 
+- <a href="https://www.linkedin.com/in/victorbarq/">Ana Cristina</a>
 
 ## 📜 Descrição
 
 Descreva seu projeto (até 600 palavras)
 
 Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (sprint 5)
-
 
 ## 📁 Estrutura de pastas
 
@@ -54,19 +58,12 @@ Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços
 
 Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
 
-
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - 24/10/2023
-    * 
-* 0.4.0 - XX/XX/2023
-    * 
-* 0.3.0 - XX/XX/2023
-    * 
-* 0.2.0 - XX/XX/2023
-    * 
-* 0.1.0 - XX/XX/2023
-    *
+- ## 0.5.0 - 24/10/2023
+- ## 0.4.0 - XX/XX/2023
+- ## 0.3.0 - XX/XX/2023
+- ## 0.2.0 - XX/XX/2023
+- ## 0.1.0 - XX/XX/2023
 
 ## 📋 Licença/License
-
