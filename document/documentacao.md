@@ -517,17 +517,17 @@ _Coloque aqui seu Storyboard:_
 
 &emsp; Para se orientar com as imagens, abaixo está em texto o que está aconetecendo em cadsa imagem:
 
-&emsp; **Imagem 1:** Juliana instala os sensores nas suspensões do veículo protótipo e prepara o carro para iniciar o ciclo de testes.
+- &emsp; **Imagem 1:** Juliana instala os sensores nas suspensões do veículo protótipo e prepara o carro para iniciar o ciclo de testes.
 
-&emsp; **Imagem 2:** Com os sensores instalados, Juliana acessa a plataforma IoT no tablet, calibra o sistema e inicia o processo de sincronização.
+- &emsp; **Imagem 2:** Com os sensores instalados, Juliana acessa a plataforma IoT no tablet, calibra o sistema e inicia o processo de sincronização.
 
-&emsp; **Imagem 3:**Juliana conduz o veículo na pista de testes, seguindo o roteiro planejado enquanto o sistema coleta e registra os dados.
+- &emsp; **Imagem 3:** Juliana conduz o veículo na pista de testes, seguindo o roteiro planejado enquanto o sistema coleta e registra os dados.
 
-&emsp; **Imagem 4:** A equipe recebe os dados enviados em tempo real e analisa os eventos registrados, identificando pontos críticos e ruídos detectados.
+- &emsp; **Imagem 4:** A equipe recebe os dados enviados em tempo real e analisa os eventos registrados, identificando pontos críticos e ruídos detectados.
 
-&emsp; **Imagem 5:** Juliana e a equipe técnica revisam gráficos e relatórios detalhados, comparando frequências e mapeando possíveis origens dos ruídos.
+- &emsp; **Imagem 5:** Juliana e a equipe técnica revisam gráficos e relatórios detalhados, comparando frequências e mapeando possíveis origens dos ruídos.
 
-&emsp; **Imagem 6:** Após a análise, a equipe consolida os resultados, documenta correções e define as próximas etapas do ciclo de validação.
+- &emsp; **Imagem 6:** Após a análise, a equipe consolida os resultados, documenta correções e define as próximas etapas do ciclo de validação.
 
 &emsp; Agora para ter uma descrição mais detalhada, fizemos uma pequena história de como pode ocorrer a utilização de nosso produto:
 
