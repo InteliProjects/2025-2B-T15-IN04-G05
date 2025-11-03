@@ -26,7 +26,7 @@ void setup() {
 
   lcd.setCursor(0,0);
   lcd.print("Selecao de pista");
-  delay(1500);
+  delay(200);
   mostrarPista();
 }
 
@@ -52,7 +52,7 @@ if (!pistaSelecionada) {
   lcd.print("Pista:");
   lcd.setCursor(0,1);
   lcd.print(pistas[pistaAtual]);
-  delay(500);
+  delay(200);
  }
 } else {
 if (digitalRead(buttonNxt) == LOW && digitalRead(buttonSelect) == LOW) {
@@ -60,7 +60,7 @@ if (digitalRead(buttonNxt) == LOW && digitalRead(buttonSelect) == LOW) {
   lcd.clear();
   lcd.setCursor(0, 0);
   lcd.print("Selecao de pista");
-  delay(500);
+  delay(200);
   mostrarPista();
 
 }
