@@ -233,7 +233,7 @@ Pensando nos consumidores, os analgésicos representam como a solução aliviar�
 <sub>Canvas Proposta de Valor.</sub>
 <br>
 <br>
-<img src="./outros/canvas-proposta.png">
+<img src="./assets/canvas-proposta.png">
 <br>
 <br>
 <sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
