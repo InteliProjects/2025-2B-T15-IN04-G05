@@ -496,7 +496,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
 ### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
-#### 3.2.2.1 Mapa Jornada de Usuário
+
 # Mapa de Jornada do Usuário
 
 O **Mapa de Jornada do Usuário** é uma ferramenta visual utilizada para representar e compreender a experiência do usuário ao interagir com um produto, serviço ou sistema. Segundo Kalbach (2016), trata-se de uma forma de **visualizar a história completa da interação**, descrevendo o que o usuário faz, pensa e sente ao longo do tempo, permitindo descobrir lacunas e oportunidades. Já para Stickdorn e Schneider (2011), o mapa “**ajuda equipes a enxergar a jornada do ponto de vista do usuário**, promovendo empatia e alinhamento entre áreas”.
@@ -534,6 +534,8 @@ As **oportunidades** destacam pontos de melhoria e inovação percebidos ao long
 As **responsabilidades** definem os papéis e ações das equipes envolvidas na execução e manutenção da jornada. Determinam **quem é responsável por cada ponto de contato**, assegurando coerência e continuidade da experiência do usuário (Tassi, 2009). Essa clareza operacional contribui para a implementação efetiva de melhorias.
 
 ---
+
+A seguir apresenta-se os Mapas de Jornada dos Usuários, sendo o engenheiro e a piloto:
 
 ### Mapa de Jornada do Usuário
 
@@ -574,6 +576,8 @@ O Mapa do Consumidor é uma ferramenta visual que busca compreender o comportame
 
 Assim como o Mapa de Jornada do Usuário, o Mapa do Consumidor tem como objetivo gerar empatia e orientar estratégias centradas no cliente, servindo de base para decisões em marketing, design e inovação. Ele ajuda equipes a alinhar ofertas, mensagens e experiências com as expectativas reais dos consumidores, fortalecendo o vínculo entre marca e público-alvo (Kotler; Keller, 2016).
 
+A seguir apresenta-se o Mapa de Jornada do Consumidor:
+
 <div align="center">
 
    <sub>Figura X: Mapa de Jornada Do Consumidor </sub>
@@ -584,7 +588,7 @@ Assim como o Mapa de Jornada do Usuário, o Mapa do Consumidor tem como objetivo
 
 </div>
 
-#### 3.2.2.2 Storyboards
+# Storyboards
 
 &emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
 
