@@ -446,7 +446,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 <br>
 <div align="center" width="100%">
 
-<sub>Persona Carlos - Cliente Final.</sub>
+<sub>Persona Carlos - Consumidor de Automóveis.</sub>
 <br>
 <br>
 <img src="./assets/persona-1.jpg">
