@@ -1,8 +1,6 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
-## Nome do Grupo
+## LogBait
 
 #### Nomes dos integrantes do grupo
 
@@ -497,7 +495,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
 
 _Coloque aqui seu Mapa de Jornada do Usuário:_
 
@@ -507,11 +505,61 @@ _Coloque aqui seu Mapa de Jornada do Usuário:_
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
+#### 3.2.2.2 Storyboards
 
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
+
+&emsp; No contexto do presente projeto, em que a Renault implementa um sistema IoT para detecção e análise de ruídos (Squeak & Rattle) em veículos, a utilização de storyboards permitiu visualizar de forma concreta o fluxo de interação entre o piloto de testes e o sistema, bem como a experiência final do cliente. Com isso foi possível identificar pontos críticos, alinhar decisões de design e maximizar o valor percebido pelo usuário.
+
+&emsp; A seguir, apresentam-se o storyboard detalhado para a jornada da piloto de testes: 
+
+<div align="center">
+
+   <sub>Figura X: Storyboard da Persona Juliana Martins (Piloto de Testes) </sub>
+
+   <img src="../assets/storyboard.jpeg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+<div align="center">
+
+   <sub>Figura X: Storyboard da Persona Juliana Martins - Digitalizado (Piloto de Testes) </sub>
+
+   <img src="../assets/storyboardDigitalizado.png">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+&emsp; Para se orientar com as imagens, abaixo está em texto o que está aconetecendo em cadsa imagem:
+
+- &emsp; **Imagem 1:** Juliana instala os sensores nas suspensões do veículo protótipo e prepara o carro para iniciar o ciclo de testes.
+
+- &emsp; **Imagem 2:** Com os sensores instalados, Juliana acessa a plataforma IoT no tablet, calibra o sistema e inicia o processo de sincronização.
+
+- &emsp; **Imagem 3:** Juliana conduz o veículo na pista de testes, seguindo o roteiro planejado enquanto o sistema coleta e registra os dados.
+
+- &emsp; **Imagem 4:** A equipe recebe os dados enviados em tempo real e analisa os eventos registrados, identificando pontos críticos e ruídos detectados.
+
+- &emsp; **Imagem 5:** Juliana e a equipe técnica revisam gráficos e relatórios detalhados, comparando frequências e mapeando possíveis origens dos ruídos.
+
+- &emsp; **Imagem 6:** Após a análise, a equipe consolida os resultados, documenta correções e define as próximas etapas do ciclo de validação.
+
+&emsp; Agora para ter uma descrição mais detalhada, fizemos uma pequena história de como pode ocorrer a utilização de nosso produto:
+
+&emsp; Na manhã clara de testes na pista da Renault, Juliana se posiciona ao lado do veículo protótipo no pátio técnico. Com o nosso pŕojeto e um tablet em mãos, ela inicia a preparação do protótipo. Seguindo o plano previamente definido, ela instala cada sensor cuidadosamente nos pontos estratégicos do veículo — áreas previamente identificadas com maior incidência de ruídos S&R, neste caso, nas suspensẽos do carro. À medida que fixa cada sensor, o LED de status se acende e o tablet confirma a conexão exibindo “Sensor detectado”. Com tudo posicionado e checado, Juliana confirma a instalação no tablet e aciona a função de sincronização dos sensores, preparando o ambiente para a fase seguinte. Este texto se refere à imagem 1.
+
+&emsp; Com os sensores instalados, Juliana acessa a plataforma IoT pelo tablet. Na interface, visualiza a lista dos dispositivos conectados, indicadores MQTT e botões de controle como “Sincronizar” e “Iniciar Teste”. Ela executa a calibração automática, definindo o perfil de teste – optando entre “pista lisa”, “pista de paralelepipedo” ou “pista de terra”, além de selecionar o carro que está fazendo os testes. A plataforma valida os sensores, ajusta o nível de referência e exibe gráficos em tempo real com o comportamento base do sistema. Assim que o status muda para “Pronto para Teste”, ela seleciona “Iniciar Teste”, enquanto a equipe libera a pista. Este texto se refere à imagem 2.
+
+&emsp; O veículo avança para a pista e Juliana assume o volante, seguindo rigorosamente o roteiro de condução: acelerações graduais, frenagens técnicas, lombadas, trechos irregulares e curvas preparadas para testar diferentes condições. Enquanto dirige, faz observações rápidas e destacar pontos críticos sempre que percebe vibrações ou ruídos atípicos. Paralelamente, a plataforma analisa sinais capturados pelos sensores,  onde será exibido após op final do teste. Concluído o percurso, ela retorna ao box e sincroniza os dados coletados. Este texto se refere à imagem 3.
+
+&emsp; Em uma estrutura técnica equipada com workstation e conexão 4G/MQTT com o servidor, a equipe acessa os dados brutos transmitidos. A plataforma central apresenta uma linha do tempo de eventos, heatmaps com a distribuição dos ruídos no veículo e metadados de velocidade e carga. Juliana valida cada evento identificado pelo sistema, incluindo anotações e classificando a severidade dos ruídos. Quando necessário, rejeita falsos positivos. O pipeline executa análises avançadas de frequência (FFT), cruza padrões característicos de S&R e produz um relatório preliminar sugerindo potenciais componentes envolvidos. A equipe recebe automaticamente uma notificação informando que o relatório está disponível. Este texto se refere à imagem 4.
+
+&emsp; De volta à sala de engenharia, uma equipe multidisciplinar e Juliana revisa os relatórios detalhados enquanto visualiza painéis, gráficos espectrais e trechos de vídeo sincronizados com os eventos detectados. Comparando frequências com mapas estruturais do veículo, identificam possíveis origens do ruído — como suportes, bancos ou painéis. Em seguida, priorizam as ações corretivas e o sistema oferece sugestões com probabilidade associada, auxiliando a tomada de decisão. Este texto se refere à imagem 5.
+
+&emsp; Após a análise, Juliana e a equipe consolidam os resultados dos testes, registrando as correções necessárias e definindo ações para os próximos ciclos de validação. As informações são arquivadas para referência futura, permitindo que novas hipóteses e estratégias de mitigação sejam aplicadas em testes subsequentes. Este texto se refere à imagem 6.
 
 ## 3.3. Solução Técnica
 
