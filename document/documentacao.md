@@ -497,6 +497,45 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 
 ### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
 #### 3.2.2.1 Mapa Jornada de Usuário
+# Mapa de Jornada do Usuário
+
+O **Mapa de Jornada do Usuário** é uma ferramenta visual utilizada para representar e compreender a experiência do usuário ao interagir com um produto, serviço ou sistema. Segundo Kalbach (2016), trata-se de uma forma de **visualizar a história completa da interação**, descrevendo o que o usuário faz, pensa e sente ao longo do tempo, permitindo descobrir lacunas e oportunidades. Já para Stickdorn e Schneider (2011), o mapa “**ajuda equipes a enxergar a jornada do ponto de vista do usuário**, promovendo empatia e alinhamento entre áreas”.
+
+O objetivo central desse mapa é **identificar pontos de atrito e oportunidades de melhoria**, de modo a aprimorar a experiência e alinhar a entrega com as expectativas reais dos usuários. Dessa forma, ele se torna uma ferramenta estratégica tanto no design de serviços quanto na tomada de decisões centradas no usuário.
+
+---
+
+### Cenário
+O **cenário** estabelece o contexto em que o usuário está inserido, incluindo suas motivações, objetivos e ambiente de interação. Ele define o **ponto de partida da jornada**, permitindo compreender as condições externas que influenciam suas ações e emoções (Moritz, 2005). Um bom cenário contextualiza o “porquê” da jornada e orienta a análise das etapas seguintes.
+
+---
+
+### Fases
+As **fases** representam as etapas principais da jornada do usuário, descrevendo suas ações, pensamentos e sentimentos em cada momento. Cada fase revela como o comportamento e as expectativas evoluem, ajudando a identificar **momentos críticos e oportunidades de melhoria** (Kalbach, 2016). Essa divisão facilita a análise sequencial da experiência.
+
+---
+
+### Linha de Ânimo
+A **linha de ânimo** (ou “emotional curve”) demonstra as variações emocionais do usuário durante a jornada. Pontos altos indicam **satisfação e confiança**, enquanto pontos baixos revelam **frustração ou insegurança**. Essa curva é essencial para compreender o impacto emocional das interações e definir **prioridades de intervenção** (Gibbons, 2018).
+
+---
+
+### Expectativas
+As **expectativas** mostram o que o usuário espera alcançar em cada fase da jornada. Ao comparar as expectativas com as experiências reais, é possível identificar **gaps de usabilidade ou comunicação** (Norman, 2013). Essa análise orienta ajustes para alinhar o produto ou serviço às motivações e necessidades do usuário.
+
+---
+
+### Oportunidades
+As **oportunidades** destacam pontos de melhoria e inovação percebidos ao longo da jornada. Elas derivam da análise dos momentos de atrito e satisfação, servindo como **insumos estratégicos** para o design de soluções centradas no usuário (Stickdorn et al., 2018). São também a base para priorizar ações e criar propostas de valor mais relevantes.
+
+---
+
+### Responsabilidades
+As **responsabilidades** definem os papéis e ações das equipes envolvidas na execução e manutenção da jornada. Determinam **quem é responsável por cada ponto de contato**, assegurando coerência e continuidade da experiência do usuário (Tassi, 2009). Essa clareza operacional contribui para a implementação efetiva de melhorias.
+
+---
+
+### Mapa de Jornada do Usuário
 
 <div align="center">
 
@@ -527,6 +566,13 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
    <sup>Fonte: Material produzido pelos autores (2025)</sup>
 
 </div>
+
+---
+
+### Mapa de Jornada do Consumidor
+O Mapa do Consumidor é uma ferramenta visual que busca compreender o comportamento, as percepções e as motivações do público em relação a um produto ou marca. Ele descreve como o consumidor pensa, sente e age ao longo de seu processo de decisão de compra, permitindo identificar necessidades, dores e valores que influenciam sua relação com o mercado (Osterwalder; Pigneur; Bernarda; Smith, 2014).
+
+Assim como o Mapa de Jornada do Usuário, o Mapa do Consumidor tem como objetivo gerar empatia e orientar estratégias centradas no cliente, servindo de base para decisões em marketing, design e inovação. Ele ajuda equipes a alinhar ofertas, mensagens e experiências com as expectativas reais dos consumidores, fortalecendo o vínculo entre marca e público-alvo (Kotler; Keller, 2016).
 
 <div align="center">
 
