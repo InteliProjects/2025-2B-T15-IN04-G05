@@ -1,8 +1,6 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
-## Nome do Grupo
+## LogBait
 
 #### Nomes dos integrantes do grupo
 
@@ -94,11 +92,15 @@ Atualmente a Renault vem investindo forte em eletrificação dos veículos (EVs,
 Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é necessário uma modelagem das 5 forças de Porter nesse contexto, a figura a seguir mostra essa modelagem de forma resumida e logo após uma explicação mais aprofundada e como se aplica ao projeto.
 <br>
 
-<p align = "center" > Figura 2 - 5 Forças de Porter </p>
-<div align = "center">
+<div align="center">
+
+<sub>Figura 1: 5 Forças de Porter</sub>
+
 <img src="./assets/5-forcas-de-porter.png">
+
+<sup>Fonte: https://blognagarage.com.br</sup>
+
 </div>
-<p align="center"> Fonte: https://blognagarage.com.br</p>
 
 #### Rivalidade entre concorrentes: <br>
 
@@ -128,11 +130,11 @@ Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é n
 
 <div align="center">
 
-<sub>Figura 2: Análise Swot </sub>
+<sub>Figura 2: Análise SWOT</sub>
 
    <img src="./assets/analise-swot.jpeg">
 
-<sup>Fonte: Material produzido pelos autores (2025)</sup>
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
 
 </div>
 
@@ -230,7 +232,7 @@ Pensando nos consumidores, os analgésicos representam como a solução aliviar�
 <br>
 <div align="center" width="100%">
 
-<sub>Canvas Proposta de Valor.</sub>
+<sub>Figura 3: Canvas Proposta de Valor</sub>
 <br>
 <br>
 <img src="./assets/canvas-proposta.png">
@@ -284,12 +286,15 @@ A conexão entre efeito e probabilidade é fundamental, uma vez que risco é igu
 
 Com base nessa abordagem, a seguir estão os principais riscos e oportunidades ligados ao projeto de um modelo preditivo voltado para o suporte ao rendimento acadêmico, além de propostas de ações para reduzir ou tirar proveito dessas situações. A figura abaixo mostra de maneira clara e detalhada junto do texto.
 
-<p align="center">Figura 4 - Matriz de Riscos</p>
+<div align="center">
 
-<p align="center"><img src="./assets/matrix-risk.png" alt="Matriz de Riscos"/></p>
+<sub>Figura 4: Matriz de Riscos</sub>
 
-<p align="center">Fonte: material produzido pelos autores (2025).</p>
-<p align="center">Fonte: Material produzido pelos autores (2025).</p>
+<img src="./assets/matrix-risk.png" alt="Matriz de Riscos">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
 
 ### AMEAÇAS
 
@@ -446,7 +451,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 <br>
 <div align="center" width="100%">
 
-<sub>Persona Carlos - Cliente Final.</sub>
+<sub>Persona Carlos - Consumidor de Automóveis.</sub>
 <br>
 <br>
 <img src="./assets/persona-1.jpg">
@@ -497,21 +502,161 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
+# Mapa de Jornada do Usuário
 
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+O **Mapa de Jornada do Usuário** é uma ferramenta visual utilizada para representar e compreender a experiência do usuário ao interagir com um produto, serviço ou sistema. Segundo Kalbach (2016), trata-se de uma forma de **visualizar a história completa da interação**, descrevendo o que o usuário faz, pensa e sente ao longo do tempo, permitindo descobrir lacunas e oportunidades. Já para Stickdorn e Schneider (2011), o mapa “**ajuda equipes a enxergar a jornada do ponto de vista do usuário**, promovendo empatia e alinhamento entre áreas”.
 
-_Coloque aqui seu Storyboard:_
+O objetivo central desse mapa é **identificar pontos de atrito e oportunidades de melhoria**, de modo a aprimorar a experiência e alinhar a entrega com as expectativas reais dos usuários. Dessa forma, ele se torna uma ferramenta estratégica tanto no design de serviços quanto na tomada de decisões centradas no usuário.
 
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+---
+
+### Cenário
+
+O **cenário** estabelece o contexto em que o usuário está inserido, incluindo suas motivações, objetivos e ambiente de interação. Ele define o **ponto de partida da jornada**, permitindo compreender as condições externas que influenciam suas ações e emoções (Moritz, 2005). Um bom cenário contextualiza o “porquê” da jornada e orienta a análise das etapas seguintes.
+
+---
+
+### Fases
+
+As **fases** representam as etapas principais da jornada do usuário, descrevendo suas ações, pensamentos e sentimentos em cada momento. Cada fase revela como o comportamento e as expectativas evoluem, ajudando a identificar **momentos críticos e oportunidades de melhoria** (Kalbach, 2016). Essa divisão facilita a análise sequencial da experiência.
+
+---
+
+### Linha de Ânimo
+
+A **linha de ânimo** (ou “emotional curve”) demonstra as variações emocionais do usuário durante a jornada. Pontos altos indicam **satisfação e confiança**, enquanto pontos baixos revelam **frustração ou insegurança**. Essa curva é essencial para compreender o impacto emocional das interações e definir **prioridades de intervenção** (Gibbons, 2018).
+
+---
+
+### Expectativas
+
+As **expectativas** mostram o que o usuário espera alcançar em cada fase da jornada. Ao comparar as expectativas com as experiências reais, é possível identificar **gaps de usabilidade ou comunicação** (Norman, 2013). Essa análise orienta ajustes para alinhar o produto ou serviço às motivações e necessidades do usuário.
+
+---
+
+### Oportunidades
+
+As **oportunidades** destacam pontos de melhoria e inovação percebidos ao longo da jornada. Elas derivam da análise dos momentos de atrito e satisfação, servindo como **insumos estratégicos** para o design de soluções centradas no usuário (Stickdorn et al., 2018). São também a base para priorizar ações e criar propostas de valor mais relevantes.
+
+---
+
+### Responsabilidades
+
+As **responsabilidades** definem os papéis e ações das equipes envolvidas na execução e manutenção da jornada. Determinam **quem é responsável por cada ponto de contato**, assegurando coerência e continuidade da experiência do usuário (Tassi, 2009). Essa clareza operacional contribui para a implementação efetiva de melhorias.
+
+---
+
+A seguir apresenta-se os Mapas de Jornada dos Usuários, sendo o engenheiro e a piloto:
+
+### Mapa de Jornada do Usuário
+
+<div align="center">
+
+<sub>Figura 5: Mapa de Jornada Do Engenheiro</sub>
+
+   <img src="./assets/mapa-jornada-usuario-engenheiro.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 6: Mapa de Jornada Do Piloto (Passado)</sub>
+
+   <img src="./assets/mapa-jornada-usuario-piloto-passado.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 7: Mapa de Jornada Do Piloto (Futuro)</sub>
+
+   <img src="./assets/mapa-jornada-usuario-piloto-futuro.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+---
+
+### Mapa de Jornada do Consumidor
+
+O Mapa do Consumidor é uma ferramenta visual que busca compreender o comportamento, as percepções e as motivações do público em relação a um produto ou marca. Ele descreve como o consumidor pensa, sente e age ao longo de seu processo de decisão de compra, permitindo identificar necessidades, dores e valores que influenciam sua relação com o mercado (Osterwalder; Pigneur; Bernarda; Smith, 2014).
+
+Assim como o Mapa de Jornada do Usuário, o Mapa do Consumidor tem como objetivo gerar empatia e orientar estratégias centradas no cliente, servindo de base para decisões em marketing, design e inovação. Ele ajuda equipes a alinhar ofertas, mensagens e experiências com as expectativas reais dos consumidores, fortalecendo o vínculo entre marca e público-alvo (Kotler; Keller, 2016).
+
+A seguir apresenta-se o Mapa de Jornada do Consumidor:
+
+<div align="center">
+
+<sub>Figura 8: Mapa de Jornada Do Consumidor</sub>
+
+   <img src="./assets/mapa-jornada-consumidor.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+# Storyboards
+
+&emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
+
+&emsp; No contexto do presente projeto, em que a Renault implementa um sistema IoT para detecção e análise de ruídos (Squeak & Rattle) em veículos, a utilização de storyboards permitiu visualizar de forma concreta o fluxo de interação entre o piloto de testes e o sistema, bem como a experiência final do cliente. Com isso foi possível identificar pontos críticos, alinhar decisões de design e maximizar o valor percebido pelo usuário.
+
+&emsp; A seguir, apresentam-se o storyboard detalhado para a jornada da piloto de testes:
+
+<div align="center">
+
+<sub>Figura 9: Storyboard da Persona Juliana Martins (Piloto de Testes) </sub>
+
+   <img src="./assets/storyboard.jpeg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura 10: Storyboard da Persona Juliana Martins - Digitalizado (Piloto de Testes) </sub>
+
+   <img src="./assets/storyboard-digitalizado.png">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025).</sup>
+
+</div>
+
+&emsp; Para se orientar com as imagens, abaixo está em texto o que está acontecendo em cada imagem:
+
+- &emsp; **Imagem 1:** Juliana instala os sensores nas suspensões do veículo protótipo e prepara o carro para iniciar o ciclo de testes.
+
+- &emsp; **Imagem 2:** Com os sensores instalados, Juliana acessa a plataforma IoT no tablet, calibra o sistema e inicia o processo de sincronização.
+
+- &emsp; **Imagem 3:** Juliana conduz o veículo na pista de testes, seguindo o roteiro planejado enquanto o sistema coleta e registra os dados.
+
+- &emsp; **Imagem 4:** A equipe recebe os dados enviados em tempo real e analisa os eventos registrados, identificando pontos críticos e ruídos detectados.
+
+- &emsp; **Imagem 5:** Juliana e a equipe técnica revisam gráficos e relatórios detalhados, comparando frequências e mapeando possíveis origens dos ruídos.
+
+- &emsp; **Imagem 6:** Após a análise, a equipe consolida os resultados, documenta correções e define as próximas etapas do ciclo de validação.
+
+&emsp; Agora para ter uma descrição mais detalhada, fizemos uma pequena história de como pode ocorrer a utilização de nosso produto:
+
+&emsp; Na manhã clara de testes na pista da Renault, Juliana se posiciona ao lado do veículo protótipo no pátio técnico. Com o nosso projeto e um tablet em mãos, ela inicia a preparação do protótipo. Seguindo o plano previamente definido, ela instala cada sensor cuidadosamente nos pontos estratégicos do veículo — áreas previamente identificadas com maior incidência de ruídos S&R, neste caso, nas suspensões do carro. À medida que fixa cada sensor, o LED de status se acende e o tablet confirma a conexão exibindo “Sensor detectado”. Com tudo posicionado e checado, Juliana confirma a instalação no tablet e aciona a função de sincronização dos sensores, preparando o ambiente para a fase seguinte. Este texto se refere à imagem 1.
+
+&emsp; Com os sensores instalados, Juliana acessa a plataforma IoT pelo tablet. Na interface, visualiza a lista dos dispositivos conectados, indicadores MQTT e botões de controle como “Sincronizar” e “Iniciar Teste”. Ela executa a calibração automática, definindo o perfil de teste – optando entre “pista lisa”, “pista de paralelepipedo” ou “pista de terra”, além de selecionar o carro que está fazendo os testes. A plataforma valida os sensores, ajusta o nível de referência e exibe gráficos em tempo real com o comportamento base do sistema. Assim que o status muda para “Pronto para Teste”, ela seleciona “Iniciar Teste”, enquanto a equipe libera a pista. Este texto se refere à imagem 2.
+
+&emsp; O veículo avança para a pista e Juliana assume o volante, seguindo rigorosamente o roteiro de condução: acelerações graduais, frenagens técnicas, lombadas, trechos irregulares e curvas preparadas para testar diferentes condições. Enquanto dirige, faz observações rápidas e destaca pontos críticos sempre que percebe vibrações ou ruídos atípicos. Paralelamente, a plataforma analisa sinais capturados pelos sensores, onde será exibido após o final do teste. Concluído o percurso, ela retorna ao box e sincroniza os dados coletados. Este texto se refere à imagem 3.
+
+&emsp; Em uma estrutura técnica equipada com workstation e conexão 4G/MQTT com o servidor, a equipe acessa os dados brutos transmitidos. A plataforma central apresenta uma linha do tempo de eventos, heatmaps com a distribuição dos ruídos no veículo e metadados de velocidade e carga. Juliana valida cada evento identificado pelo sistema, incluindo anotações e classificando a severidade dos ruídos. Quando necessário, rejeita falsos positivos. O pipeline executa análises avançadas de frequência (FFT), cruza padrões característicos de S&R e produz um relatório preliminar sugerindo potenciais componentes envolvidos. A equipe recebe automaticamente uma notificação informando que o relatório está disponível. Este texto se refere à imagem 4.
+
+&emsp; De volta à sala de engenharia, uma equipe multidisciplinar e Juliana revisa os relatórios detalhados enquanto visualiza painéis, gráficos espectrais e trechos de vídeo sincronizados com os eventos detectados. Comparando frequências com mapas estruturais do veículo, identificam possíveis origens do ruído — como suportes, bancos ou painéis. Em seguida, priorizam as ações corretivas e o sistema oferece sugestões com probabilidade associada, auxiliando a tomada de decisão. Este texto se refere à imagem 5.
+
+&emsp; Após a análise, Juliana e a equipe consolidam os resultados dos testes, registrando as correções necessárias e definindo ações para os próximos ciclos de validação. As informações são arquivadas para referência futura, permitindo que novas hipóteses e estratégias de mitigação sejam aplicadas em testes subsequentes. Este texto se refere à imagem 6.
 
 ## 3.3. Solução Técnica
 
@@ -557,21 +702,19 @@ A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto
 
 Os requisitos não funcionais representam as propriedades e restrições de qualidade que definem como o sistema deve se comportar durante sua operação. Diferentemente dos requisitos funcionais, que especificam o que o sistema faz, os não funcionais estabelecem parâmetros de desempenho, segurança, confiabilidade, disponibilidade, manutenção e usabilidade, assegurando que o sistema atenda aos padrões esperados de eficiência. De acordo com Sommerville (2011), os requisitos não funcionais são determinantes para a aceitação e qualidade global de uma solução tecnológica, pois influenciam diretamente a experiência do usuário e a viabilidade operacional do produto.
 
-
 No contexto deste projeto, que envolve o desenvolvimento de um sistema IoT, os requisitos não funcionais têm papel fundamental na garantia da precisão dos dados coletados, na segurança da transmissão via MQTT, e na eficiência do processamento em nuvem. A definição criteriosa desses requisitos assegura que o protótipo opere com desempenho confiável, mesmo em condições experimentais de pista, mantendo integridade, rastreabilidade e disponibilidade das informações. A tabela a seguir apresenta os Requisitos Não Funcionais (RNF) do sistema proposto, elaborados conforme as demandas técnicas e operacionais do projeto e os critérios de qualidade necessários para a validação do protótipo.
 
-
-| RNF#   | Descrição (Visão de Funcionalidades) | Regra de Negócio |
-|:------|:-------------------------------------|:-----------------|
-| **RNF01** | O sistema embarcado deve operar em tempo quase real, garantindo aquisição e transmissão contínua dos dados de aceleração e força durante os ensaios. | O intervalo máximo de atraso entre a aquisição do dado e seu envio à nuvem não deve ultrapassar 500 ms, assegurando a coerência temporal das amostras. |
-| **RNF02** | O sistema deve garantir alta confiabilidade na comunicação entre o dispositivo embarcado e a nuvem. | A taxa de perda de pacotes MQTT deve permanecer inferior a 1% e o sistema deve realizar conexões automáticas em caso de falha de rede. |
-| **RNF03** | Os dados coletados e armazenados devem manter integridade e rastreabilidade completas. | Cada registro deve conter timestamp, ID do dispositivo, ID da sessão e tipo de pista, assegurando a reconstrução total de qualquer teste. |
-| **RNF04** | O sistema deve garantir a segurança das informações transmitidas e armazenadas. | Todas as transmissões MQTT devem ocorrer sob protocolo TLS/SSL. |
-| **RNF05** | O sistema deve ser tolerante a falhas e permitir retomada automática da coleta após interrupções. | Em caso de reinicialização ou perda de energia, o dispositivo deve retomar a coleta a partir da última sessão salva localmente (buffer interno). |
-| **RNF06** | O sistema deve ser portátil e compatível com diferentes configurações de hardware de teste. | O firmware deve permitir parametrização via arquivo de configuração (sem necessidade de recompilação), para ajuste de sensores, tópicos MQTT e Wi-Fi. |
-| **RNF07** | O sistema deve apresentar desempenho estável durante longos períodos de teste em campo. | Deve suportar operações contínuas de no mínimo 4 horas sem travamentos, vazamento de memória ou perda de dados. |
-| **RNF08** | O sistema deve atender às boas práticas de sustentabilidade e eficiência energética. | O consumo elétrico total dos sensores e microcontrolador não deve ultrapassar 15% da capacidade nominal da bateria em um ciclo completo de teste. |
-| **RNF09** | O sistema deve garantir compatibilidade com as políticas internas de segurança da Renault e com a LGPD. | Nenhum dado pessoal identificável deve ser coletado, e todos os registros devem seguir o princípio de minimização de dados e uso exclusivo para fins de análise técnica. |
+| RNF#      | Descrição (Visão de Funcionalidades)                                                                                                                 | Regra de Negócio                                                                                                                                                         |
+| :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RNF01** | O sistema embarcado deve operar em tempo quase real, garantindo aquisição e transmissão contínua dos dados de aceleração e força durante os ensaios. | O intervalo máximo de atraso entre a aquisição do dado e seu envio à nuvem não deve ultrapassar 500 ms, assegurando a coerência temporal das amostras.                   |
+| **RNF02** | O sistema deve garantir alta confiabilidade na comunicação entre o dispositivo embarcado e a nuvem.                                                  | A taxa de perda de pacotes MQTT deve permanecer inferior a 1% e o sistema deve realizar conexões automáticas em caso de falha de rede.                                   |
+| **RNF03** | Os dados coletados e armazenados devem manter integridade e rastreabilidade completas.                                                               | Cada registro deve conter timestamp, ID do dispositivo, ID da sessão e tipo de pista, assegurando a reconstrução total de qualquer teste.                                |
+| **RNF04** | O sistema deve garantir a segurança das informações transmitidas e armazenadas.                                                                      | Todas as transmissões MQTT devem ocorrer sob protocolo TLS/SSL.                                                                                                          |
+| **RNF05** | O sistema deve ser tolerante a falhas e permitir retomada automática da coleta após interrupções.                                                    | Em caso de reinicialização ou perda de energia, o dispositivo deve retomar a coleta a partir da última sessão salva localmente (buffer interno).                         |
+| **RNF06** | O sistema deve ser portátil e compatível com diferentes configurações de hardware de teste.                                                          | O firmware deve permitir parametrização via arquivo de configuração (sem necessidade de recompilação), para ajuste de sensores, tópicos MQTT e Wi-Fi.                    |
+| **RNF07** | O sistema deve apresentar desempenho estável durante longos períodos de teste em campo.                                                              | Deve suportar operações contínuas de no mínimo 4 horas sem travamentos, vazamento de memória ou perda de dados.                                                          |
+| **RNF08** | O sistema deve atender às boas práticas de sustentabilidade e eficiência energética.                                                                 | O consumo elétrico total dos sensores e microcontrolador não deve ultrapassar 15% da capacidade nominal da bateria em um ciclo completo de teste.                        |
+| **RNF09** | O sistema deve garantir compatibilidade com as políticas internas de segurança da Renault e com a LGPD.                                              | Nenhum dado pessoal identificável deve ser coletado, e todos os registros devem seguir o princípio de minimização de dados e uso exclusivo para fins de análise técnica. |
 
 Os requisitos não funcionais definidos sustentam diretamente as demandas e os desafios de negócio do projeto, garantindo que o sistema IoT desenvolvido atenda não apenas às funcionalidades esperadas, mas também aos padrões de qualidade, desempenho e segurança exigidos pela Renault e pelo contexto de testes Squeak and Rattle.
 
