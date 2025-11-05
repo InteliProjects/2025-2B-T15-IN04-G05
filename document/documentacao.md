@@ -496,15 +496,48 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
 ### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
+#### 3.2.2.1 Mapa Jornada de Usuário
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
+<div align="center">
 
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+   <sub>Figura X: Mapa de Jornada Do Engenheiro </sub>
 
-_Coloque aqui seu Storyboard:_
+   <img src="../assets/Mapa de Jornada - Grupo 05 - MAPA JORNADA DO USUÁRIO - ENGENHEIRO.jpg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+<div align="center">
+
+   <sub>Figura X: Mapa de Jornada Do Piloto (Passado) </sub>
+
+   <img src="../assets/Mapa de Jornada - Grupo 05 - MAPA JORNADA DO USUÁRIO - PILOTO (PASSADO).jpg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+<div align="center">
+
+   <sub>Figura X: Mapa de Jornada Do Piloto (Futuro) </sub>
+
+   <img src="../assets/Mapa de Jornada - Grupo 05 - MAPA JORNADA DO USUÁRIO - PILOTO (FUTURO).jpg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+<div align="center">
+
+   <sub>Figura X: Mapa de Jornada Do Consumidor </sub>
+
+   <img src="../assets/Mapa de Jornada - Grupo 05 - MAPA JORNADA DO CONSUMIDOR.jpg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
 #### 3.2.2.2 Storyboards
 
 &emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
