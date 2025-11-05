@@ -487,7 +487,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
 
 _Coloque aqui seu Mapa de Jornada do Usuário:_
 
@@ -497,7 +497,7 @@ _Coloque aqui seu Mapa de Jornada do Usuário:_
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
-## 3.2.2.2 Storyboards
+#### 3.2.2.2 Storyboards
 
 &emsp; O storyboard é uma técnica que nasceu nas produções cinematográficas para visualizar cenas em sequência e planejar a narrativa visual. Com o tempo, essa abordagem também foi incorporada no universo empresarial, especialmente no desenvolvimento de produtos e serviços, como uma forma de mapear a experiência do usuário, antecipar problemas e alinhar equipes multidisciplinares, como é dito no site (https://fourweekmba.com/storyboarding-business/).
 
@@ -510,6 +510,16 @@ _Coloque aqui seu Storyboard:_
    <sub>Figura X: Storyboard da Persona Juliana Martins (Piloto de Testes) </sub>
 
    <img src="../assets/storyboard.jpeg">
+
+   <sup>Fonte: Material produzido pelos autores (2025)</sup>
+
+</div>
+
+<div align="center">
+
+   <sub>Figura X: Storyboard da Persona Juliana Martins - Digitalizado (Piloto de Testes) </sub>
+
+   <img src="../assets/storyboardDigitalizado.png">
 
    <sup>Fonte: Material produzido pelos autores (2025)</sup>
 
