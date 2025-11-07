@@ -1,122 +1,191 @@
-/**
- * Firmware do Protótipo Físico - Sistema IoT para Aquisição de Dados de Squeak and Rattle
- * 
- * Este código implementa a lógica de controle do sistema embarcado utilizando ESP32,
- * incluindo leitura de sensores (potenciômetro e botões), controle de saídas (LED e LCD),
- * e interface de seleção de pista para simulação de testes de vibração.
- * 
- * Componentes principais:
- * - ESP32 DevKit C v4 (microcontrolador)
- * - Display LCD 16x2 via I2C (endereço 0x27)
- * - Potenciômetro 10kΩ (simula vibração)
- * - LED vermelho (indicador de limiar)
- * - Dois botões pushbutton (navegação e seleção)
- */
-
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#include <Adafruit_MPU6050.h>
+#include <Adafruit_Sensor.h>
 
-// Inicialização do display LCD com endereço I2C 0x27, 16 colunas e 2 linhas
+const int LED_PIN = 25;
+const int BUTTON_NXT = 23;
+const int BUTTON_SELECT = 19;
+const int POT_PIN = 34;
+const int POT_THRESHOLD = 2000;
+const unsigned long DEBOUNCE_DELAY = 200;
+
+// Classe simples
+class Acelerometro {
+private:
+  float x, y, z;
+  Adafruit_MPU6050 sensor;
+  
+public:
+  bool iniciar() {
+    if (!sensor.begin()) return false;
+    return true;
+  }
+  
+  void ler() {
+    sensors_event_t accel, gyro, temp;
+    sensor.getEvent(&accel, &gyro, &temp);
+    x = accel.acceleration.x;
+    y = accel.acceleration.y;
+    z = accel.acceleration.z;
+  }
+  
+  float getX() { return x; }
+  float getY() { return y; }
+  float getZ() { return z; }
+};
+
 LiquidCrystal_I2C lcd(0x27, 16, 2);
+Acelerometro acelerometro;
 
-// Definição dos pinos GPIO do ESP32
-const int ledPin = 25;           // Pino do LED vermelho (saída digital)
-const int buttonNxt = 23;        // Pino do botão Next (entrada digital com pull-up)
-const int buttonSelect = 19;     // Pino do botão Select (entrada digital com pull-up)
-const int potPin = 34;           // Pino analógico do potenciômetro (ADC)
+int pistaAtual = 0;
+bool pistaSelecionada = false;
+bool mostrarAcelerometro = false;
+unsigned long ultimaLeituraBotao = 0;
 
-// Configuração do limiar de acionamento do LED
-const int potThreshold = 2000;   // Valor de leitura analógica (0-4095) que aciona o LED
-
-// Variáveis de controle do estado do sistema
-int pistaAtual = 0;              // Índice da pista atual (0 = Paralelepípedo, 1 = Terra, 2 = Lisa)
-bool pistaSelecionada = false;   // Flag que indica se uma pista foi selecionada
-
-// Array com os nomes das pistas disponíveis para teste
 String pistas[] = {"Paralelepípedo", "Terra", "Lisa"};
-const int numPistas = 3;
+const int NUM_PISTAS = 3;
 
-/**
- * Função de inicialização do sistema
- * Configura pinos, display LCD e exibe mensagem inicial
- */
-void setup() {
-  // Inicialização do display LCD
-  lcd.init();
-  lcd.backlight();
-  lcd.clear();
-  
-  // Configuração dos pinos como entrada ou saída
-  pinMode(ledPin, OUTPUT);           // LED como saída
-  pinMode(buttonNxt, INPUT_PULLUP); // Botão Next com pull-up interno
-  pinMode(buttonSelect, INPUT_PULLUP); // Botão Select com pull-up interno
-  
-  // Exibição da mensagem inicial no LCD
-  lcd.setCursor(0, 0);
-  lcd.print("Selecao de pista");
-  delay(200);
-  mostrarPista(); // Exibe a primeira pista na lista
+float accelX, accelY, accelZ;
+
+void atualizarTempo(unsigned long* tempo) {
+  *tempo = millis();  
 }
 
-/**
- * Loop principal do sistema
- * Executa continuamente leitura de sensores e controle de saídas
- */
-void loop() {
-  // Leitura do potenciômetro e controle do LED
-  // O potenciômetro simula variações de vibração (valores de 0 a 4095)
-  int potValue = analogRead(potPin);
-  
-  // Aciona o LED quando o valor do potenciômetro ultrapassa o limiar
-  if (potValue > potThreshold) {
-    digitalWrite(ledPin, HIGH);  // LED acende (indicando vibração acima do limiar)
-  } else {
-    digitalWrite(ledPin, LOW);   // LED apaga (vibração abaixo do limiar)
-  }
-  
-  // Controle da interface de seleção de pista
-  if (!pistaSelecionada) {
-    // Modo de navegação: permite escolher entre as pistas
-    if (digitalRead(buttonNxt) == LOW) {
-      // Avança para a próxima pista (ciclo circular)
-      pistaAtual = (pistaAtual + 1) % numPistas;
-      mostrarPista(); // Atualiza o display com a nova pista
-      delay(200);     // Delay para evitar múltiplos registros (debounce)
-    }
-    
-    if (digitalRead(buttonSelect) == LOW) {
-      // Confirma a seleção da pista atual
-      pistaSelecionada = true;
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Pista:");
-      lcd.setCursor(0, 1);
-      lcd.print(pistas[pistaAtual]);
-      delay(200);
-    }
-  } else {
-    // Modo de teste: pista já selecionada
-    // Pressionar ambos os botões simultaneamente retorna ao menu de seleção
-    if (digitalRead(buttonNxt) == LOW && digitalRead(buttonSelect) == LOW) {
-      pistaSelecionada = false;
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Selecao de pista");
-      delay(200);
-      mostrarPista();
-    }
-  }
+float calcularMagnitude(float* px, float* py, float* pz) {
+  float x = *px;  
+  float y = *py;
+  float z = *pz;
+  return sqrt(x * x + y * y + z * z);
 }
 
-/**
- * Função para exibir a pista atual no display LCD
- * Mostra "Escolha:" na primeira linha e o nome da pista na segunda linha
- */
-void mostrarPista() {
+void atualizarValor(float* destino, float valor) {
+  *destino = valor;  
+}
+
+bool lerBotao(int pin) {
+  unsigned long agora = millis();
+  if (digitalRead(pin) == LOW) {
+    if (agora - ultimaLeituraBotao > DEBOUNCE_DELAY) {
+      atualizarTempo(&ultimaLeituraBotao);  
+      return true;
+    }
+  }
+  return false;
+}
+
+void mostrarPista(int indice) {
   lcd.clear();
   lcd.setCursor(0, 0);
   lcd.print("Escolha:");
   lcd.setCursor(0, 1);
-  lcd.print(pistas[pistaAtual]);
+  lcd.print(pistas[indice]);
 }
+
+void mostrarPistaSelecionada(int indice) {
+  static unsigned long ultimaAtualizacao = 0;
+  if (millis() - ultimaAtualizacao > 500) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Pista:");
+    lcd.setCursor(0, 1);
+    lcd.print(pistas[indice]);
+    ultimaAtualizacao = millis();
+  }
+}
+
+void mostrarValoresAcelerometro() {
+  static unsigned long ultimaAtualizacao = 0;
+  if (millis() - ultimaAtualizacao > 200) {
+    float magnitude = calcularMagnitude(&accelX, &accelY, &accelZ);
+    
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("X:");
+    lcd.print(accelX, 1);
+    lcd.setCursor(8, 0);
+    lcd.print("Y:");
+    lcd.print(accelY, 1);
+    lcd.setCursor(0, 1);
+    lcd.print("Z:");
+    lcd.print(accelZ, 1);
+    lcd.setCursor(8, 1);
+    lcd.print("M:");
+    lcd.print(magnitude, 1);
+    
+    ultimaAtualizacao = millis();
+  }
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUTTON_NXT, INPUT_PULLUP);
+  pinMode(BUTTON_SELECT, INPUT_PULLUP);
   
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  
+  if (!acelerometro.iniciar()) {
+    lcd.setCursor(0, 0);
+    lcd.print("Erro MPU6050!");
+    while (1) delay(10);
+  }
+  
+  lcd.setCursor(0, 0);
+  lcd.print("MPU6050 OK!");
+  delay(200);
+  lcd.setCursor(0, 0);
+  lcd.print("Selecao de pista");
+  delay(200);
+  mostrarPista(pistaAtual);
+}
+
+void loop() {
+  int potValue = analogRead(POT_PIN);
+  digitalWrite(LED_PIN, potValue > POT_THRESHOLD ? HIGH : LOW);
+  
+  acelerometro.ler();
+  
+  atualizarValor(&accelX, acelerometro.getX());  
+  atualizarValor(&accelY, acelerometro.getY());
+  atualizarValor(&accelZ, acelerometro.getZ());
+  
+  if (!pistaSelecionada) {
+    if (lerBotao(BUTTON_NXT)) {
+      pistaAtual = (pistaAtual + 1) % NUM_PISTAS;
+      mostrarPista(pistaAtual);
+    }
+    
+    if (lerBotao(BUTTON_SELECT)) {
+      pistaSelecionada = true;
+      mostrarAcelerometro = false;
+      mostrarPistaSelecionada(pistaAtual);
+    }
+  } else {
+    if (lerBotao(BUTTON_SELECT)) {
+      mostrarAcelerometro = !mostrarAcelerometro;
+    }
+    
+    if (digitalRead(BUTTON_NXT) == LOW && 
+        digitalRead(BUTTON_SELECT) == LOW && 
+        (millis() - ultimaLeituraBotao) > DEBOUNCE_DELAY) {
+      pistaSelecionada = false;
+      mostrarAcelerometro = false;
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Selecao de pista");
+      delay(200);
+      mostrarPista(pistaAtual);
+      atualizarTempo(&ultimaLeituraBotao);
+    }
+    
+    if (mostrarAcelerometro) {
+      mostrarValoresAcelerometro();
+    } else {
+      mostrarPistaSelecionada(pistaAtual);
+    }
+  }
+  
+  delay(100);
+}
