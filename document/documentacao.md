@@ -803,6 +803,228 @@ Para validar o comportamento, executamos os testes abaixo diretamente no simulad
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
+Segue o código usado para que o protótipo execute de forma positiva e assertiva:
+
+``` C
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <Adafruit_MPU6050.h>
+#include <Adafruit_Sensor.h>
+
+const int LED_PIN = 25;
+const int BUTTON_NXT = 23;
+const int BUTTON_SELECT = 19;
+const int piezoPin = 34;
+const unsigned long DEBOUNCE_DELAY = 200;
+
+unsigned long ultimoUpdateLCD = 0;
+unsigned long ultimoUpdatePiezo = 0;
+unsigned long ultimoUpdateAccel = 0;
+unsigned long tempoMensagem = 0;
+unsigned long tempoReset = 0; // <--- CORREÇÃO: declarado globalmente
+
+// Classe simples
+class Acelerometro {
+private:
+  float x, y, z;
+  Adafruit_MPU6050 sensor;
+  
+public:
+  bool iniciar() {
+    if (!sensor.begin()) return false;
+    return true;
+  }
+  
+  void ler() {
+    sensors_event_t accel, gyro, temp;
+    sensor.getEvent(&accel, &gyro, &temp);
+    x = accel.acceleration.x;
+    y = accel.acceleration.y;
+    z = accel.acceleration.z;
+  }
+  
+  float getX() { return x; }
+  float getY() { return y; }
+  float getZ() { return z; }
+};
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Acelerometro acelerometro;
+
+int pistaAtual = 0;
+bool pistaSelecionada = false;
+bool mostrandoAcelerometro = true;
+unsigned long ultimaLeituraBotao = 0;
+
+String pistas[] = {"Paralelepipedo", "Terra", "Lisa"};
+const int NUM_PISTAS = 3;
+
+float accelX, accelY, accelZ;
+
+void atualizarTempo(unsigned long* tempo) {
+  *tempo = millis();  
+}
+
+float calcularMagnitude(float* px, float* py, float* pz) {
+  float x = *px;  
+  float y = *py;
+  float z = *pz;
+  return sqrt(x * x + y * y + z * z);
+}
+
+void mostrarPiezo() {
+  static unsigned long ultimaAtualizacao = 0;
+  if (millis() - ultimaAtualizacao >= 300) {
+    ultimaAtualizacao = millis();
+
+    int piezoValue = analogRead(piezoPin);
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Piezo leitura:");
+    lcd.setCursor(0,1);
+    lcd.print(piezoValue);
+    lcd.print("     "); // limpa restos
+  }
+}
+
+void atualizarValor(float* destino, float valor) {
+  *destino = valor;  
+}
+
+bool lerBotao(int pin) {
+  unsigned long agora = millis();
+  if (digitalRead(pin) == LOW) {
+    if (agora - ultimaLeituraBotao > DEBOUNCE_DELAY) {
+      atualizarTempo(&ultimaLeituraBotao);  
+      return true;
+    }
+  }
+  return false;
+}
+
+void mostrarPista(int indice) {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Escolha:");
+  lcd.setCursor(0, 1);
+  lcd.print(pistas[indice]);
+}
+
+void mostrarPistaSelecionada(int indice) {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Pista:");
+  lcd.setCursor(0, 1);
+  lcd.print(pistas[indice]);
+}
+
+void mostrarValoresAcelerometro() {
+  static unsigned long ultimaAtualizacao = 0;
+  if (millis() - ultimaAtualizacao >= 300) {
+    ultimaAtualizacao = millis();
+
+    acelerometro.ler();
+    atualizarValor(&accelX, acelerometro.getX());
+    atualizarValor(&accelY, acelerometro.getY());
+    atualizarValor(&accelZ, acelerometro.getZ());
+
+    float magnitude = calcularMagnitude(&accelX, &accelY, &accelZ);
+    
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("X:"); lcd.print(accelX, 1);
+    lcd.setCursor(8, 0);
+    lcd.print("Y:"); lcd.print(accelY, 1);
+    lcd.setCursor(0, 1);
+    lcd.print("Z:"); lcd.print(accelZ, 1);
+    lcd.setCursor(8, 1);
+    lcd.print("M:"); lcd.print(magnitude, 1);
+  }
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUTTON_NXT, INPUT_PULLUP);
+  pinMode(BUTTON_SELECT, INPUT_PULLUP);
+  
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  
+  if (!acelerometro.iniciar()) {
+    lcd.setCursor(0, 0);
+    lcd.print("Erro MPU6050!");
+    while (1) delay(10);
+  }
+  
+  lcd.setCursor(0, 0);
+  lcd.print("MPU6050 OK!");
+  tempoMensagem = millis();
+}
+
+void loop() {
+  unsigned long agora = millis();
+
+  if (tempoMensagem != 0 && agora - tempoMensagem >= 1000) {
+    lcd.clear();
+    lcd.print("Selecao de pista");
+    tempoMensagem = 0;
+    mostrarPista(pistaAtual);
+  }
+
+  // Seleção de pista
+  if (!pistaSelecionada) {
+    if (lerBotao(BUTTON_NXT)) {
+      pistaAtual = (pistaAtual + 1) % NUM_PISTAS;
+      mostrarPista(pistaAtual);
+    }
+
+    static unsigned long tempoSelecao = 0;
+    if (lerBotao(BUTTON_SELECT)) {
+      pistaSelecionada = true;
+      lcd.clear();
+      lcd.print("Pista:");
+      lcd.setCursor(0, 1);
+      lcd.print(pistas[pistaAtual]);
+      tempoSelecao = millis();
+    }
+
+    if (pistaSelecionada && agora - tempoSelecao >= 1000 && tempoSelecao != 0) {
+      tempoSelecao = 0;
+    }
+  }
+  else {
+    // Alterna entre piezo e acelerômetro
+    if (lerBotao(BUTTON_NXT)) {
+      mostrandoAcelerometro = !mostrandoAcelerometro;
+      lcd.clear();
+      ultimoUpdateLCD = millis();
+    }
+
+    if (mostrandoAcelerometro) {
+      mostrarValoresAcelerometro();
+    } else {
+      mostrarPiezo();
+    }
+
+    // Resetar para seleção
+    if (digitalRead(BUTTON_NXT) == LOW && digitalRead(BUTTON_SELECT) == LOW) {
+      if (tempoReset == 0) tempoReset = agora;
+      if (agora - tempoReset >= 500) {
+        pistaSelecionada = false;
+        lcd.clear();
+        lcd.print("Selecao de pista");
+        mostrarPista(pistaAtual);
+        tempoReset = 0;
+      }
+    } else {
+      tempoReset = 0;
+    }
+  }
+}
+
+```
+
 | **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
 | 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
