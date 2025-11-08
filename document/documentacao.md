@@ -800,8 +800,71 @@ Para validar o comportamento, executamos os testes abaixo diretamente no simulad
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), montado em protoboard, conectado a múltiplos sensores e atuadores. A interação do usuário é feita por botões e a saída principal de dados é um display LCD 16x2.
+
+**Legenda de Componentes:**
+* **[E1]** `Botão_Select/Next` (Botão à direita na protoboard)
+* **[E2]** `Botão_Return/Back` (Botão à esquerda na protoboard)
+* **[E3]** Sensor MPU-6050 (Giroscópio/Acelerômetro)
+* **[E4]** Sensor Piezo (Sensor de vibração/batida)
+* **[E5]** Alimentação USB (Conector de energia da placa)
+* **[S1]** Display LCD 16x2 (com módulo I2C)
+
+---
+
+**Figura 1: Vista Geral do Protótipo em Funcionamento**
+
+**Descrição:** Protótipo completo montado. O Display [S1] exibe o menu principal. Os Botões [E1] e [E2] estão visíveis para navegação.
+
+**Figura 2: Detalhe dos Sensores e Display**
+
+**Descrição:** Detalhe do Sensor Piezo [E4] sendo posicionado e do Display [S1] mostrando a tela "Piezo leitura".
+
+---
+
+#### 2. Tabela de Casos de Teste (Entrada/Saída)
+
+| ID do Teste | Descrição do Teste (Regra de Negócio/UX) | Tipo de Teste | Entrada (Leitura) | Saída Esperada (Escrita) |
+| :--- | :--- | :--- | :--- | :--- |
+| **CT-001** | **(Sucesso)** Inicialização do Sistema (Power Cycle) | Sucesso | Conectar [E5] (Alimentação USB) | **[S1]** deve ligar, exibir tela de boot e carregar o menu principal. |
+| **CT-002** | **(Sucesso)** Leitura do Sensor MPU-6050 | Sucesso | 1. Pressionar [E1] no Menu.<br>2. Movimentar [E3].<br>3. Pressionar [E2]. | 1. **[S1]** exibe tela de leitura.<br>2. Valores no **[S1]** mudam em tempo real.<br>3. **[S1]** retorna ao menu. |
+| **CT-003** | **(Sucesso)** Leitura do Sensor Piezo | Sucesso | 1. Navegar para "Piezo leitura".<br>2. Tocar/Bater no [E4].<br>3. Pressionar [E2]. | 1. **[S1]** exibe "Piezo leitura: 0".<br>2. **[S1]** exibe valor da batida.<br>3. **[S1]** retorna ao menu. |
+| **CT-004** | **(Falha Hardware)** Simulação de mau contato no Display | Falha (Hardware) | Movimentar fisicamente o conector I2C do **[S1]**. | **[S1]** deve apresentar instabilidade, piscar ou exibir caracteres corrompidos. |
+| **CT-005** | **(Falha UX)** Teste de navegação (Botão Voltar) | Falha (UX) | 1. Estar na tela do Modo 1 (MPU-6050).<br>2. Pressionar [E2] (Botão Voltar). | O sistema deve retornar ao Menu Principal ("Escolha: Paralelepipedo"). |
+
+---
+
+#### 3. Descrições dos Testes Realizados (Resultados)
+
+**Teste: CT-001 (Inicialização do Sistema)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/video_16.02.16.mp4)
+* **Descrição:** O cabo de alimentação [E5] foi desconectado e reconectado para testar o ciclo de boot do protótipo.
+* **Resultado:** O display [S1] ligou (00:11), exibiu a mensagem de boot "ESP-xxxx OK!" (00:12) e, em seguida, carregou corretamente o menu principal "Escolha: Paralelepipedo" (00:13).
+* **Status:** **PASSOU**. O sistema inicializa conforme o esperado.
+
+**Teste: CT-002 (Leitura do Sensor MPU-6050)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/video_16.02.01.mp4)
+* **Descrição:** No menu principal, o botão [E1] foi pressionado para entrar no modo "Paralelepipedo". O sensor [E3] foi movimentado.
+* **Resultado:** O display [S1] mudou para a tela de leitura `X: Y: Z: M:` (00:03). Os valores nos eixos mudaram dinamicamente em tempo real conforme o sensor [E3] era movido (00:05-00:10). Ao pressionar o botão [E2] (00:13), o sistema retornou ao menu principal (00:14).
+* **Status:** **PASSOU**. A leitura do sensor e a navegação de entrada/saída do modo funcionaram.
+
+**Teste: CT-003 (Leitura do Sensor Piezo)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/video_16.02.09.mp4)
+* **Descrição:** O sistema foi navegado até a tela "Piezo leitura". O sensor [E4] foi tocado (batido) múltiplas vezes para gerar dados.
+* **Resultado:** O display [S1] exibiu "Piezo leitura: 0" (00:01). A cada batida no sensor [E4], o display atualizou com o valor da leitura (ex: "171", "92", "441") (00:07-00:19). Ao pressionar o botão [E2] (00:20), o sistema retornou ao menu principal (00:22).
+* **Status:** **PASSOU**. A leitura do sensor e a navegação funcionaram.
+
+**Teste: CT-004 (Simulação de mau contato no Display)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/video_16.02.27.mp4)
+* **Descrição:** O conector do módulo I2C do display [S1] foi fisicamente movimentado para simular uma falha de conexão (mau contato ou curto-circuito).
+* **Resultado:** O display [S1] imediatamente apresentou falha catastrófica. Ele piscou, exibiu caracteres corrompidos ("lixo") e ficou ilegível (00:01-00:19). O áudio (00:27-00:32) confirma a percepção de um curto-circuito.
+* **Status:** **PASSOU (Teste de Falha)**. O teste *provou* com sucesso que uma falha de hardware na conexão do display é um ponto crítico que causa instabilidade total no sistema.
+
+**Teste: CT-005 (Teste de navegação - Botão Voltar)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-005](assets/video_16.02.09.mp4)
+* **Descrição:** Este teste analisa a consistência da navegação, usando o mesmo vídeo do CT-003. A expectativa é que o botão "Voltar" [E2] sempre retorne ao menu principal.
+* **Resultado:** Estando na tela do Modo 1 (MPU-6050, `X:Y:Z:M:`), ao pressionar o botão "Voltar" [E2] (00:00), o sistema **não** retornou ao menu. Em vez disso, ele navegou para o Modo 2 ("Piezo leitura: 0") (00:01). Somente ao pressionar "Voltar" [E2] *novamente* (00:20), o sistema retornou ao menu (00:22).
+* **Status:** **FALHOU (UX)**. A navegação é inconsistente. O botão "Voltar" [E2] tem comportamentos diferentes dependendo da tela, agindo como "Próximo" em um caso e "Voltar" em outro.
 
 | **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
