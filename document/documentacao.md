@@ -702,29 +702,27 @@ A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto
 
 Os requisitos não funcionais representam as propriedades e restrições de qualidade que definem como o sistema deve se comportar durante sua operação. Diferentemente dos requisitos funcionais, que especificam o que o sistema faz, os não funcionais estabelecem parâmetros de desempenho, segurança, confiabilidade, disponibilidade, manutenção e usabilidade, assegurando que o sistema atenda aos padrões esperados de eficiência. De acordo com Sommerville (2011), os requisitos não funcionais são determinantes para a aceitação e qualidade global de uma solução tecnológica, pois influenciam diretamente a experiência do usuário e a viabilidade operacional do produto.
 
-No contexto deste projeto, que envolve o desenvolvimento de um sistema IoT, os requisitos não funcionais têm papel fundamental na garantia da precisão dos dados coletados, na segurança da transmissão via MQTT, e na eficiência do processamento em nuvem. A definição criteriosa desses requisitos assegura que o protótipo opere com desempenho confiável, mesmo em condições experimentais de pista, mantendo integridade, rastreabilidade e disponibilidade das informações. A tabela a seguir apresenta os Requisitos Não Funcionais (RNF) do sistema proposto, elaborados conforme as demandas técnicas e operacionais do projeto e os critérios de qualidade necessários para a validação do protótipo.
+No contexto deste projeto, que envolve o desenvolvimento de um sistema de coleta local de dados embarcado, os requisitos não funcionais têm papel fundamental na garantia da precisão das informações registradas, na integridade dos arquivos gerados e na confiabilidade do armazenamento durante os testes. A definição criteriosa desses requisitos assegura que o protótipo opere com desempenho estável mesmo em condições experimentais de pista, preservando rastreabilidade, padronização e facilidade de análise dos dados.
 
-| RNF#      | Descrição (Visão de Funcionalidades)                                                                                                                 | Regra de Negócio                                                                                                                                                         |
-| :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RNF01** | O sistema embarcado deve operar em tempo quase real, garantindo aquisição e transmissão contínua dos dados de aceleração e força durante os ensaios. | O intervalo máximo de atraso entre a aquisição do dado e seu envio à nuvem não deve ultrapassar 500 ms, assegurando a coerência temporal das amostras.                   |
-| **RNF02** | O sistema deve garantir alta confiabilidade na comunicação entre o dispositivo embarcado e a nuvem.                                                  | A taxa de perda de pacotes MQTT deve permanecer inferior a 1% e o sistema deve realizar conexões automáticas em caso de falha de rede.                                   |
-| **RNF03** | Os dados coletados e armazenados devem manter integridade e rastreabilidade completas.                                                               | Cada registro deve conter timestamp, ID do dispositivo, ID da sessão e tipo de pista, assegurando a reconstrução total de qualquer teste.                                |
-| **RNF04** | O sistema deve garantir a segurança das informações transmitidas e armazenadas.                                                                      | Todas as transmissões MQTT devem ocorrer sob protocolo TLS/SSL.                                                                                                          |
-| **RNF05** | O sistema deve ser tolerante a falhas e permitir retomada automática da coleta após interrupções.                                                    | Em caso de reinicialização ou perda de energia, o dispositivo deve retomar a coleta a partir da última sessão salva localmente (buffer interno).                         |
-| **RNF06** | O sistema deve ser portátil e compatível com diferentes configurações de hardware de teste.                                                          | O firmware deve permitir parametrização via arquivo de configuração (sem necessidade de recompilação), para ajuste de sensores, tópicos MQTT e Wi-Fi.                    |
-| **RNF07** | O sistema deve apresentar desempenho estável durante longos períodos de teste em campo.                                                              | Deve suportar operações contínuas de no mínimo 4 horas sem travamentos, vazamento de memória ou perda de dados.                                                          |
-| **RNF08** | O sistema deve atender às boas práticas de sustentabilidade e eficiência energética.                                                                 | O consumo elétrico total dos sensores e microcontrolador não deve ultrapassar 15% da capacidade nominal da bateria em um ciclo completo de teste.                        |
-| **RNF09** | O sistema deve garantir compatibilidade com as políticas internas de segurança da Renault e com a LGPD.                                              | Nenhum dado pessoal identificável deve ser coletado, e todos os registros devem seguir o princípio de minimização de dados e uso exclusivo para fins de análise técnica. |
+A tabela a seguir apresenta os Requisitos Não Funcionais (RNF) do sistema proposto, elaborados conforme as demandas técnicas e operacionais do projeto e os critérios de qualidade necessários para a validação do protótipo.
+
+| RNF#      | Descrição (Visão de Funcionalidades)                                                                                                                                                                                                          | Regra de Negócio                                                                                                                                                                                                                                |
+| :-------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RNF01** | O sistema realiza o armazenamento do teste em um módulo Micro SD de 16 GB, garantindo que todos os dados coletados durante o processo sejam registrados de forma segura e possam ser acessados integralmente ao término da execução do teste. | Após a conclusão dos casos de teste, o cartão de memória é removido e levado até a plataforma, onde os dados registrados serão acessados e utilizados conforme necessário.                                                                      |
+| **RNF02** | Os dados coletados e armazenados durante o processo devem preservar integralmente sua integridade e rastreabilidade, garantindo que nenhuma informação seja alterada, perdida ou corrompida ao longo do armazenamento e acesso aos registros. | Cada registro deve conter obrigatoriamente o timestamp, o ID do carro (marca), o ID da sessão, o tipo de pista e o tempo de duração do teste, assegurando assim a possibilidade de reconstrução completa e precisa de qualquer teste realizado. |
+| **RNF03** | O sistema deve garantir a segurança das informações tanto no momento em que são transmitidas quanto enquanto estão armazenadas, evitando acessos não autorizados e garantindo que os dados permaneçam protegidos durante todo o processo.     | Todas as transmissões de informações serão realizadas diretamente a partir do cartão de memória, e posteriormente os dados serão selecionados e acessados na plataforma escolhida para análise e utilização.                                    |
+| **RNF04** | O sistema não é tolerante a falhas, portanto, caso ocorra qualquer problema, erro ou interrupção durante a execução do teste, o processo deverá ser reiniciado desde o início, garantindo a repetição completa da coleta de dados.            | Em situações de reinicialização ou perda de energia, o dispositivo automaticamente retomará a coleta de dados a partir do começo da sessão, assegurando que o teste seja realizado novamente desde o início.                                    |
+| **RNF05** | O sistema deve ser portátil e compatível com diferentes configurações de hardware de teste.                                                                                                                                                   | O firmware deve permitir parametrização via arquivo de configuração (sem necessidade de recompilação), para ajuste de sensores, tópicos MQTT.                                                                                                   |
+| **RNF06** | O aparelho possui suporte apenas para uma faixa específica de voltagem e amperagem, não devendo ultrapassar os valores definidos para evitar danos aos componentes e garantir o funcionamento adequado do sistema.                            | O sistema não pode fornecer mais de 6 V, não pode operar abaixo de 3 V, e deve manter a amperagem dentro da faixa de 100 a 300 mA, assegurando que o dispositivo funcione dentro dos limites seguros estabelecidos.                             |
+| **RNF07** | O sistema deve garantir compatibilidade com as políticas internas de segurança da Renault e com a LGPD.                                                                                                                                       | Nenhum dado pessoal identificável deve ser coletado, e todos os registros devem seguir o princípio de minimização de dados e uso exclusivo para fins de análise técnica.                                                                        |
 
 Os requisitos não funcionais definidos sustentam diretamente as demandas e os desafios de negócio do projeto, garantindo que o sistema IoT desenvolvido atenda não apenas às funcionalidades esperadas, mas também aos padrões de qualidade, desempenho e segurança exigidos pela Renault e pelo contexto de testes Squeak and Rattle.
 
-• RNF01, RNF02, RNF07: Asseguram o desempenho em tempo quase real, a confiabilidade da comunicação e a estabilidade operacional, fatores essenciais para garantir a coerência temporal e a integridade dos dados durante os ensaios.
+RNF01, RNF04 e RNF06: Assegura a confiabilidade operacional do dispositivo durante os testes. O armazenamento local é realizado em um módulo micro SD de 16 GB, garantindo que os dados sejam preservados ao final de cada sessão. Caso ocorram falhas, interrupções ou perda de energia, o teste deve ser reiniciado desde o início, evitando registros incompletos. Além disso, o sistema deve operar dentro da faixa segura de alimentação (entre 3 V e 6 V e corrente entre 100 mA e 300 mA), prevenindo danos ao hardware durante o uso em ambientes de teste automotivos.
 
-• RNF03, RNF04, RNF09: Estabelecem as bases de segurança, integridade e conformidade legal, garantindo que os dados coletados sejam rastreáveis, protegidos e em conformidade com as políticas internas da Renault e com a LGPD.
+RNF07, RNF02 e RNF03: Em conjunto, asseguram proteção, rastreabilidade e conformidade legal no tratamento dos dados. Cada registro deve incluir informações essenciais (timestamp, identificação do veículo, tipo de pista e duração do teste), permitindo reconstrução completa dos ensaios. A transmissão dos dados ocorre exclusivamente via cartão SD, reduzindo riscos de exposição. Além disso, nenhum dado pessoal é coletado, garantindo conformidade com as políticas internas da Renault e com a LGPD, seguindo o princípio de minimização e uso estritamente técnico.
 
-• RNF05, RNF06: Promovem tolerância a falhas e portabilidade do sistema, assegurando que o dispositivo possa se recuperar automaticamente de interrupções e ser facilmente configurado em diferentes ambientes de teste, sem necessidade de recompilação.
-
-• RNF08: Enfatiza a eficiência energética e sustentabilidade, reduzindo o consumo de energia e aumentando a autonomia do dispositivo durante os ensaios em campo.
+RNF05: Estabelece portabilidade e adaptabilidade do sistema, permitindo parametrização via arquivo de configuração, sem necessidade de recompilação do firmware. Isso assegura compatibilidade com diferentes sensores, ambientes e bancadas de teste.
 
 Assim, os requisitos não funcionais contribuem para que o sistema desenvolvido seja confiável, seguro, eficiente e escalável, garantindo a continuidade operacional e fortalecendo a qualidade das análises e-line, alinhando-se às exigências técnicas e estratégicas da Renault.
 
@@ -778,31 +776,95 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-Veja aqui o [protótipo dentro do simuador do wokwi](https://wokwi.com/projects/445738885646935041)
+Veja aqui o [protótipo dentro do simulador do Wokwi](https://wokwi.com/projects/446911301424033793).
 
-O Wokwi nos possibilita testar lógica e comportamento de componentes antes da implementação física. Como alguns componentes não estão disponíveis no simulador — por exemplo, o **sensor piezoelétrico**, que utilizaremos na solução final —, adaptamos o protótipo para utilizar um **potenciômetro**, que permite simular alterações de frequência e entender como o sistema reagiria a mudanças de potencial.
+O protótipo digital replica a arquitetura mínima da solução: um ESP32 DevKit C faz a leitura analógica do potenciômetro (que representa o sensor piezoelétrico planejado), controla um LED de alerta e exibe as informações em um display LCD 16x2 via barramento I2C. Dois botões liberam a navegação entre diferentes tipos de pista (paralelepípedo, terra e lisa) e alternam a visualização de dados. Um módulo MPU6050 fornece leituras de aceleração que simulam a vibração de pista no mundo real.
 
-Como teste inicial, utilizamos o **diferencial do potenciômetro** para acionar um **LED**, indicando a leitura de sinais em função da mudança de potencial. Esse teste mostrou que é possível alcançar o objetivo de monitorar variações de frequência, mesmo usando componentes simulados. Como segue na tabela a seguir nos números 01 e 02. Para mais informações assista ao vídeo [demonstrativo dessa situação de teste.](./assets/teste-prototipo.mp4)
+O código implementa uma lógica de detecção de vibrações baseada em limiar: valores do potenciômetro acima de `2000` sinalizam que a amplitude está fora da faixa segura, acendendo o LED de alerta. Quando a pista é confirmada, o display alterna entre a identificação da pista escolhida e as leituras de aceleração (vetor XYZ e magnitude calculada), permitindo validar rapidamente o comportamento do algoritmo e os fluxos de interação dos botões.
+
+Para validar o comportamento, executamos os testes abaixo diretamente no simulador. Eles cobrem a transição do LED de alerta, a navegação entre pistas, a alternância de modos de exibição e o retorno ao estado inicial.
 
 ---
 
 ### Situações de Teste no Simulador
 
-| #   | Bloco                          | Componente de entrada | Leitura da entrada | Componente de saída | Leitura da saída | Descrição                                                                               |
-| --- | ------------------------------ | --------------------- | ------------------ | ------------------- | ---------------- | --------------------------------------------------------------------------------------- |
-| 01  | Leitura de frequência simulada | Potenciômetro         | Valor < 2000       | LED vermelho        | Desligado        | Quando o potenciômetro está abaixo do limiar, o LED permanece apagado                   |
-| 02  | Leitura de frequência simulada | Potenciômetro         | Valor ≥ 2000       | LED vermelho        | Acendido         | Quando o potenciômetro ultrapassa o limiar, o LED acende indicando mudança de potencial |
-
-| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
-| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
-| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
+| #   | Bloco                              | Componente de entrada    | Leitura da entrada           | Componente de saída | Leitura da saída                              | Descrição                                                                                                          |
+| --- | ---------------------------------- | ------------------------ | ---------------------------- | ------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 01  | Monitoramento de vibração simulada | Potenciômetro            | Valor < 2000                 | LED vermelho        | Desligado                                     | Potenciômetro abaixo do limiar mantém o LED desligado, indicando vibração dentro da faixa segura.                  |
+| 02  | Monitoramento de vibração simulada | Potenciômetro            | Valor ≥ 2000                 | LED vermelho        | Acesso                                      | Limiar ultrapassado ativa o LED em tempo real, validando o alerta de vibração acentuada.                           |
+| 03  | Seleção de pista                   | Botão `NEXT` (GPIO 23)   | Pulso LOW com pista não fixa | LCD 16x2            | Atualiza linha inferior com próxima pista     | Cada acionamento avança ciclicamente entre paralelepípedo, terra e lisa, confirmando a navegação dos cenários.     |
+| 04  | Alternância de visualização        | Botão `SELECT` (GPIO 19) | Pulso LOW com pista fixa     | LCD 16x2            | Alterna entre pista e leitura do acelerômetro | Seleção confirmada permite alternar entre o nome da pista e as leituras XYZ/magnitude, testando o menu contextual. |
+| 05  | Retorno ao modo de seleção         | Botões `NEXT` + `SELECT` | Ambos em LOW > 200 ms        | LCD 16x2            | Reinicia mensagem “Seleção de pista”          | Pressionar ambos os botões reinicia o fluxo, mostrando que o reset de contexto está funcionando no simulador.      |
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), montado em protoboard, conectado a múltiplos sensores e atuadores. A interação do usuário é feita por botões e a saída principal de dados é um display LCD 16x2.
+
+**Legenda de Componentes:**
+* **[E1]** `Botão_Select/Next` (Botão à direita na protoboard)
+* **[E2]** `Botão_Return/Back` (Botão à esquerda na protoboard)
+* **[E3]** Sensor MPU-6050 (Giroscópio/Acelerômetro)
+* **[E4]** Sensor Piezo (Sensor de vibração/batida)
+* **[E5]** Alimentação USB (Conector de energia da placa)
+* **[S1]** Display LCD 16x2 (com módulo I2C)
+
+---
+
+**Figura 1: Vista Geral do Protótipo em Funcionamento**
+
+**Descrição:** Protótipo completo montado. O Display [S1] exibe o menu principal. Os Botões [E1] e [E2] estão visíveis para navegação.
+
+**Figura 2: Detalhe dos Sensores e Display**
+
+**Descrição:** Detalhe do Sensor Piezo [E4] sendo posicionado e do Display [S1] mostrando a tela "Piezo leitura".
+
+---
+
+#### 2. Tabela de Casos de Teste (Entrada/Saída)
+
+| ID do Teste | Descrição do Teste (Regra de Negócio/UX) | Tipo de Teste | Entrada (Leitura) | Saída Esperada (Escrita) |
+| :--- | :--- | :--- | :--- | :--- |
+| **CT-001** | **(Sucesso)** Inicialização do Sistema (Power Cycle) | Sucesso | Conectar [E5] (Alimentação USB) | **[S1]** deve ligar, exibir tela de boot e carregar o menu principal. |
+| **CT-002** | **(Sucesso)** Leitura do Sensor MPU-6050 | Sucesso | 1. Pressionar [E1] no Menu.<br>2. Movimentar [E3].<br>3. Pressionar [E2]. | 1. **[S1]** exibe tela de leitura.<br>2. Valores no **[S1]** mudam em tempo real.<br>3. **[S1]** retorna ao menu. |
+| **CT-003** | **(Sucesso)** Leitura do Sensor Piezo | Sucesso | 1. Navegar para "Piezo leitura".<br>2. Tocar/Bater no [E4].<br>3. Pressionar [E2]. | 1. **[S1]** exibe "Piezo leitura: 0".<br>2. **[S1]** exibe valor da batida.<br>3. **[S1]** retorna ao menu. |
+| **CT-004** | **(Falha Hardware)** Simulação de mau contato no Display | Falha (Hardware) | Movimentar fisicamente o conector I2C do **[S1]**. | **[S1]** deve apresentar instabilidade, piscar ou exibir caracteres corrompidos. |
+| **CT-005** | **(Falha UX)** Teste de navegação (Botão Voltar) | Falha (UX) | 1. Estar na tela do Modo 1 (MPU-6050).<br>2. Pressionar [E2] (Botão Voltar). | O sistema deve retornar ao Menu Principal ("Escolha: Paralelepipedo"). |
+
+---
+
+#### 3. Descrições dos Testes Realizados (Resultados)
+
+**Teste: CT-001 (Inicialização do Sistema)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/video_16.02.16.mp4)
+* **Descrição:** O cabo de alimentação [E5] foi desconectado e reconectado para testar o ciclo de boot do protótipo.
+* **Resultado:** O display [S1] ligou (00:11), exibiu a mensagem de boot "ESP-xxxx OK!" (00:12) e, em seguida, carregou corretamente o menu principal "Escolha: Paralelepipedo" (00:13).
+* **Status:** **PASSOU**. O sistema inicializa conforme o esperado.
+
+**Teste: CT-002 (Leitura do Sensor MPU-6050)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/video_16.02.01.mp4)
+* **Descrição:** No menu principal, o botão [E1] foi pressionado para entrar no modo "Paralelepipedo". O sensor [E3] foi movimentado.
+* **Resultado:** O display [S1] mudou para a tela de leitura `X: Y: Z: M:` (00:03). Os valores nos eixos mudaram dinamicamente em tempo real conforme o sensor [E3] era movido (00:05-00:10). Ao pressionar o botão [E2] (00:13), o sistema retornou ao menu principal (00:14).
+* **Status:** **PASSOU**. A leitura do sensor e a navegação de entrada/saída do modo funcionaram.
+
+**Teste: CT-003 (Leitura do Sensor Piezo)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/video_16.02.09.mp4)
+* **Descrição:** O sistema foi navegado até a tela "Piezo leitura". O sensor [E4] foi tocado (batido) múltiplas vezes para gerar dados.
+* **Resultado:** O display [S1] exibiu "Piezo leitura: 0" (00:01). A cada batida no sensor [E4], o display atualizou com o valor da leitura (ex: "171", "92", "441") (00:07-00:19). Ao pressionar o botão [E2] (00:20), o sistema retornou ao menu principal (00:22).
+* **Status:** **PASSOU**. A leitura do sensor e a navegação funcionaram.
+
+**Teste: CT-004 (Simulação de mau contato no Display)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/video_16.02.27.mp4)
+* **Descrição:** O conector do módulo I2C do display [S1] foi fisicamente movimentado para simular uma falha de conexão (mau contato ou curto-circuito).
+* **Resultado:** O display [S1] imediatamente apresentou falha catastrófica. Ele piscou, exibiu caracteres corrompidos ("lixo") e ficou ilegível (00:01-00:19). O áudio (00:27-00:32) confirma a percepção de um curto-circuito.
+* **Status:** **PASSOU (Teste de Falha)**. O teste *provou* com sucesso que uma falha de hardware na conexão do display é um ponto crítico que causa instabilidade total no sistema.
+
+**Teste: CT-005 (Teste de navegação - Botão Voltar)**
+* **Vídeo de Evidência:** [Link para Vídeo CT-005](assets/video_16.02.09.mp4)
+* **Descrição:** Este teste analisa a consistência da navegação, usando o mesmo vídeo do CT-003. A expectativa é que o botão "Voltar" [E2] sempre retorne ao menu principal.
+* **Resultado:** Estando na tela do Modo 1 (MPU-6050, `X:Y:Z:M:`), ao pressionar o botão "Voltar" [E2] (00:00), o sistema **não** retornou ao menu. Em vez disso, ele navegou para o Modo 2 ("Piezo leitura: 0") (00:01). Somente ao pressionar "Voltar" [E2] *novamente* (00:20), o sistema retornou ao menu (00:22).
+* **Status:** **FALHOU (UX)**. A navegação é inconsistente. O botão "Voltar" [E2] tem comportamentos diferentes dependendo da tela, agindo como "Próximo" em um caso e "Voltar" em outro.
 
 | **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
