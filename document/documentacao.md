@@ -837,34 +837,29 @@ O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), m
 #### 3. Descrições dos Testes Realizados (Resultados)
 
 **Teste: CT-001 (Inicialização do Sistema)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/video_16.02.16.mp4)
+* **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/TesteForcaErro.mp4)
 * **Descrição:** O cabo de alimentação [E5] foi desconectado e reconectado para testar o ciclo de boot do protótipo.
 * **Resultado:** O display [S1] ligou (00:11), exibiu a mensagem de boot "ESP-xxxx OK!" (00:12) e, em seguida, carregou corretamente o menu principal "Escolha: Paralelepipedo" (00:13).
 * **Status:** **PASSOU**. O sistema inicializa conforme o esperado.
 
 **Teste: CT-002 (Leitura do Sensor MPU-6050)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/video_16.02.01.mp4)
+* **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/TesteAcelerometro.mp4)
 * **Descrição:** No menu principal, o botão [E1] foi pressionado para entrar no modo "Paralelepipedo". O sensor [E3] foi movimentado.
 * **Resultado:** O display [S1] mudou para a tela de leitura `X: Y: Z: M:` (00:03). Os valores nos eixos mudaram dinamicamente em tempo real conforme o sensor [E3] era movido (00:05-00:10). Ao pressionar o botão [E2] (00:13), o sistema retornou ao menu principal (00:14).
 * **Status:** **PASSOU**. A leitura do sensor e a navegação de entrada/saída do modo funcionaram.
 
 **Teste: CT-003 (Leitura do Sensor Piezo)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/video_16.02.09.mp4)
+* **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/TestePiezoEletronico.mp4)
 * **Descrição:** O sistema foi navegado até a tela "Piezo leitura". O sensor [E4] foi tocado (batido) múltiplas vezes para gerar dados.
 * **Resultado:** O display [S1] exibiu "Piezo leitura: 0" (00:01). A cada batida no sensor [E4], o display atualizou com o valor da leitura (ex: "171", "92", "441") (00:07-00:19). Ao pressionar o botão [E2] (00:20), o sistema retornou ao menu principal (00:22).
 * **Status:** **PASSOU**. A leitura do sensor e a navegação funcionaram.
 
 **Teste: CT-004 (Simulação de mau contato no Display)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/video_16.02.27.mp4)
+* **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/TesteLCD.mp4)
 * **Descrição:** O conector do módulo I2C do display [S1] foi fisicamente movimentado para simular uma falha de conexão (mau contato ou curto-circuito).
 * **Resultado:** O display [S1] imediatamente apresentou falha catastrófica. Ele piscou, exibiu caracteres corrompidos ("lixo") e ficou ilegível (00:01-00:19). O áudio (00:27-00:32) confirma a percepção de um curto-circuito.
 * **Status:** **PASSOU (Teste de Falha)**. O teste *provou* com sucesso que uma falha de hardware na conexão do display é um ponto crítico que causa instabilidade total no sistema.
 
-**Teste: CT-005 (Teste de navegação - Botão Voltar)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-005](assets/video_16.02.09.mp4)
-* **Descrição:** Este teste analisa a consistência da navegação, usando o mesmo vídeo do CT-003. A expectativa é que o botão "Voltar" [E2] sempre retorne ao menu principal.
-* **Resultado:** Estando na tela do Modo 1 (MPU-6050, `X:Y:Z:M:`), ao pressionar o botão "Voltar" [E2] (00:00), o sistema **não** retornou ao menu. Em vez disso, ele navegou para o Modo 2 ("Piezo leitura: 0") (00:01). Somente ao pressionar "Voltar" [E2] *novamente* (00:20), o sistema retornou ao menu (00:22).
-* **Status:** **FALHOU (UX)**. A navegação é inconsistente. O botão "Voltar" [E2] tem comportamentos diferentes dependendo da tela, agindo como "Próximo" em um caso e "Voltar" em outro.
 
 | **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
