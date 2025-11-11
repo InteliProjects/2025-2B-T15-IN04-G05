@@ -927,9 +927,7 @@ Value Proposition Design: How to Create Products and Services Customers Want. Ho
 &emsp; Esta seção aborda o entendimento físico da solução, por meio de exemplos conceituais que não pertencem diretamente ao projeto, mas que auxiliam na compreensão dos princípios utilizados.
 
 ### 6.1 Fundamentação Teórica
-```
-Nesta seção, seu grupo deve demonstrar que compreende a física por trás do experimento. Comece explicando o que acontece com a tensão em um capacitor Vc enquanto ele carrega. Apresente a fórmula (equação teórica) que descreve Vc em função do tempo. Em seguida, defina o que é a constante de tempo (τ) e, o mais importante, explique o seu significado físico (por exemplo, o que ela nos diz sobre a velocidade de carga e qual a porcentagem da carga total atingida nesse tempo). 
-```
+
 &emsp; Um circuito RC é composto, basicamente, por um resistor e um capacitor. O capacitor tem a função de armazenar energia elétrica sob a forma de carga, suavizando variações bruscas de tensão no circuito. Já o resistor tem como papel controlar a corrente elétrica que circula, influenciando diretamente o tempo que o capacitor leva para se carregar ou descarregar.
 
 &emsp; A partir da definição do circuito em desenvolvimento, é possível iniciar a construção teórica e descritiva do artigo.
@@ -954,7 +952,7 @@ Nesta seção, seu grupo deve demonstrar que compreende a física por trás do e
 
 <div align="center">
 
-<sub>Figura X: Fórmula da variação de Vc em função do tempo.</sub>
+<sub>Figura X: Gráfico da variação da tensão pelo tempo.</sub>
 
    <img src="./assets/imagemGraficoFormula.png">
 
@@ -964,7 +962,24 @@ Nesta seção, seu grupo deve demonstrar que compreende a física por trás do e
 
 &emsp; Esse carregamento gradual do capacitor é fundamental para evitar variações abruptas de tensão no circuito, reduzindo o efeito de ripple, também conhecido como ruído elétrico. Dessa forma, o capacitor atua como um elemento estabilizador, garantindo um sinal de tensão mais uniforme e contínuo.
 
+#### 6.1.2 O que é a constante tempo e qual é seu significado físico.
 
+&emsp; A constante de tempo do circuito, representada muitas vezes pela letra grega "tau", é o valor, em segundos, em que um certo capacitor carrega ou descarrega. Ela tem uma fórmula pronta definida pela imagem abaixo: 
+
+<div align="center">
+
+<sub>Figura X: Fórmula da conbstante tempo do capacitor.</sub>
+
+   <img src="./assets/imagemFormulaTempo.png">
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+
+</div> 
+
+&emsp; Essa fórmula tem como explicação o seguinte: 
+
+- Quanto **maior** os valores da resistencia e/ou da capacitância, **menor** será o tempo de carregamento do capacitor, já que há mais oposições sobre a passagem da corrente pelo sistema.
+- Quanto **menor** os valores da resistencia e/ou da capacitância, **maior** será o tempo de carregamento do capacitor, já que há pouca oposições sobre a passagem da corrente pelo sistema.
 
 ### 6.2 Projeto e Cálculo
 ```
