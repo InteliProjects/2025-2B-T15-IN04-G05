@@ -18,6 +18,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 # <a name="c1"></a>1. Introdução (sprint 1)
@@ -919,3 +921,36 @@ MAGRETTA, Joan. Entendendo Michael Porter. Rio de Janeiro: Elsevier, 2019. 312 p
 Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
 
 [3] SOMMERVILLE, I. Engenharia de Software. 9. ed. São Paulo: Pearson, 2011.
+
+## <a name="c6"></a>6. Anexos
+
+&emsp; Esta seção aborda o entendimento físico da solução, por meio de exemplos conceituais que não pertencem diretamente ao projeto, mas que auxiliam na compreensão dos princípios utilizados.
+
+### 6.1 Fundamentação Teórica
+
+Nesta seção, seu grupo deve demonstrar que compreende a física por trás do experimento. Comece explicando o que acontece com a tensão em um capacitor Vc enquanto ele carrega. Apresente a fórmula (equação teórica) que descreve Vc em função do tempo. Em seguida, defina o que é a constante de tempo (τ) e, o mais importante, explique o seu significado físico (por exemplo, o que ela nos diz sobre a velocidade de carga e qual a porcentagem da carga total atingida nesse tempo). 
+
+### 6.2 Projeto e Cálculo
+
+Aqui é onde você detalhará a matemática do seu projeto. Comece mostrando a resistência equivalente do circuito. Usando C = 2200 µF e o objetivo de τ aproximadamente igual a 60 s, calcule qual deveria ser o valor de R2, dado o R1 que seu grupo recebeu (Tabela 1). Em seguida, compare seu R2 calculado com os valores disponíveis na Tabela 2 e escolha o valor real mais próximo. Por fim, recalcule a constante de tempo teórica (τ) final do seu circuito, usando os valores reais de R1 e o R2 que você selecionou. É importante que todos os cálculos sejam mostrados passo a passo.
+
+### 6.3 Montagem do Protótipo
+
+Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras e bem iluminadas do seu circuito montado na protoboard. As fotos devem mostrar como os resistores e o capacitor estão conectados entre si e como o circuito está conectado à fonte de 5V do microcontrolador. A legibilidade é essencial para que os corretores possam verificar a montagem.
+
+### 6.4 Coleta de Dados Experimentais
+
+Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
+
+### 6.5 Gráfico Experimental
+
+Nesta etapa, você irá visualizar os dados da sua tabela. Use um software (como Google Sheets ou Excel) para criar um gráfico de dispersão (scatter plot) dos seus dados experimentais. O gráfico deve ter um título descritivo e os eixos devem estar claramente rotulados com seus nomes e unidades.
+
+### 6.6 Análise Comparativa
+
+Agora, você vai unir a teoria (Item 2) e a prática (Item 5). No mesmo gráfico que você criou no Item 5, adicione a curva da função teórica Vc(t). Esta curva deve usar a equação do Item 1 e o valor da constante de tempo teórica (τ) que você calculou no final do Item 2. O resultado deve ser um único gráfico mostrando seus pontos de dados experimentais e a linha suave da curva teórica.
+
+### 6.7 Interpretação e Conclusão
+
+Esta é a seção mais importante para a análise. Comece discutindo o gráfico do Item 6: seus pontos experimentais se ajustaram bem à curva teórica? Comente quaisquer discrepâncias. Em seguida, determine a sua constante de tempo experimental e compare-a com o valor teórico calculado no Item 2. Finalmente, discuta as fontes potenciais de erro que podem ter causado diferenças, como a tolerância dos resistores e do capacitor, ou atrasos na medição.
+
