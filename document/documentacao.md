@@ -927,30 +927,66 @@ Value Proposition Design: How to Create Products and Services Customers Want. Ho
 &emsp; Esta seção aborda o entendimento físico da solução, por meio de exemplos conceituais que não pertencem diretamente ao projeto, mas que auxiliam na compreensão dos princípios utilizados.
 
 ### 6.1 Fundamentação Teórica
-
+```
 Nesta seção, seu grupo deve demonstrar que compreende a física por trás do experimento. Comece explicando o que acontece com a tensão em um capacitor Vc enquanto ele carrega. Apresente a fórmula (equação teórica) que descreve Vc em função do tempo. Em seguida, defina o que é a constante de tempo (τ) e, o mais importante, explique o seu significado físico (por exemplo, o que ela nos diz sobre a velocidade de carga e qual a porcentagem da carga total atingida nesse tempo). 
+```
+&emsp; Um circuito RC é composto, basicamente, por um resistor e um capacitor. O capacitor tem a função de armazenar energia elétrica sob a forma de carga, suavizando variações bruscas de tensão no circuito. Já o resistor tem como papel controlar a corrente elétrica que circula, influenciando diretamente o tempo que o capacitor leva para se carregar ou descarregar.
+
+&emsp; A partir da definição do circuito em desenvolvimento, é possível iniciar a construção teórica e descritiva do artigo.
+
+#### 6.1.1 Explicação da variação da tensão em um capacitor Vc
+
+&emsp; Quando o circuito RC é conectado a uma fonte de tensão contínua (V), o capacitor começa a se carregar gradualmente por meio do resistor. Inicialmente, a corrente é máxima, pois o capacitor se comporta como um curto-circuito. Com o tempo, à medida que o capacitor acumula carga, a diferença de potencial entre suas placas aumenta, o que reduz a corrente no circuito. Quando o capacitor está totalmente carregado, a corrente praticamente cessa, pois não há mais movimento de cargas entre as placas condutoras.
+
+&emsp; Essa diminuição da tensão sobre o resistor enquanto o capacitor carrega pode ser medida pela fórmula seguinte: 
+
+<div align="center">
+
+<sub>Figura X: Fórmula da variação de Vc em função do tempo.</sub>
+
+   <img src="./assets/imagemFórmula.png">
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+
+</div>
+
+&emsp; A partir dessa equação, observa-se que a tensão no capacitor aumenta gradualmente até se aproximar do valor máximo da fonte, seguindo uma curva exponencial. Esse comportamento pode ser visualizado no gráfico abaixo:
+
+<div align="center">
+
+<sub>Figura X: Fórmula da variação de Vc em função do tempo.</sub>
+
+   <img src="./assets/imagemGraficoFormula.png">
+
+<sup>Fonte: Material produzido pelo Nerdelétrico.</sup>
+
+</div> 
+
+&emsp; Esse carregamento gradual do capacitor é fundamental para evitar variações abruptas de tensão no circuito, reduzindo o efeito de ripple, também conhecido como ruído elétrico. Dessa forma, o capacitor atua como um elemento estabilizador, garantindo um sinal de tensão mais uniforme e contínuo.
+
+
 
 ### 6.2 Projeto e Cálculo
-
+```
 Aqui é onde você detalhará a matemática do seu projeto. Comece mostrando a resistência equivalente do circuito. Usando C = 2200 µF e o objetivo de τ aproximadamente igual a 60 s, calcule qual deveria ser o valor de R2, dado o R1 que seu grupo recebeu (Tabela 1). Em seguida, compare seu R2 calculado com os valores disponíveis na Tabela 2 e escolha o valor real mais próximo. Por fim, recalcule a constante de tempo teórica (τ) final do seu circuito, usando os valores reais de R1 e o R2 que você selecionou. É importante que todos os cálculos sejam mostrados passo a passo.
-
+```
 ### 6.3 Montagem do Protótipo
-
+```
 Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras e bem iluminadas do seu circuito montado na protoboard. As fotos devem mostrar como os resistores e o capacitor estão conectados entre si e como o circuito está conectado à fonte de 5V do microcontrolador. A legibilidade é essencial para que os corretores possam verificar a montagem.
-
+```
 ### 6.4 Coleta de Dados Experimentais
-
+```
 Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
-
+```
 ### 6.5 Gráfico Experimental
-
+```
 Nesta etapa, você irá visualizar os dados da sua tabela. Use um software (como Google Sheets ou Excel) para criar um gráfico de dispersão (scatter plot) dos seus dados experimentais. O gráfico deve ter um título descritivo e os eixos devem estar claramente rotulados com seus nomes e unidades.
-
+```
 ### 6.6 Análise Comparativa
-
+```
 Agora, você vai unir a teoria (Item 2) e a prática (Item 5). No mesmo gráfico que você criou no Item 5, adicione a curva da função teórica Vc(t). Esta curva deve usar a equação do Item 1 e o valor da constante de tempo teórica (τ) que você calculou no final do Item 2. O resultado deve ser um único gráfico mostrando seus pontos de dados experimentais e a linha suave da curva teórica.
-
+```
 ### 6.7 Interpretação e Conclusão
-
+```
 Esta é a seção mais importante para a análise. Comece discutindo o gráfico do Item 6: seus pontos experimentais se ajustaram bem à curva teórica? Comente quaisquer discrepâncias. Em seguida, determine a sua constante de tempo experimental e compare-a com o valor teórico calculado no Item 2. Finalmente, discuta as fontes potenciais de erro que podem ter causado diferenças, como a tolerância dos resistores e do capacitor, ou atrasos na medição.
-
+```
