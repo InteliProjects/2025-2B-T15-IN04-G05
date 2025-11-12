@@ -940,7 +940,7 @@ Value Proposition Design: How to Create Products and Services Customers Want. Ho
 
 <div align="center">
 
-<sub>Figura X: Fórmula da variação de Vc em função do tempo.</sub>
+<sub>Figura X: Equação teórica da variação de Vc em função do tempo.</sub>
 
    <img src="./assets/imagemFórmula.png">
 
@@ -964,22 +964,21 @@ Value Proposition Design: How to Create Products and Services Customers Want. Ho
 
 #### 6.1.2 O que é a constante tempo e qual é seu significado físico.
 
-&emsp; A constante de tempo do circuito, representada muitas vezes pela letra grega "tau", é o valor, em segundos, em que um certo capacitor carrega ou descarrega. Ela tem uma fórmula pronta definida pela imagem abaixo: 
+&emsp; A **constante de tempo** do circuito, representada pela letra grega **(tau)**, é o valor — em segundos — que indica o tempo necessário para que um capacitor carregue ou descarregue uma fração significativa de sua carga total. Ela é definida pela seguinte fórmula: 
 
-<div align="center">
+<div align="center"> 
 
-<sub>Figura X: Fórmula da conbstante tempo do capacitor.</sub>
+<sub>Figura X: Fórmula da constante de tempo tau.</sub> 
 
-   <img src="./assets/imagemFormulaTempo.png">
+<img src="./assets/imagemFormulaTempo.png"> 
 
-<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup> 
 
 </div> 
 
-&emsp; Essa fórmula tem como explicação o seguinte: 
+&emsp; Essa fórmula possui a seguinte interpretação lógica: - Quanto **maiores** forem os valores da **resistência (R)** e/ou da **capacitância (C)**, **maior será o tempo de carregamento** do capacitor, pois há **maior oposição à passagem de corrente** pelo circuito. - Quanto **menores** forem os valores de **R** e/ou **C**, **menor será o tempo de carregamento**, permitindo que o capacitor atinja a tensão final mais rapidamente. 
 
-- Quanto **maior** os valores da resistencia e/ou da capacitância, **menor** será o tempo de carregamento do capacitor, já que há mais oposições sobre a passagem da corrente pelo sistema.
-- Quanto **menor** os valores da resistencia e/ou da capacitância, **maior** será o tempo de carregamento do capacitor, já que há pouca oposições sobre a passagem da corrente pelo sistema.
+&emsp; Com base nessa relação, é possível compreender a utilidade prática da constante de tempo (**tau**) em nossa aplicação: ela representa o **ritmo com que o capacitor se carrega**. Após um intervalo de tempo igual a **tau**, a tensão no capacitor atinge aproximadamente **63,2% da tensão final da fonte**, indicando a velocidade com que o sistema atinge o equilíbrio elétrico.
 
 ### 6.2 Projeto e Cálculo
 ```
