@@ -57,11 +57,27 @@ A proposta consiste em desenvolver um sistema IoT embarcado, aplicado aos veícu
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
+Nesta sprint, foram aplicadas as etapas da metodologia RM-ODP (Reference Model of Open Distributed Processing) como base estrutural para o desenvolvimento do sistema IoT de detecção de Squeak & Rattle. A RM-ODP organiza o projeto em cinco visões complementares, que orientam as decisões técnicas e organizacionais:
+Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
+
+
+Visão da Informação (Information Viewpoint): Descreve os tipos de dados manipulados pelo sistema, como sinais capturados pelos sensores analogicos (piezzo elétrico e acelerômetro), como classificação de eventos de Squeak & Rattle, além das estruturas de armazenamento e consistência dos dados.
+
+
+Visão Computacional (Computational Viewpoint): Estabelece a decomposição funcional do sistema em componentes independentes: módulo de captura (sensores embarcados), módulo de processamento e módulo de visualização (dashboards interativos), definindo as interfaces de comunicação entre eles.
+
+
+Visão de Engenharia (Engineering Viewpoint): Especifica os mecanismos de comunicação entre o protótipo e o micro SD, protocolos de transmissão de dados fornecidos através de sensores analógicos IoT embarcados, infraestrutura de processamento distribuído e requisitos de latência e confiabilidade.
+
+
+Visão Tecnológica (Technology Viewpoint): definição das tecnologias adotadas:, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.  
+
+
+Essas etapas foram integradas para estruturar o desenvolvimento do sistema de forma sistemática, garantindo alinhamento entre objetivos de negócio, arquitetura técnica e implementação prática.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados
 
