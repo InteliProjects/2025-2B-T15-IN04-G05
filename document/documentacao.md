@@ -225,11 +225,11 @@ Bibliografia da análise SWOT:
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
 
-&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema Iot embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
+&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema IoT embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
-&nbsp; &nbsp; &nbsp; &nbsp;O sistema Iot será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
+&nbsp; &nbsp; &nbsp; &nbsp;O sistema IoT será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
@@ -767,6 +767,83 @@ O código-fonte do firmware utilizado no protótipo físico está disponível em
 | <img src="./assets/jumpers.jpg" alt="Fios/Jumpers" width="100">              | **Fios/Jumpers**                | Múltiplos      | Cabos jumper macho-macho de diferentes tamanhos                                | Realizam as conexões elétricas entre os componentes                                            | -                                                           |
 | Imagem não disponível                                                                              | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
 | Imagem não disponível                                                                              | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
+
+Com isso em vista nosso grupo resolveu separar a arquitetura da solução em duas partes: arquitetura da solução física e arquitetura da solução back-end
+
+## Arquitetura da Solução Física:
+<br>
+
+<div align="center">
+
+<sub>Figura 10: Arquiteura da Solução Física</sub>
+
+<img src="./assets/ArquiteturaDaSoluçãoFisica.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025)</sup>
+
+</div>
+
+**Conexão com o carro (Módulo IoT):**  
+
+* Um módulo IoT é responsável por monitorar os dados gerados pelas vibrações do carro. Este módulo inclui:
+  - **Microcontrolador (ESP32):** É responsável pelo gerenciamento da coleta de dados dos sensores e realiza a comunicação sem fio via protocolo MQTT. As leituras são realizadas a cada xx minutos, para a garantia de que nenhum detalhe passe dispercebido.  
+  - **Visor LCD:** Mostra as inforações coletadas pelos sensores, como aceleração e a pressão gerada por uma peça além de mostrar a seleção de trajeto.  
+  - **Dois botões:** Apartir dele e possível realizar os ajustes ou comandos manuais, como a seleção do tipo de pista e troca das informações exibidas no LCD.
+  - **Acelerômetro MPU6050:** É o sensor responsável por medir a acelerção de determinadas peças.
+  - **Sensor Piezoelétrico:** É o sensor responsável por captar a pressão gerada por derterminadas peças em outras.
+
+**Comunicação com o servidor em nuvem:**  
+
+* O módulo IoT transmite os dados coletados para um servidor em nuvem por meio de uma conexão wi-fi (sem fio). Para que isso ocorra de forma organizada, é utilizado o protocolo MQTT, gerenciado por um broker MQTT, que garante a comunicação segura e em tempo real entre o hardware e nuvem.
+
+**Usuários e interação via dispositivos:**  
+
+* Aqui os dados do servidor são apresentados aos os usuários em dispositivos como notebooks, celulares e computadores.  
+* A presença de um dashboard que trás as informações relevantes de forma clara, permitindo a companhamento contínuo, uma análise aprofundada e decisões baseadas em dados reais e confiáveis.
+
+**Servidor da aplicação web:**  
+
+* O servidor da aplicação web que iremos utilizar é o do Ubidots, que é um vizualizador de dados, assim consolidando os dados enviados pelos hardware e os revelando para os usuários.
+
+**Dashboard:**  
+
+* O dashboard, utilizado do Ubidots, transforma os dados recebidos pelo Iot em gráficos intuitivos, permitindo:  
+  - Monitorar as vibrações e a aceleração do carro em tempo real.  
+  - Receber alertas, como por exemplo uma vibração anormal no carro.  
+  - Escolha dos materiais de um forma mais precisa, pois com o dashboard é possível analisar os dados e chegar a conclusões de forma simplificada.
+
+## Arquitetura da Solução Back-end:
+<br>
+
+<div align="center">
+
+<sub>Figura 10: Arquiteura da Solução Back-end</sub>
+
+<img src="./assets/ArquiteturaDaSoluçãoBack.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025)</sup>
+
+</div>
+
+**Cliente MQTT:**
+
+* O cliente MQTT, integrado ao ESP32, se conecta ao broker para enviar e receber mensagens. Ele é responsável pela transmissão dos dados coletados pelos sensores para o servidor e devido a isso pode opera por comandos.
+
+**Broker MQTT:**
+
+* O broker MQTT é o intermediário, garantindo a troca eficiente das mensagens entre os dispositivos IoT e o servidor backend.
+
+**Servidor Backend:**
+
+* O servidor que iremos utilizar é o do Ubidots, que é um serviço em nuvem (cloud IoT) que permite o envio de dados dos seus dispositivos e transformá-los em dashboards, alertas e automações sem precisar criar toda a infraestrutura do zero.
+
+**Banco de Dados:**
+
+* Utilizando uma plataforma (ainda a ser definida), iremos criar o nosso banco de dados que irá armazenar todas as informações em tempo real e históricos coletadas pelo nosso dispositivo, permitindo consultas rápidas e análises detalhadas.
+
+**Dashboard:**
+
+* O dashboard irá exibir as informações de forma intuitiva e interativa, permitindo a análise e a interpretação dos dados de forma simples e prática.
 
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
