@@ -691,29 +691,26 @@ Os requisitos foram elaborados para cobrir as funcionalidades essenciais do MVP 
 
 | **RF#**  | **Descrição (Visão de Funcionalidades)**                                                                                                                        | **Regra de Negócio**                                                                                                                                          |
 | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **RF01** | O sistema embarcado deve realizar a coleta contínua e simultânea de dados de aceleração (A x t) e força (F x t) através dos sensores (MPU6050 e Potenciômetro). | A frequência de amostragem dos sensores deve ser alta o suficiente para capturar sinais dinâmicos associados ao Squeak and Rattle.                            |
+| **RF01** | O sistema embarcado deve realizar a coleta contínua e simultânea de dados de aceleração (A x t) e força (F x t) através dos sensores (MPU6050 e Piezoelétrico). | A frequência de amostragem dos sensores deve ser alta o suficiente para capturar sinais dinâmicos associados ao Squeak and Rattle.                            |
 | **RF02** | O sistema deve se conectar à rede Wi-Fi configurada para estabelecer a comunicação IoT.                                                                         | A solução deve tentar a reconexão automática em caso de perda de sinal Wi-Fi, garantindo a continuidade da transmissão de dados.                              |
 | **RF03** | O sistema deve transmitir os dados de aceleração e força, em tempo real, utilizando o protocolo MQTT para um endpoint de plataforma as a service.               | Os dados devem ser formatados em um payload JSON padronizado antes do envio via MQTT, contendo metadados como timestamp e ID do dispositivo.                  |
 | **RF04** | O sistema deve exibir no display LCD (16x2) os valores atuais de aceleração e força, permitindo o monitoramento local em tempo real.                            | A exibição no LCD deve ser atualizada em intervalos regulares (ex: 500ms) e deve ser clara para o operador.                                                   |
 | **RF05** | O sistema deve acionar um indicador visual (LED) quando a magnitude da aceleração exceder um limite de criticidade pré-definido (simulando um alerta de S&R).   | O limite de aceleração crítica é definido em 15.0 m/s² (valor de exemplo) e o LED deve permanecer aceso enquanto a condição for verdadeira.                   |
-| **RF06** | O sistema deve permitir que o operador acione um botão físico para registrar os valores de pico de aceleração e força desde o início da sessão de teste.        | O registro de pico deve ser exibido no Serial Monitor e no LCD (indicador 'P'), e os valores máximos devem ser mantidos até o próximo reset do sistema.       |
-| **RF07** | A plataforma as a service deve receber os dados via MQTT e armazená-los em uma estrutura básica de banco de dados para posterior análise.                       | A estrutura do banco de dados deve garantir a rastreabilidade e integridade dos dados (armazenando ID do dispositivo, timestamp, aceleração e força).         |
-| **RF08** | A plataforma as a service deve fornecer uma representação gráfica (dashboard) dos dados de aceleração e força em função do tempo.                               | O dashboard deve permitir a visualização dos dados mais recentes e o histórico de uma sessão de teste.                                                        |
-| **RF09** | O sistema deve incluir uma chave de identificação única para o dispositivo (Device ID) no payload de transmissão MQTT.                                          | O Device ID deve ser configurado no código e ser utilizado pela plataforma para identificar e segregar os dados de diferentes equipamentos de teste.          |
-| **RF10** | O sistema deve permitir a configuração inicial dos parâmetros de conexão (SSID, Senha, Broker MQTT, Tópico) de forma acessível.                                 | Os parâmetros de conexão devem ser definidos como constantes no código (ou lidos de uma fonte de configuração) e não devem ser alteráveis durante a execução. |
+| **RF06** | A plataforma as a service deve receber os dados via MQTT e armazená-los em uma estrutura básica de banco de dados para posterior análise.                       | A estrutura do banco de dados deve garantir a rastreabilidade e integridade dos dados (armazenando ID do dispositivo, timestamp, aceleração e força).         |
+| **RF07** | A plataforma as a service deve fornecer uma representação gráfica (dashboard) dos dados de aceleração e força em função do tempo.                               | O dashboard deve permitir a visualização dos dados mais recentes e o histórico de uma sessão de teste.                                                        |
 
 Relação com as Demandas e Problemas de Negócios
 
 Estes requisitos funcionais atacam diretamente o Problema de Negócio (a necessidade de um sinal de entrada padronizado para a análise e-line de Squeak and Rattle) e o Objetivo do projeto (Desenvolver um protótipo IoT para aquisição e transmissão de dados).
 
 •
-RF01, RF03, RF07: Garantem a Aquisição e Armazenamento dos sinais dinâmicos (A x t e F x t), que é a base para a criação do "sinal de entrada genérico" desejado pela Renault.
+RF01 e RF03: Garantem a Aquisição e Armazenamento dos sinais dinâmicos (A x t e F x t), que é a base para a criação do "sinal de entrada genérico" desejado pela Renault.
 
 •
-RF05, RF06: Introduzem a Lógica de Criticidade e Registro de Eventos, permitindo que os engenheiros da Renault identifiquem e analisem os momentos exatos em que o fenômeno S&R ocorre.
+RF04 e RF05: Introduz a Lógica de Criticidade e Registro de Eventos, permitindo que os engenheiros da Renault identifiquem e analisem os momentos exatos em que o fenômeno S&R ocorre.
 
 •
-RF02, RF08, RF09: Asseguram a Conectividade IoT e a Visualização, transformando os dados brutos em informação acessível e rastreável (MVP), o que é fundamental para a "melhor precisão nas análises e-line".
+RF02 e RF07: Asseguram a Conectividade IoT e a Visualização, transformando os dados brutos em informação acessível e rastreável (MVP), o que é fundamental para a "melhor precisão nas análises e-line".
 
 A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto, levará à implementação do MVP e à consolidação da base tecnológica para futuras expansões, como a análise automatizada com IA (diferencial desejável).
 
