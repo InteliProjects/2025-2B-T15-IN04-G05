@@ -768,6 +768,18 @@ O código-fonte do firmware utilizado no protótipo físico está disponível em
 | Imagem não disponível                                                                              | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
 | Imagem não disponível                                                                              | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
 
+Agora que terminamos de listar todos os componentes, é necessário falar como eles se comunicam com os requisitos do nosso projeto, tanto os funcionais (seção 3.3.1) quanto os não funcionais (seção 3.3.2).
+
+**Requisitos Funcionais:**
+
+* RF01: o primeiro requisito refere-se à coleta contínua e simultânea dos dados, que será realizada pelo acelerômetro e pelo piezoelétrico.
+* RF02: o segundo requisito refere-se à conexão do módulo IoT com a Internet e o responsável por isso é o ESP32.
+* RF03: o terceiro requisito refere-se à transmissão dos dados via MQTT, que será feita pelo broker e pelo serviço do Ubidots.
+* RF04: o quarto requisito refere-se à visualização dos dados, e o componente que realiza esse papel é o LCD.
+* RF05: o quinto requisito refere-se à aceleração de segurança do acelerômetro, e quem assume esse papel é um LED que acende conforme a aceleração vai aumentando.
+* RF06: o sexto requisito refere-se à transmissão dos dados para o banco de dados, essa função é atribuída ao servidor do Ubidots.
+* RF07: o sétimo requisito refere-se à visualização dos dados em um dashboard, e novamente quem assume essa função é o Ubidots.
+
 Com isso em vista nosso grupo resolveu separar a arquitetura da solução em duas partes: arquitetura da solução física e arquitetura da solução back-end
 
 ## Arquitetura da Solução Física:
