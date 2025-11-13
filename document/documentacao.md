@@ -64,6 +64,9 @@ A proposta se destaca por substituir o método manual e subjetivo de detecção 
 Nesta sprint, foram aplicadas as etapas da metodologia RM-ODP (Reference Model of Open Distributed Processing) como base estrutural para o desenvolvimento do sistema IoT de detecção de Squeak & Rattle. A RM-ODP organiza o projeto em cinco visões complementares, que orientam as decisões técnicas e organizacionais:
 Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
 
+<img src="./assets/Imagem RM-ODP.png">
+
+
 
 Visão da Informação (Information Viewpoint): Descreve os tipos de dados manipulados pelo sistema, como sinais capturados pelos sensores analogicos (piezzo elétrico e acelerômetro), como classificação de eventos de Squeak & Rattle, além das estruturas de armazenamento e consistência dos dados.
 
