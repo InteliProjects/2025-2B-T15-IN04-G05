@@ -981,9 +981,33 @@ Value Proposition Design: How to Create Products and Services Customers Want. Ho
 &emsp; Com base nessa relação, é possível compreender a utilidade prática da constante de tempo (**tau**) em nossa aplicação: ela representa o **ritmo com que o capacitor se carrega**. Após um intervalo de tempo igual a **tau**, a tensão no capacitor atinge aproximadamente **63,2% da tensão final da fonte**, indicando a velocidade com que o sistema atinge o equilíbrio elétrico.
 
 ### 6.2 Projeto e Cálculo
-```
-Aqui é onde você detalhará a matemática do seu projeto. Comece mostrando a resistência equivalente do circuito. Usando C = 2200 µF e o objetivo de τ aproximadamente igual a 60 s, calcule qual deveria ser o valor de R2, dado o R1 que seu grupo recebeu (Tabela 1). Em seguida, compare seu R2 calculado com os valores disponíveis na Tabela 2 e escolha o valor real mais próximo. Por fim, recalcule a constante de tempo teórica (τ) final do seu circuito, usando os valores reais de R1 e o R2 que você selecionou. É importante que todos os cálculos sejam mostrados passo a passo.
-```
+
+#### 6.2.1 Objetivo do cálculo
+&emsp; O objetivo dessa etapa é determinar o valor de $R_2$ necessário para que o circuito RC apresente uma constante tempo ($\tau$) total do circuito seja de aproximadamente 60 segundos, com uma margem de erro de $\pm$ 10 segundos, considerando um capacitor de $C = 2200\mu F$ e um resistor $R_1 = 160k \Omega$ de acordo com o nosso Grupo (5).
+#### 6.2.2 Cálculo teórico do valor de $R_2$
+&emsp; De acordo com o Diagrama do circuito:
+<div align="center"> 
+
+
+<img src="./assets/Diagrama.png"> 
+
+
+</div> <br>
+
+&emsp;É possível concluir que os resistores estão em paralelo, logo utilizaremos as seguintes fórmulas: $$Req = \dfrac{R_1 . R_2}{R_1 + R_2}$$ $$\tau = Req.C$$ <br>
+Substituindo:
+
+$$60 = \dfrac{16.10^4.22.10^-4 . R_2}{16.10^4 + R_2}$$ $$\dfrac{352.R_2}{16.10^4 + R_2} = 60$$ $$352.R_2 = 96.10^5 + 60.R_2$$ $$292.R_2 = 96.10^5$$ $$R_2 = 32,876k \Omega$$ aproximadamente $=33k\Omega$ <br>
+<br>
+**Constante do tempo efetiva:**
+      $$\tau = \dfrac{160.10^3.33.10^3}{160.10^3+33.10^3} . 22.10^-4$$
+      $$\tau = \dfrac{116,160.10^5}{192.10^3}$$
+      $$\tau = 0,605.10^2$$
+      $$\tau = 60,5$$
+
+#### 6.2.3 Conclusões
+&emsp; O valor do $R_2$ está muito próximo do resistor comercial de $33k\Omega$, a diferença entre o $\tau teórico$ e o $\tau real$ é pequena, evidenciando boa precisão no dimensionamento, a variação presenta está dentro do intervalo da margem de erro de $\pm$ 10 segundos.
+
 ### 6.3 Montagem do Protótipo
 ```
 Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras e bem iluminadas do seu circuito montado na protoboard. As fotos devem mostrar como os resistores e o capacitor estão conectados entre si e como o circuito está conectado à fonte de 5V do microcontrolador. A legibilidade é essencial para que os corretores possam verificar a montagem.
