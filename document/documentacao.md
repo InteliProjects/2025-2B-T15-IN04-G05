@@ -1001,9 +1001,8 @@ $$60 = \dfrac{16.10^4.22.10^-4 . R_2}{16.10^4 + R_2}$$ $$\dfrac{352.R_2}{16.10^4
 <br>
 **Constante do tempo efetiva:**
       $$\tau = \dfrac{160.10^3.33.10^3}{160.10^3+33.10^3} . 22.10^-4$$
-      $$\tau = \dfrac{116,160.10^5}{192.10^3}$$
-      $$\tau = 0,605.10^2$$
-      $$\tau = 60,5$$
+      $$\tau = 27357,51 \cdot 22.10^-4$$
+      $$\tau = 60,19$$
 
 #### 6.2.3 Conclusões
 &emsp; O valor do $R_2$ está muito próximo do resistor comercial de $33k\Omega$, a diferença entre o $\tau teórico$ e o $\tau real$ é pequena, evidenciando boa precisão no dimensionamento, a variação presenta está dentro do intervalo da margem de erro de $\pm$ 10 segundos.
@@ -1082,70 +1081,167 @@ void loop() {
 &emsp; Da mesma forma, ao replicar o circuito em um protótipo físico, verificou-se que o comportamento se manteve coerente: o LED permaneceu aceso até o momento em que o capacitor atingiu o patamar equivalente a 1 tau, o que ocorreu em 1 minuto e 1 segundo. Esse resultado reforça a consistência entre a simulação e a prática, evidenciando que a constante de tempo é um indicador claro e confiável da dinâmica de carregamento do capacitor e do tempo necessário para que ele alcance uma fração significativa da tensão final.
 
 ### 6.4 Coleta de Dados Experimentais
-```
-Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
-```
-&emsp; Essa tabela foi feita com base nos resultados obtidos com o teste do protótio físico usando a equação teórica da variação de Vc em função do tempo.
 
-| Tempo (t) (s) | Tensão no Capacitor (Vc) (V) |
-|--------------:|-----------------------------:|
-| 0.00 | 0.00 |
-| 0.75 | 0.060 |
-| 1.50 | 0.120 |
-| 2.25 | 0.179 |
-| 3.00 | 0.238 |
-| 3.75 | 0.297 |
-| 4.50 | 0.355 |
-| 5.25 | 0.413 |
-| 6.00 | 0.470 |
-| 6.75 | 0.527 |
-| 7.50 | 0.584 |
-| 8.25 | 0.639 |
-| 9.00 | 0.695 |
-| 9.75 | 0.750 |
-| 10.50 | 0.804 |
-| 11.25 | 0.858 |
-| 12.00 | 0.911 |
-| 12.75 | 0.964 |
-| 13.50 | 1.016 |
-| 14.25 | 1.068 |
-| 15.00 | 1.119 |
-| 15.75 | 1.169 |
-| 16.50 | 1.219 |
-| 17.25 | 1.268 |
-| 18.00 | 1.317 |
-| 18.75 | 1.365 |
-| 19.50 | 1.412 |
-| 20.25 | 1.459 |
-| 21.00 | 1.506 |
-| 21.75 | 1.552 |
-| 22.50 | 1.597 |
-| 23.25 | 1.642 |
-| 24.00 | 1.687 |
-| 24.75 | 1.731 |
-| 25.50 | 1.774 |
-| 26.25 | 1.817 |
-| 27.00 | 1.860 |
-| 27.75 | 1.902 |
-| 28.50 | 1.944 |
-| 29.25 | 1.985 |
-| 30.00 | 2.026 |
-| 33.20 | 2.185 |
-| 36.40 | 2.333 |
-| 39.60 | 2.472 |
-| 42.80 | 2.603 |
-| 46.00 | 2.725 |
-| 49.20 | 2.839 |
-| 52.40 | 2.946 |
-| 55.60 | 3.045 |
-| 58.80 | 3.137 |
-| 62.00 | 3.222 |
+&emsp; Essa tabela foi feita com base nos resultados obtidos com o teste do **protótio físico** usando a equação teórica da variação de Vc em função do tempo para pegar todos os pontos certos em cada tempo exato.
 
+#### Usando o TinkerCad(tau = 60.282 s)
+
+| Tempo (s) | Vc (V) |
+|----------|--------|
+| 0 | 0.000 |
+| 5 | 0.398 |
+| 10 | 0.764 |
+| 15 | 1.102 |
+| 20 | 1.412 |
+| 25 | 1.698 |
+| 30 | 1.962 |
+| 35 | 2.205 |
+| 40 | 2.427 |
+| 45 | 2.632 |
+| 50 | 2.820 |
+| 55 | 2.994 |
+| 60 | 3.155 |
+| 65 | 3.302 |
+| 70 | 3.437 |
+| 75 | 3.561 |
+| 80 | 3.676 |
+| 85 | 3.782 |
+| 90 | 3.879 |
+| 95 | 3.968 |
+| 100 | 4.050 |
+| 105 | 4.125 |
+| 110 | 4.195 |
+| 115 | 4.259 |
+| 120 | 4.318 |
+| 125 | 4.372 |
+| 130 | 4.422 |
+| 135 | 4.468 |
+| 140 | 4.510 |
+| 145 | 4.548 |
+| 150 | 4.584 |
+| 155 | 4.617 |
+| 160 | 4.647 |
+| 165 | 4.675 |
+| 170 | 4.701 |
+| 175 | 4.725 |
+| 180 | 4.747 |
+| 185 | 4.767 |
+| 190 | 4.786 |
+| 195 | 4.803 |
+| 200 | 4.820 |
+| 205 | 4.835 |
+| 210 | 4.849 |
+| 215 | 4.862 |
+| 220 | 4.874 |
+| 225 | 4.885 |
+| 230 | 4.894 |
+| 235 | 4.903 |
+| 240 | 4.911 |
+| 245 | 4.918 |
+| 250 | 4.925 |
+| 255 | 4.931 |
+| 260 | 4.936 |
+| 265 | 4.941 |
+| 270 | 4.946 |
+| 275 | 4.949 |
+| 280 | 4.953 |
+| 285 | 4.956 |
+| 290 | 4.959 |
+| 295 | 4.961 |
+| 300 | 4.963 |
+
+#### Usando protótipo físico(tau = 61.0 s)
+
+| Tempo (s) | Vc (V) |
+|----------|--------|
+| 0 | 0.000 |
+| 5 | 0.393 |
+| 10 | 0.758 |
+| 15 | 1.097 |
+| 20 | 1.409 |
+| 25 | 1.695 |
+| 30 | 1.960 |
+| 35 | 2.203 |
+| 40 | 2.426 |
+| 45 | 2.632 |
+| 50 | 2.821 |
+| 55 | 2.995 |
+| 60 | 3.156 |
+| 65 | 3.303 |
+| 70 | 3.438 |
+| 75 | 3.562 |
+| 80 | 3.677 |
+| 85 | 3.783 |
+| 90 | 3.879 |
+| 95 | 3.969 |
+| 100 | 4.051 |
+| 105 | 4.126 |
+| 110 | 4.196 |
+| 115 | 4.260 |
+| 120 | 4.319 |
+| 125 | 4.373 |
+| 130 | 4.423 |
+| 135 | 4.469 |
+| 140 | 4.511 |
+| 145 | 4.549 |
+| 150 | 4.585 |
+| 155 | 4.618 |
+| 160 | 4.648 |
+| 165 | 4.676 |
+| 170 | 4.702 |
+| 175 | 4.726 |
+| 180 | 4.747 |
+| 185 | 4.768 |
+| 190 | 4.787 |
+| 195 | 4.804 |
+| 200 | 4.821 |
+| 205 | 4.836 |
+| 210 | 4.850 |
+| 215 | 4.863 |
+| 220 | 4.875 |
+| 225 | 4.886 |
+| 230 | 4.895 |
+| 235 | 4.904 |
+| 240 | 4.912 |
+| 245 | 4.919 |
+| 250 | 4.926 |
+| 255 | 4.932 |
+| 260 | 4.937 |
+| 265 | 4.942 |
+| 270 | 4.946 |
+| 275 | 4.950 |
+| 280 | 4.954 |
+| 285 | 4.957 |
+| 290 | 4.960 |
+| 295 | 4.962 |
+| 300 | 4.964 |
 
 ### 6.5 Gráfico Experimental
-```
-Nesta etapa, você irá visualizar os dados da sua tabela. Use um software (como Google Sheets ou Excel) para criar um gráfico de dispersão (scatter plot) dos seus dados experimentais. O gráfico deve ter um título descritivo e os eixos devem estar claramente rotulados com seus nomes e unidades.
-```
+
+&emsp; Aqui será colocado o gráfico dos dados brutos coletados, tanto do protótipo físico quanto do TinkerCad.
+
+<div align="center">
+
+<sub>Figura X: Gráfico dos dados brutos do Protótipo Físico.</sub>
+
+   <img src="./assets/imagemGraficoReal.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X: Gráfico dos dados brutos do TinkerCad.</sub>
+
+   <img src="./assets/imagemGraficoTinkerCad.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
+&emsp; Como é possível observar, os valores são bem próximos, mas são dois gráficos diferentes.
+
 ### 6.6 Análise Comparativa
 ```
 Agora, você vai unir a teoria (Item 2) e a prática (Item 5). No mesmo gráfico que você criou no Item 5, adicione a curva da função teórica Vc(t). Esta curva deve usar a equação do Item 1 e o valor da constante de tempo teórica (τ) que você calculou no final do Item 2. O resultado deve ser um único gráfico mostrando seus pontos de dados experimentais e a linha suave da curva teórica.
