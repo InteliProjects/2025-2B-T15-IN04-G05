@@ -1009,9 +1009,78 @@ $$60 = \dfrac{16.10^4.22.10^-4 . R_2}{16.10^4 + R_2}$$ $$\dfrac{352.R_2}{16.10^4
 &emsp; O valor do $R_2$ está muito próximo do resistor comercial de $33k\Omega$, a diferença entre o $\tau teórico$ e o $\tau real$ é pequena, evidenciando boa precisão no dimensionamento, a variação presenta está dentro do intervalo da margem de erro de $\pm$ 10 segundos.
 
 ### 6.3 Montagem do Protótipo
+
+&emsp; Esta seção apresenta os circuitos utilizados para validar os testes realizados nos calculos feitos com as informações recebidas. Serão exibidas as configurações montadas no Tinkercad e também os testes conduzidos no protótipo físico, permitindo comparar e demonstrar o funcionamento do sistema em ambos os ambientes: 
+
+<a href="https://youtu.be/qaGd0mJ8ok8" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no TinkerCad.
+</a>
+
+
+&emsp; No caso da simulação realizada no TinkerCad, observou-se que o capacitor atingiu aproximadamente 63,2% da tensão final — percentual correspondente a 1 tau — em um intervalo de 1 minuto e 282 milissegundos, refletindo diretamente a velocidade com que o sistema evolui para o equilíbrio elétrico no ambiente virtual.
 ```
-Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras e bem iluminadas do seu circuito montado na protoboard. As fotos devem mostrar como os resistores e o capacitor estão conectados entre si e como o circuito está conectado à fonte de 5V do microcontrolador. A legibilidade é essencial para que os corretores possam verificar a montagem.
+int pinoFonte = 7;
+int pinoLED = 8;
+
+int pinoSensor = A0;
+
+int limiteUmTau = 647; 
+
+unsigned long ultimoTempo = 0; 
+const unsigned long intervalo = 100;
+
+void setup() { 
+   pinMode(pinoFonte, OUTPUT); 
+   pinMode(pinoLED, OUTPUT);
+
+   digitalWrite(pinoFonte, HIGH); 
+   Serial.begin(9600); 
+
+   Serial.println("Iniciando a carga... (Alvo: 1 Tau - Valor 647)"); 
+   
+} 
+   
+void loop() { 
+      
+   unsigned long agora = millis(); 
+      
+   if (agora - ultimoTempo >= intervalo) { 
+         ultimoTempo = agora; 
+         int valorSensor = analogRead(pinoSensor); 
+         Serial.print("Leitura do Sensor: "); 
+         Serial.println(valorSensor); 
+         
+   if (valorSensor >= limiteUmTau) { 
+            digitalWrite(pinoLED, LOW); 
+            } 
+      else { 
+            digitalWrite(pinoLED, HIGH); 
+         } 
+      } 
+            
+   }
 ```
+
+&emsp; Após o teste feito em um ambiente virtual, podemos testar em um ambiente físico com total segurança. Abaixo está a representação do circuito físico feito para os testes.
+
+<div align="center"> 
+
+<sub>Figura X: Imagem do Protótipo Físico.</sub> 
+
+<img src="./assets/imagemPrototipoRC.jpeg"> 
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup> 
+
+</div> 
+
+&emsp; Com o circuito feito, foi feito o teste para o protótipo físico.
+
+<a href="https://youtube.com/shorts/4AerZE61ti8?feature=share" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no Protótipo Físico.
+</a>
+
+&emsp; Da mesma forma, ao replicar o circuito em um protótipo físico, verificou-se que o comportamento se manteve coerente: o LED permaneceu aceso até o momento em que o capacitor atingiu o patamar equivalente a 1 tau, o que ocorreu em 1 minuto e 1 segundo. Esse resultado reforça a consistência entre a simulação e a prática, evidenciando que a constante de tempo é um indicador claro e confiável da dinâmica de carregamento do capacitor e do tempo necessário para que ele alcance uma fração significativa da tensão final.
+
 ### 6.4 Coleta de Dados Experimentais
 ```
 Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
