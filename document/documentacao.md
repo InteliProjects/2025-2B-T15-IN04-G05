@@ -990,10 +990,23 @@ Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras 
 ```
 &emsp; Esta seção apresenta os circuitos utilizados para validar os testes realizados nos calculos feitos com as informações recebidas. Serão exibidas as configurações montadas no Tinkercad e também os testes conduzidos no protótipo físico, permitindo comparar e demonstrar o funcionamento do sistema em ambos os ambientes: 
 
-<a href="./assets/videoPrototipoTinkercad.webm" target="_blank">
-  ➤ Clique aqui para assistir ao vídeo do teste feito no TinkerCad.
+<a href="https://youtu.be/qaGd0mJ8ok8" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no TinkerCad.
 </a>
 
+<div align="center"> 
+
+<sub>Figura X: Fórmula da constante de tempo tau.</sub> 
+
+<img src="./assets/imagemPrototipoRC.jpeg"> 
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup> 
+
+</div> 
+
+<a href="https://youtube.com/shorts/4AerZE61ti8?feature=share" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no Protótipo Físico.
+</a>
 
 ### 6.4 Coleta de Dados Experimentais
 ```
