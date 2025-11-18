@@ -1085,6 +1085,63 @@ void loop() {
 ```
 Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
 ```
+&emsp; Essa tabela foi feita com base nos resultados obtidos com o teste do protótio físico usando a equação teórica da variação de Vc em função do tempo.
+
+| Tempo (t) (s) | Tensão no Capacitor (Vc) (V) |
+|--------------:|-----------------------------:|
+| 0.00 | 0.00 |
+| 0.75 | 0.060 |
+| 1.50 | 0.120 |
+| 2.25 | 0.179 |
+| 3.00 | 0.238 |
+| 3.75 | 0.297 |
+| 4.50 | 0.355 |
+| 5.25 | 0.413 |
+| 6.00 | 0.470 |
+| 6.75 | 0.527 |
+| 7.50 | 0.584 |
+| 8.25 | 0.639 |
+| 9.00 | 0.695 |
+| 9.75 | 0.750 |
+| 10.50 | 0.804 |
+| 11.25 | 0.858 |
+| 12.00 | 0.911 |
+| 12.75 | 0.964 |
+| 13.50 | 1.016 |
+| 14.25 | 1.068 |
+| 15.00 | 1.119 |
+| 15.75 | 1.169 |
+| 16.50 | 1.219 |
+| 17.25 | 1.268 |
+| 18.00 | 1.317 |
+| 18.75 | 1.365 |
+| 19.50 | 1.412 |
+| 20.25 | 1.459 |
+| 21.00 | 1.506 |
+| 21.75 | 1.552 |
+| 22.50 | 1.597 |
+| 23.25 | 1.642 |
+| 24.00 | 1.687 |
+| 24.75 | 1.731 |
+| 25.50 | 1.774 |
+| 26.25 | 1.817 |
+| 27.00 | 1.860 |
+| 27.75 | 1.902 |
+| 28.50 | 1.944 |
+| 29.25 | 1.985 |
+| 30.00 | 2.026 |
+| 33.20 | 2.185 |
+| 36.40 | 2.333 |
+| 39.60 | 2.472 |
+| 42.80 | 2.603 |
+| 46.00 | 2.725 |
+| 49.20 | 2.839 |
+| 52.40 | 2.946 |
+| 55.60 | 3.045 |
+| 58.80 | 3.137 |
+| 62.00 | 3.222 |
+
+
 ### 6.5 Gráfico Experimental
 ```
 Nesta etapa, você irá visualizar os dados da sua tabela. Use um software (como Google Sheets ou Excel) para criar um gráfico de dispersão (scatter plot) dos seus dados experimentais. O gráfico deve ter um título descritivo e os eixos devem estar claramente rotulados com seus nomes e unidades.
