@@ -988,6 +988,13 @@ Aqui é onde você detalhará a matemática do seu projeto. Comece mostrando a r
 ```
 Esta seção é a evidência visual do seu trabalho prático. Tire fotos claras e bem iluminadas do seu circuito montado na protoboard. As fotos devem mostrar como os resistores e o capacitor estão conectados entre si e como o circuito está conectado à fonte de 5V do microcontrolador. A legibilidade é essencial para que os corretores possam verificar a montagem.
 ```
+&emsp; Esta seção apresenta os circuitos utilizados para validar os testes realizados nos calculos feitos com as informações recebidas. Serão exibidas as configurações montadas no Tinkercad e também os testes conduzidos no protótipo físico, permitindo comparar e demonstrar o funcionamento do sistema em ambos os ambientes: 
+
+<a href="./assets/videoPrototipoTinkercad.webm" target="_blank">
+  ➤ Clique aqui para assistir ao vídeo do teste feito no TinkerCad.
+</a>
+
+
 ### 6.4 Coleta de Dados Experimentais
 ```
 Aqui você apresentará os dados brutos coletados. Organize os dados em uma tabela limpa, com colunas para "Tempo" e "Tensão no Capacitor". Certifique-se de que sua tabela contenha pelo menos 50 pontos de dados e que a coleta tenha seguido a recomendação de priorizar os momentos iniciais (mais pontos no primeiro minuto). Preste atenção às unidades e aos algarismos significativos.
