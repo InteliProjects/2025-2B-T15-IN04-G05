@@ -1248,7 +1248,7 @@ void loop() {
 
 <div align="center">
 
-<sub>Figura X: Junção dos gráficos Tensão no capacitor por tempo e os dados recolhidos do protótipo físico.</sub>
+<sub>Figura X: Junção dos gráficos tensão no capacitor por tempo e os dados recolhidos do protótipo físico.</sub>
 
    <img src="./assets/graficoTeoriaPraticaFisica.png">
 
@@ -1260,3 +1260,37 @@ void loop() {
 ```
 Esta é a seção mais importante para a análise. Comece discutindo o gráfico do Item 6: seus pontos experimentais se ajustaram bem à curva teórica? Comente quaisquer discrepâncias. Em seguida, determine a sua constante de tempo experimental e compare-a com o valor teórico calculado no Item 2. Finalmente, discuta as fontes potenciais de erro que podem ter causado diferenças, como a tolerância dos resistores e do capacitor, ou atrasos na medição.
 ```
+
+&emsp; Nesta seção, será feita as análises finais de todos os testes feitos e o fechamento da do capítulo.
+
+### 6.7.1 Discussão dos Dados Experimentais em Relação à Curva Teórica.
+
+&emsp; A partir da análise do gráfico apresentado no Item 6, observa-se que os pontos experimentais obtidos a partir do protótipo físico seguem de forma bastante consistente a curva teórica de carregamento do capacitor, dada por: 
+
+<div align="center">
+
+<sub>Figura X: Equação teórica da variação de Vc em função do tempo.</sub>
+
+   <img src="./assets/imagemFórmula.png">
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+
+</div>
+
+&emsp; Com isso, é possível afirmar que o comportamento real do circuito RC montado se aproxima fortemente daquele previsto pelo modelo matemático. Em praticamente todo o domínio temporal analisado (0 a 300 s), os pontos medidos coincidem visualmente com a curva teórica, indicando que a constante de tempo adotada no modelo (τ ≈ 61 s) representa com boa fidelidade a dinâmica do sistema físico.
+
+#### Pontos Fortes
+
+- **Alta aderência dos dados brutos à linha teórica:** A sobreposição dos pontos experimentais à curva teórica sugere que o capacitor carregou conforme o previsto pela equação exponencial.
+- **Sobreposição à linha da função desde o início:** Nos instantes iniciais, a subida da tensão acompanhou o formato exponencial esperado, sem atrasos significativos.
+- **Região final (assíntota):** À medida que o tempo se aproxima dos 300 s, nota-se que os valores experimentais também tendem ao valor máximo de forma suave, semelhantemente à aproximação assintótica teórica.
+
+#### Pontos de Atenção
+
+- **Tolerância dos Componentes:** Resistores e capacitores utilizados possuem tolerâncias (ex.: ±5%, ±10%), o que pode alterar ligeiramente o valor real de τ. Isso ocasionou em uma diferença de 830 milissegundos do valor do τ com o teste no protótipo físico (τ = 61s) comparado ao calculado na teoria(τ = 60,17s).
+- **Leitura manual:** As medições foram feitas manualmente, então o tempo de atraso dos 830 milissegundos podem ter vindos do erro humano.
+- **Ruído e interferências no circuito:** Para identificar o instante em que o capacitor atingia aproximadamente 63,2% da tensão final (correspondente a 1 τ), utilizou-se um LED como indicador visual: quando ele apagasse, significaria que o capacitor havia alcançado esse nível de carga. No entanto, durante o experimento foram observados pequenos ruídos e variações no circuito, que resultaram em oscilações e piscadas intermitentes no LED, dificultando a determinação precisa do momento exato em que o capacitor atingia a tensão correspondente a 1 τ.
+
+#### Conclusão e Considerações Finais
+
+&emsp;De forma geral, os dados experimentais apresentam excelente ajuste à curva teórica, demonstrando não apenas a precisão da montagem física, mas também a validade do modelo matemático aplicado. As pequenas discrepâncias observadas são esperadas e justificáveis pelas limitações práticas do experimento, não comprometendo a conclusão de que o comportamento real do capacitor acompanha fielmente o comportamento teórico previsto.
