@@ -780,6 +780,22 @@ Agora que terminamos de listar todos os componentes, é necessário falar como e
 * RF06: o sexto requisito refere-se à transmissão dos dados para o banco de dados, essa função é atribuída ao servidor do Ubidots.
 * RF07: o sétimo requisito refere-se à visualização dos dados em um dashboard, e novamente quem assume essa função é o Ubidots.
 
+**Requisitos Não Funcionais**
+
+* RNF01: o primeiro requisito refere-se ao armazenamento seguro e local de todos os dados do teste, e quem assume esse papel é o módulo Micro SD de 16 GB.
+
+* RNF02: o segundo requisito refere-se à preservação da integridade e rastreabilidade dos registros (como timestamp e IDs), e quem assume esse papel é o firmware do microcontrolador que estrutura os dados antes da gravação.
+
+* RNF03: o terceiro requisito refere-se à segurança da informação evitando acessos remotos não autorizados, e quem assume esse papel é a arquitetura de transmissão física exclusiva via cartão de memória.
+
+* RNF04: o quarto requisito refere-se à recuperação automática em caso de falhas ou perda de energia, e quem assume esse papel é a rotina de inicialização do software que reinicia a coleta do zero.
+
+* RNF05: o quinto requisito refere-se à portabilidade e parametrização do sistema sem recompilação, e quem assume esse papel é o arquivo de configuração lido pelo dispositivo no início da operação.
+
+* RNF06: o sexto requisito refere-se à limitação de voltagem e amperagem para proteção dos componentes, e quem assume esse papel é o circuito de gerenciamento de energia do hardware.
+
+* RNF07: o sétimo requisito refere-se à conformidade com a LGPD e normas internas da Renault, e quem assume esse papel é a modelagem de dados que restringe a coleta apenas a informações técnicas, excluindo dados pessoais.
+
 Com isso em vista nosso grupo resolveu separar a arquitetura da solução em duas partes: arquitetura da solução física e arquitetura da solução back-end
 
 ## Arquitetura da Solução Física:
