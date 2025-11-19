@@ -1082,7 +1082,7 @@ void loop() {
 
 ### 6.4 Coleta de Dados Experimentais
 
-&emsp; Essa tabela foi feita com base nos resultados obtidos com o teste do **protótio físico** usando a equação teórica da variação de Vc em função do tempo para pegar todos os pontos certos em cada tempo exato.
+&emsp; Essa tabela foi feita com base nos resultados obtidos com os testes tanto no **TinkerCad** e **Protótipo Físico** usando a equação teórica da variação de Vc em função do tempo para pegar todos os pontos certos em cada tempo exato.
 
 #### Usando o TinkerCad(tau = 60.282 s)
 
@@ -1218,7 +1218,7 @@ void loop() {
 
 ### 6.5 Gráfico Experimental
 
-&emsp; Aqui será colocado o gráfico dos dados brutos coletados, tanto do protótipo físico quanto do TinkerCad.
+&emsp; Nesta etapa são apresentados os gráficos contendo os dados brutos coletados tanto no protótipo físico quanto na simulação realizada no TinkerCad.
 
 <div align="center">
 
@@ -1240,12 +1240,22 @@ void loop() {
 
 </div>
 
-&emsp; Como é possível observar, os valores são bem próximos, mas são dois gráficos diferentes.
+&emsp; A análise dos gráficos mostra que os valores obtidos em ambos os ambientes apresentam forte proximidade, indicando consistência entre a simulação e o comportamento real do circuito. No entanto, mesmo representando o mesmo fenômeno físico, os resultados são exibidos em gráficos separados para facilitar a leitura e a comparação direta entre os dois conjuntos de dados.
 
 ### 6.6 Análise Comparativa
-```
-Agora, você vai unir a teoria (Item 2) e a prática (Item 5). No mesmo gráfico que você criou no Item 5, adicione a curva da função teórica Vc(t). Esta curva deve usar a equação do Item 1 e o valor da constante de tempo teórica (τ) que você calculou no final do Item 2. O resultado deve ser um único gráfico mostrando seus pontos de dados experimentais e a linha suave da curva teórica.
-```
+
+&emsp; Nesta seção, será apresentada a etapa final de visualização dos dados, na qual unimos em um único gráfico os valores experimentais coletados e a curva teórica da tensão no capacitor em função do tempo. Essa sobreposição permite comparar diretamente o comportamento real do circuito com o modelo matemático previsto, facilitando a análise da coerência entre teoria e prática.
+
+<div align="center">
+
+<sub>Figura X: Junção dos gráficos Tensão no capacitor por tempo e os dados recolhidos do protótipo físico.</sub>
+
+   <img src="./assets/graficoTeoriaPraticaFisica.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
 ### 6.7 Interpretação e Conclusão
 ```
 Esta é a seção mais importante para a análise. Comece discutindo o gráfico do Item 6: seus pontos experimentais se ajustaram bem à curva teórica? Comente quaisquer discrepâncias. Em seguida, determine a sua constante de tempo experimental e compare-a com o valor teórico calculado no Item 2. Finalmente, discuta as fontes potenciais de erro que podem ter causado diferenças, como a tolerância dos resistores e do capacitor, ou atrasos na medição.
