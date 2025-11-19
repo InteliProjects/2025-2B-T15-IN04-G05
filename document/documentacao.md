@@ -66,12 +66,13 @@ Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir
 
 <img src="./assets/Imagem RM-ODP.png">
 
+Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
 
 
 Visão da Informação (Information Viewpoint): Descreve os tipos de dados manipulados pelo sistema, como sinais capturados pelos sensores analogicos (piezzo elétrico e acelerômetro), como classificação de eventos de Squeak & Rattle, além das estruturas de armazenamento e consistência dos dados.
 
 
-Visão Computacional (Computational Viewpoint): Estabelece a decomposição funcional do sistema em componentes independentes: módulo de captura (sensores embarcados), módulo de processamento e módulo de visualização (dashboards interativos), definindo as interfaces de comunicação entre eles.
+Visão Computacional (Computational Viewpoint): Estabelece a decomposição funcional do sistema em componentes independentes: Módulo de processamento e módulo de visualização (dashboards interativos), definindo as interfaces de comunicação entre eles.
 
 
 Visão de Engenharia (Engineering Viewpoint): Especifica os mecanismos de comunicação entre o protótipo e o micro SD, protocolos de transmissão de dados fornecidos através de sensores analógicos IoT embarcados, infraestrutura de processamento distribuído e requisitos de latência e confiabilidade.
