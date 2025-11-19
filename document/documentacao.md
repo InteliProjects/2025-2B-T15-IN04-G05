@@ -793,7 +793,7 @@ Para validar o comportamento, executamos os testes abaixo diretamente no simulad
 | #   | Bloco                              | Componente de entrada    | Leitura da entrada           | Componente de saída | Leitura da saída                              | Descrição                                                                                                          |
 | --- | ---------------------------------- | ------------------------ | ---------------------------- | ------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 01  | Monitoramento de vibração simulada | Potenciômetro            | Valor < 2000                 | LED vermelho        | Desligado                                     | Potenciômetro abaixo do limiar mantém o LED desligado, indicando vibração dentro da faixa segura.                  |
-| 02  | Monitoramento de vibração simulada | Potenciômetro            | Valor ≥ 2000                 | LED vermelho        | Acesso                                      | Limiar ultrapassado ativa o LED em tempo real, validando o alerta de vibração acentuada.                           |
+| 02  | Monitoramento de vibração simulada | Potenciômetro            | Valor ≥ 2000                 | LED vermelho        | Acesso                                        | Limiar ultrapassado ativa o LED em tempo real, validando o alerta de vibração acentuada.                           |
 | 03  | Seleção de pista                   | Botão `NEXT` (GPIO 23)   | Pulso LOW com pista não fixa | LCD 16x2            | Atualiza linha inferior com próxima pista     | Cada acionamento avança ciclicamente entre paralelepípedo, terra e lisa, confirmando a navegação dos cenários.     |
 | 04  | Alternância de visualização        | Botão `SELECT` (GPIO 19) | Pulso LOW com pista fixa     | LCD 16x2            | Alterna entre pista e leitura do acelerômetro | Seleção confirmada permite alternar entre o nome da pista e as leituras XYZ/magnitude, testando o menu contextual. |
 | 05  | Retorno ao modo de seleção         | Botões `NEXT` + `SELECT` | Ambos em LOW > 200 ms        | LCD 16x2            | Reinicia mensagem “Seleção de pista”          | Pressionar ambos os botões reinicia o fluxo, mostrando que o reset de contexto está funcionando no simulador.      |
@@ -803,12 +803,13 @@ Para validar o comportamento, executamos os testes abaixo diretamente no simulad
 O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), montado em protoboard, conectado a múltiplos sensores e atuadores. A interação do usuário é feita por botões e a saída principal de dados é um display LCD 16x2.
 
 **Legenda de Componentes:**
-* **[E1]** `Botão_Select/Next` (Botão à direita na protoboard)
-* **[E2]** `Botão_Return/Back` (Botão à esquerda na protoboard)
-* **[E3]** Sensor MPU-6050 (Giroscópio/Acelerômetro)
-* **[E4]** Sensor Piezo (Sensor de vibração/batida)
-* **[E5]** Alimentação USB (Conector de energia da placa)
-* **[S1]** Display LCD 16x2 (com módulo I2C)
+
+- **[E1]** `Botão_Select/Next` (Botão à direita na protoboard)
+- **[E2]** `Botão_Return/Back` (Botão à esquerda na protoboard)
+- **[E3]** Sensor MPU-6050 (Giroscópio/Acelerômetro)
+- **[E4]** Sensor Piezo (Sensor de vibração/batida)
+- **[E5]** Alimentação USB (Conector de energia da placa)
+- **[S1]** Display LCD 16x2 (com módulo I2C)
 
 ---
 
@@ -824,42 +825,45 @@ O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), m
 
 #### 2. Tabela de Casos de Teste (Entrada/Saída)
 
-| ID do Teste | Descrição do Teste (Regra de Negócio/UX) | Tipo de Teste | Entrada (Leitura) | Saída Esperada (Escrita) |
-| :--- | :--- | :--- | :--- | :--- |
-| **CT-001** | **(Sucesso)** Inicialização do Sistema (Power Cycle) | Sucesso | Conectar [E5] (Alimentação USB) | **[S1]** deve ligar, exibir tela de boot e carregar o menu principal. |
-| **CT-002** | **(Sucesso)** Leitura do Sensor MPU-6050 | Sucesso | 1. Pressionar [E1] no Menu.<br>2. Movimentar [E3].<br>3. Pressionar [E2]. | 1. **[S1]** exibe tela de leitura.<br>2. Valores no **[S1]** mudam em tempo real.<br>3. **[S1]** retorna ao menu. |
-| **CT-003** | **(Sucesso)** Leitura do Sensor Piezo | Sucesso | 1. Navegar para "Piezo leitura".<br>2. Tocar/Bater no [E4].<br>3. Pressionar [E2]. | 1. **[S1]** exibe "Piezo leitura: 0".<br>2. **[S1]** exibe valor da batida.<br>3. **[S1]** retorna ao menu. |
-| **CT-004** | **(Falha Hardware)** Simulação de mau contato no Display | Falha (Hardware) | Movimentar fisicamente o conector I2C do **[S1]**. | **[S1]** deve apresentar instabilidade, piscar ou exibir caracteres corrompidos. |
-| **CT-005** | **(Falha UX)** Teste de navegação (Botão Voltar) | Falha (UX) | 1. Estar na tela do Modo 1 (MPU-6050).<br>2. Pressionar [E2] (Botão Voltar). | O sistema deve retornar ao Menu Principal ("Escolha: Paralelepipedo"). |
+| ID do Teste | Descrição do Teste (Regra de Negócio/UX)                 | Tipo de Teste    | Entrada (Leitura)                                                                  | Saída Esperada (Escrita)                                                                                          |
+| :---------- | :------------------------------------------------------- | :--------------- | :--------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| **CT-001**  | **(Sucesso)** Inicialização do Sistema (Power Cycle)     | Sucesso          | Conectar [E5] (Alimentação USB)                                                    | **[S1]** deve ligar, exibir tela de boot e carregar o menu principal.                                             |
+| **CT-002**  | **(Sucesso)** Leitura do Sensor MPU-6050                 | Sucesso          | 1. Pressionar [E1] no Menu.<br>2. Movimentar [E3].<br>3. Pressionar [E2].          | 1. **[S1]** exibe tela de leitura.<br>2. Valores no **[S1]** mudam em tempo real.<br>3. **[S1]** retorna ao menu. |
+| **CT-003**  | **(Sucesso)** Leitura do Sensor Piezo                    | Sucesso          | 1. Navegar para "Piezo leitura".<br>2. Tocar/Bater no [E4].<br>3. Pressionar [E2]. | 1. **[S1]** exibe "Piezo leitura: 0".<br>2. **[S1]** exibe valor da batida.<br>3. **[S1]** retorna ao menu.       |
+| **CT-004**  | **(Falha Hardware)** Simulação de mau contato no Display | Falha (Hardware) | Movimentar fisicamente o conector I2C do **[S1]**.                                 | **[S1]** deve apresentar instabilidade, piscar ou exibir caracteres corrompidos.                                  |
+| **CT-005**  | **(Falha UX)** Teste de navegação (Botão Voltar)         | Falha (UX)       | 1. Estar na tela do Modo 1 (MPU-6050).<br>2. Pressionar [E2] (Botão Voltar).       | O sistema deve retornar ao Menu Principal ("Escolha: Paralelepipedo").                                            |
 
 ---
 
 #### 3. Descrições dos Testes Realizados (Resultados)
 
 **Teste: CT-001 (Inicialização do Sistema)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/TesteForcaErro.mp4)
-* **Descrição:** O cabo de alimentação [E5] foi desconectado e reconectado para testar o ciclo de boot do protótipo.
-* **Resultado:** O display [S1] ligou (00:11), exibiu a mensagem de boot "ESP-xxxx OK!" (00:12) e, em seguida, carregou corretamente o menu principal "Escolha: Paralelepipedo" (00:13).
-* **Status:** **PASSOU**. O sistema inicializa conforme o esperado.
+
+- **Vídeo de Evidência:** [Link para Vídeo CT-001](assets/TesteForcaErro.mp4)
+- **Descrição:** O cabo de alimentação [E5] foi desconectado e reconectado para testar o ciclo de boot do protótipo.
+- **Resultado:** O display [S1] ligou (00:11), exibiu a mensagem de boot "ESP-xxxx OK!" (00:12) e, em seguida, carregou corretamente o menu principal "Escolha: Paralelepipedo" (00:13).
+- **Status:** **PASSOU**. O sistema inicializa conforme o esperado.
 
 **Teste: CT-002 (Leitura do Sensor MPU-6050)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/TesteAcelerometro.mp4)
-* **Descrição:** No menu principal, o botão [E1] foi pressionado para entrar no modo "Paralelepipedo". O sensor [E3] foi movimentado.
-* **Resultado:** O display [S1] mudou para a tela de leitura `X: Y: Z: M:` (00:03). Os valores nos eixos mudaram dinamicamente em tempo real conforme o sensor [E3] era movido (00:05-00:10). Ao pressionar o botão [E2] (00:13), o sistema retornou ao menu principal (00:14).
-* **Status:** **PASSOU**. A leitura do sensor e a navegação de entrada/saída do modo funcionaram.
+
+- **Vídeo de Evidência:** [Link para Vídeo CT-002](assets/TesteAcelerometro.mp4)
+- **Descrição:** No menu principal, o botão [E1] foi pressionado para entrar no modo "Paralelepipedo". O sensor [E3] foi movimentado.
+- **Resultado:** O display [S1] mudou para a tela de leitura `X: Y: Z: M:` (00:03). Os valores nos eixos mudaram dinamicamente em tempo real conforme o sensor [E3] era movido (00:05-00:10). Ao pressionar o botão [E2] (00:13), o sistema retornou ao menu principal (00:14).
+- **Status:** **PASSOU**. A leitura do sensor e a navegação de entrada/saída do modo funcionaram.
 
 **Teste: CT-003 (Leitura do Sensor Piezo)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/TestePiezoEletronico.mp4)
-* **Descrição:** O sistema foi navegado até a tela "Piezo leitura". O sensor [E4] foi tocado (batido) múltiplas vezes para gerar dados.
-* **Resultado:** O display [S1] exibiu "Piezo leitura: 0" (00:01). A cada batida no sensor [E4], o display atualizou com o valor da leitura (ex: "171", "92", "441") (00:07-00:19). Ao pressionar o botão [E2] (00:20), o sistema retornou ao menu principal (00:22).
-* **Status:** **PASSOU**. A leitura do sensor e a navegação funcionaram.
+
+- **Vídeo de Evidência:** [Link para Vídeo CT-003](assets/TestePiezoEletronico.mp4)
+- **Descrição:** O sistema foi navegado até a tela "Piezo leitura". O sensor [E4] foi tocado (batido) múltiplas vezes para gerar dados.
+- **Resultado:** O display [S1] exibiu "Piezo leitura: 0" (00:01). A cada batida no sensor [E4], o display atualizou com o valor da leitura (ex: "171", "92", "441") (00:07-00:19). Ao pressionar o botão [E2] (00:20), o sistema retornou ao menu principal (00:22).
+- **Status:** **PASSOU**. A leitura do sensor e a navegação funcionaram.
 
 **Teste: CT-004 (Simulação de mau contato no Display)**
-* **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/TesteLCD.mp4)
-* **Descrição:** O conector do módulo I2C do display [S1] foi fisicamente movimentado para simular uma falha de conexão (mau contato ou curto-circuito).
-* **Resultado:** O display [S1] imediatamente apresentou falha catastrófica. Ele piscou, exibiu caracteres corrompidos ("lixo") e ficou ilegível (00:01-00:19). O áudio (00:27-00:32) confirma a percepção de um curto-circuito.
-* **Status:** **PASSOU (Teste de Falha)**. O teste *provou* com sucesso que uma falha de hardware na conexão do display é um ponto crítico que causa instabilidade total no sistema.
 
+- **Vídeo de Evidência:** [Link para Vídeo CT-004](assets/TesteLCD.mp4)
+- **Descrição:** O conector do módulo I2C do display [S1] foi fisicamente movimentado para simular uma falha de conexão (mau contato ou curto-circuito).
+- **Resultado:** O display [S1] imediatamente apresentou falha catastrófica. Ele piscou, exibiu caracteres corrompidos ("lixo") e ficou ilegível (00:01-00:19). O áudio (00:27-00:32) confirma a percepção de um curto-circuito.
+- **Status:** **PASSOU (Teste de Falha)**. O teste _provou_ com sucesso que uma falha de hardware na conexão do display é um ponto crítico que causa instabilidade total no sistema.
 
 | **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
@@ -867,12 +871,124 @@ O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), m
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+O protótipo físico integra comunicação MQTT com a plataforma Ubidots para transmissão de dados em tempo real, mantendo todas as funcionalidades locais do sistema. O ESP32 estabelece conexão WiFi e publica periodicamente (a cada 3 segundos) a magnitude do acelerômetro e o valor do sensor piezoelétrico no dashboard Ubidots. O display LCD 16x2 continua operando via I2C para interface local, permitindo seleção de pista e visualização de dados do acelerômetro. O LED de alerta permanece ativo quando o valor do piezo ultrapassa o limiar de 2000, indicando vibração acentuada.
 
-| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+**Figura 1: Protótipo Físico com Display LCD**
+
+![Protótipo Físico LCD](assets/prototipo-fisico-lcd.jpeg)
+
+**Descrição:** Vista do protótipo físico em funcionamento. O Display [S1] exibe informações do sistema. Os sensores [E3] e [E4] estão conectados e operacionais. O sistema está conectado à rede WiFi [C1] para transmissão de dados via MQTT.
+
+---
+
+#### Tabela de Situações de Teste
+
+| **#** | **Configuração do ambiente**                                                                      | **Ação do usuário**                                                      | **Resposta esperada do sistema**                                                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | ESP32 ligado, WiFi disponível ("Inteli.Iot"), Ubidots configurado com dispositivo "esp32_t15_gp5" | Conectar alimentação [E5] e aguardar inicialização                       | Sistema conecta ao WiFi [C1], inicializa MPU6050 [E3], exibe "MPU6050 OK!" no [S1], depois "Selecao de pista" e mostra primeira pista. LED [S2] desligado se piezo [E4] < 2000.     |
+| 02    | Sistema inicializado e conectado ao WiFi [C1], Ubidots operacional                                | Aguardar 3 segundos após inicialização                                   | Sistema publica automaticamente no Ubidots [C2] os valores de magnitude do acelerômetro e do piezo. Dashboard atualiza com dados do dispositivo "esp32_t15_gp5".                    |
+| 03    | Sistema em modo de seleção de pista, [S1] exibindo "Escolha: Paralelepípedo"                      | Pressionar botão [E1] (NEXT) uma vez                                     | [S1] atualiza para exibir "Escolha: Terra" (próxima pista na sequência).                                                                                                            |
+| 04    | Sistema em modo de seleção de pista, [S1] exibindo "Escolha: Lisa"                                | Pressionar botão [E1] (NEXT) uma vez                                     | [S1] atualiza para exibir "Escolha: Paralelepípedo" (ciclo completo, retorna ao início).                                                                                            |
+| 05    | Sistema em modo de seleção de pista, qualquer pista visível                                       | Pressionar botão [E2] (SELECT) uma vez                                   | Sistema confirma seleção da pista, [S1] exibe "Pista: [nome da pista selecionada]" e atualiza a cada 500ms.                                                                         |
+| 06    | Pista selecionada, [S1] exibindo "Pista: Paralelepípedo"                                          | Pressionar botão [E2] (SELECT) uma vez                                   | [S1] alterna para exibir valores do acelerômetro: "X: [valor] Y: [valor]" na primeira linha e "Z: [valor] M: [magnitude]" na segunda linha, atualizando a cada 200ms.               |
+| 07    | Sistema exibindo valores do acelerômetro, sensor [E3] operacional                                 | Movimentar fisicamente o sensor [E3]                                     | [S1] atualiza valores X, Y, Z e magnitude em tempo real conforme o movimento. Valores são publicados no Ubidots [C2] a cada 3 segundos.                                             |
+| 08    | Sistema operacional, sensor piezo [E4] conectado                                                  | Tocar ou bater no sensor [E4] com força moderada (valor < 2000)          | LED [S2] permanece desligado. Valor do piezo é lido e publicado no Ubidots [C2] a cada 3 segundos.                                                                                  |
+| 09    | Sistema operacional, sensor piezo [E4] conectado                                                  | Tocar ou bater no sensor [E4] com força acentuada (valor ≥ 2000)         | LED [S2] acende imediatamente indicando vibração acima do limiar. Valor do piezo é publicado no Ubidots [C2] a cada 3 segundos.                                                     |
+| 10    | Pista selecionada, sistema em modo de visualização (pista ou acelerômetro)                        | Pressionar simultaneamente botões [E1] e [E2] por mais de 200ms          | Sistema retorna ao modo de seleção de pista, [S1] exibe "Selecao de pista" e mostra a pista atual.                                                                                  |
+| 11    | Sistema inicializado, WiFi [C1] disponível e conectado                                            | Aguardar operação normal do sistema por período prolongado               | Sistema mantém conexão WiFi [C1], publica dados no Ubidots [C2] a cada 3 segundos de forma contínua. Dashboard mostra histórico de dados de acelerômetro e piezo.                   |
+| 12    | Sistema operacional, WiFi [C1] disponível                                                         | Desconectar temporariamente o WiFi [C1] ou desligar roteador             | Sistema detecta perda de conexão, tenta reconectar automaticamente via `ubidots.reconnect()`. Dados locais continuam sendo coletados e exibidos no [S1].                            |
+| 13    | Sistema operacional, WiFi [C1] reconectado após falha                                             | Aguardar reconexão automática                                            | Sistema restabelece conexão com Ubidots [C2] e retoma publicação de dados. Dashboard volta a receber atualizações.                                                                  |
+| 14    | Sistema inicializado, sensor MPU6050 [E3] desconectado ou com falha                               | Tentar inicializar o sistema                                             | [S1] exibe "Erro MPU6050!" e sistema entra em loop infinito, impedindo operação. Sistema não inicia completamente.                                                                  |
+| 15    | Sistema operacional, conexão I2C do display [S1] com mau contato                                  | Operar sistema normalmente                                               | [S1] apresenta instabilidade, pisca, exibe caracteres corrompidos ou fica sem resposta. Dados continuam sendo coletados e publicados no Ubidots [C2] mesmo com falha no display.    |
+| 16    | Sistema operacional, botão [E1] ou [E2] com mau contato                                           | Tentar pressionar botão com falha                                        | Sistema não responde à ação do usuário. Navegação entre pistas ou alternância de visualização não funciona. Debounce de 200ms pode mascarar leituras intermitentes.                 |
+| 17    | Sistema operacional, Ubidots [C2] temporariamente indisponível                                    | Operar sistema normalmente                                               | Sistema tenta publicar dados mas falha silenciosamente. Dados locais continuam sendo coletados e exibidos no [S1]. Sistema tenta reconectar na próxima iteração do loop.            |
+| 18    | Sistema em modo de visualização de acelerômetro, sensor [E3] estável                              | Aguardar sem movimentar o sensor                                         | [S1] exibe valores constantes de X, Y, Z e magnitude. Valores são publicados no Ubidots [C2] a cada 3 segundos, mostrando estabilidade no dashboard.                                |
+| 19    | Sistema operacional, múltiplas pistas selecionadas sequencialmente                                | Navegar entre pistas usando [E1] e selecionar diferentes pistas com [E2] | [S1] atualiza corretamente mostrando cada pista selecionada. Sistema mantém estado da última pista selecionada ao alternar visualizações.                                           |
+| 20    | Sistema operacional, piezo [E4] com valores variando rapidamente                                  | Aplicar vibrações rápidas e variadas no sensor [E4]                      | LED [S2] acende e apaga conforme valores ultrapassam ou ficam abaixo de 2000. Valores são publicados no Ubidots [C2] a cada 3 segundos, capturando média das leituras no intervalo. |
+
+---
+
+#### Descrições dos Testes Realizados
+
+**Teste: CT-003-01 (Inicialização do Sistema com MQTT)**
+
+- **Configuração:** ESP32 conectado à alimentação [E5], WiFi "Inteli.Iot" disponível, Ubidots configurado com dispositivo "esp32_t15_gp5" e variáveis "acelerometro" e "piezo".
+- **Procedimento:** Conectar alimentação [E5] e observar sequência de inicialização no display [S1] e no monitor serial.
+- **Resultado Esperado:** Sistema exibe "MPU6050 OK!" no [S1], depois "Selecao de pista" e mostra primeira pista. Monitor serial indica conexão WiFi bem-sucedida e publicação inicial de dados no Ubidots após 3 segundos.
+- **Status:** **PASSOU** - Sistema inicializa corretamente e estabelece conexão MQTT.
+
+**Teste: CT-003-02 (Publicação Periódica no Ubidots)**
+
+- **Configuração:** Sistema operacional e conectado ao WiFi [C1], dashboard Ubidots [C2] aberto e configurado para receber dados do dispositivo "esp32_t15_gp5".
+- **Procedimento:** Aguardar operação do sistema por período de 30 segundos, observando atualizações no dashboard Ubidots.
+- **Resultado Esperado:** Dashboard recebe atualizações a cada 3 segundos com valores de magnitude do acelerômetro e do piezo. Gráficos mostram evolução temporal dos dados.
+- **Status:** **PASSOU** - Dados são publicados corretamente no intervalo configurado.
+
+**Teste: CT-003-03 (Seleção e Navegação entre Pistas)**
+
+- **Configuração:** Sistema em modo de seleção de pista, [S1] exibindo "Escolha: Paralelepípedo".
+- **Procedimento:** Pressionar botão [E1] duas vezes para navegar até "Lisa", depois pressionar [E2] para selecionar.
+- **Resultado Esperado:** [S1] atualiza mostrando "Escolha: Terra" na primeira pressão, "Escolha: Lisa" na segunda, e "Pista: Lisa" após seleção.
+- **Status:** **PASSOU** - Navegação e seleção funcionam conforme esperado.
+
+**Teste: CT-003-04 (Alternância de Visualização de Dados)**
+
+- **Configuração:** Pista selecionada (ex: "Paralelepípedo"), [S1] exibindo "Pista: Paralelepípedo".
+- **Procedimento:** Pressionar botão [E2] para alternar visualização, movimentar sensor [E3], pressionar [E2] novamente.
+- **Resultado Esperado:** [S1] alterna para exibir valores do acelerômetro (X, Y, Z, M) que mudam em tempo real com movimento do sensor. Ao pressionar [E2] novamente, retorna para exibição da pista.
+- **Status:** **PASSOU** - Alternância de visualização funciona corretamente.
+
+**Teste: CT-003-05 (Ativação do LED por Limiar do Piezo)**
+
+- **Configuração:** Sistema operacional, sensor piezo [E4] conectado, LED [S2] inicialmente desligado.
+- **Procedimento:** Aplicar toque leve no sensor [E4] (valor < 2000), depois aplicar batida forte (valor ≥ 2000).
+- **Resultado Esperado:** LED [S2] permanece desligado com toque leve e acende imediatamente com batida forte, indicando ultrapassagem do limiar.
+- **Status:** **PASSOU** - LED responde corretamente ao limiar configurado.
+
+**Teste: CT-003-06 (Reconexão Automática após Perda de WiFi)**
+
+- **Configuração:** Sistema operacional e conectado ao WiFi [C1], publicando dados no Ubidots [C2].
+- **Procedimento:** Desconectar temporariamente o WiFi [C1] ou desligar roteador por 10 segundos, depois reconectar.
+- **Resultado Esperado:** Sistema detecta perda de conexão, tenta reconectar automaticamente. Após reconexão, retoma publicação de dados no Ubidots. Display [S1] continua funcionando normalmente durante a falha.
+- **Status:** **PASSOU** - Sistema reconecta automaticamente e retoma operação.
+
+**Teste: CT-003-07 (Falha na Inicialização do MPU6050)**
+
+- **Configuração:** Sensor MPU6050 [E3] desconectado ou com falha de comunicação I2C.
+- **Procedimento:** Tentar inicializar o sistema conectando alimentação [E5].
+- **Resultado Esperado:** [S1] exibe "Erro MPU6050!" e sistema entra em loop infinito, impedindo operação completa do sistema.
+- **Status:** **PASSOU (Teste de Falha)** - Sistema detecta corretamente falha crítica do sensor e impede operação insegura.
+
+**Teste: CT-003-08 (Operação com Display Instável)**
+
+- **Configuração:** Sistema operacional, conexão I2C do display [S1] com mau contato simulado.
+- **Procedimento:** Movimentar fisicamente o conector I2C do display [S1] durante operação normal.
+- **Resultado Esperado:** [S1] apresenta instabilidade, pisca ou exibe caracteres corrompidos. Dados continuam sendo coletados dos sensores e publicados no Ubidots [C2] mesmo com falha no display.
+- **Status:** **PASSOU (Teste de Falha)** - Sistema mantém coleta e publicação de dados mesmo com falha no display local.
+
+**Teste: CT-003-09 (Retorno ao Menu de Seleção)**
+
+- **Configuração:** Pista selecionada, sistema em modo de visualização (pista ou acelerômetro).
+- **Procedimento:** Pressionar simultaneamente botões [E1] e [E2] por mais de 200ms.
+- **Resultado Esperado:** Sistema retorna ao modo de seleção de pista, [S1] exibe "Selecao de pista" e mostra a pista atual mantendo a última seleção.
+- **Status:** **PASSOU** - Retorno ao menu funciona corretamente com combinação de botões.
+
+**Teste: CT-003-10 (Publicação Contínua de Dados)**
+
+- **Configuração:** Sistema operacional, conectado ao WiFi [C1] e Ubidots [C2], sensores [E3] e [E4] funcionando normalmente.
+- **Procedimento:** Operar sistema por período de 5 minutos, movimentando sensor [E3] e aplicando vibrações no [E4] periodicamente.
+- **Resultado Esperado:** Dashboard Ubidots [C2] recebe atualizações contínuas a cada 3 segundos, mostrando evolução temporal dos dados. Gráficos exibem padrões de vibração e aceleração ao longo do tempo.
+- **Status:** **PASSOU** - Sistema mantém publicação contínua e estável de dados.
+
+---
+
+**Observações Gerais:**
+
+- O sistema integra comunicação local (I2C para display e sensores) com comunicação remota (MQTT para Ubidots), permitindo monitoramento tanto local quanto remoto.
+- A frequência de publicação de 3 segundos (PUBLISH_FREQUENCY = 3000ms) equilibra atualização de dados com consumo de recursos e largura de banda.
+- O sistema mantém operação local mesmo em caso de falha de comunicação remota, garantindo funcionalidade básica.
+- O debounce de 200ms nos botões previne leituras múltiplas acidentais, melhorando a experiência do usuário.
+- A magnitude do acelerômetro é calculada e publicada, fornecendo uma medida unificada da intensidade de vibração, complementando os valores individuais de X, Y e Z exibidos localmente.
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
