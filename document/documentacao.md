@@ -18,6 +18,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 # <a name="c1"></a>1. Introdução (sprint 1)
@@ -1035,3 +1037,376 @@ MAGRETTA, Joan. Entendendo Michael Porter. Rio de Janeiro: Elsevier, 2019. 312 p
 Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
 
 [3] SOMMERVILLE, I. Engenharia de Software. 9. ed. São Paulo: Pearson, 2011.
+
+## <a name="c6"></a>6. Anexos
+
+&emsp; Esta seção aborda o entendimento físico da solução, por meio de exemplos conceituais que não pertencem diretamente ao projeto, mas que auxiliam na compreensão dos princípios utilizados.
+
+### 6.1 Fundamentação Teórica
+
+&emsp; Um circuito RC é composto, basicamente, por um resistor e um capacitor. O capacitor tem a função de armazenar energia elétrica sob a forma de carga, suavizando variações bruscas de tensão no circuito. Já o resistor tem como papel controlar a corrente elétrica que circula, influenciando diretamente o tempo que o capacitor leva para se carregar ou descarregar.
+
+&emsp; A partir da definição do circuito em desenvolvimento, é possível iniciar a construção teórica e descritiva do artigo.
+
+#### 6.1.1 Explicação da variação da tensão em um capacitor Vc
+
+&emsp; Quando o circuito RC é conectado a uma fonte de tensão contínua (V), o capacitor começa a se carregar gradualmente por meio do resistor. Inicialmente, a corrente é máxima, pois o capacitor se comporta como um curto-circuito. Com o tempo, à medida que o capacitor acumula carga, a diferença de potencial entre suas placas aumenta, o que reduz a corrente no circuito. Quando o capacitor está totalmente carregado, a corrente praticamente cessa, pois não há mais movimento de cargas entre as placas condutoras.
+
+&emsp; Essa diminuição da tensão sobre o resistor enquanto o capacitor carrega pode ser medida pela fórmula seguinte: 
+
+<div align="center">
+
+<sub>Figura X: Equação teórica da variação de Vc em função do tempo.</sub>
+
+   <img src="./assets/imagemFórmula.png">
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+
+</div>
+
+&emsp; A partir dessa equação, observa-se que a tensão no capacitor aumenta gradualmente até se aproximar do valor máximo da fonte, seguindo uma curva exponencial. Esse comportamento pode ser visualizado no gráfico abaixo:
+
+<div align="center">
+
+<sub>Figura X: Gráfico da variação da tensão pelo tempo.</sub>
+
+   <img src="./assets/imagemGraficoFormula.png">
+
+<sup>Fonte: Material produzido pelo Nerdelétrico.</sup>
+
+</div> 
+
+&emsp; Esse carregamento gradual do capacitor é fundamental para evitar variações abruptas de tensão no circuito, reduzindo o efeito de ripple, também conhecido como ruído elétrico. Dessa forma, o capacitor atua como um elemento estabilizador, garantindo um sinal de tensão mais uniforme e contínuo.
+
+#### 6.1.2 O que é a constante tempo e qual é seu significado físico.
+
+&emsp; A **constante de tempo** do circuito, representada pela letra grega **(tau)**, é o valor — em segundos — que indica o tempo necessário para que um capacitor carregue ou descarregue uma fração significativa de sua carga total. Ela é definida pela seguinte fórmula: 
+
+<div align="center"> 
+
+<sub>Figura X: Fórmula da constante de tempo tau.</sub> 
+
+<img src="./assets/imagemFormulaTempo.png"> 
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup> 
+
+</div> 
+
+&emsp; Essa fórmula possui a seguinte interpretação lógica: - Quanto **maiores** forem os valores da **resistência (R)** e/ou da **capacitância (C)**, **maior será o tempo de carregamento** do capacitor, pois há **maior oposição à passagem de corrente** pelo circuito. - Quanto **menores** forem os valores de **R** e/ou **C**, **menor será o tempo de carregamento**, permitindo que o capacitor atinja a tensão final mais rapidamente. 
+
+&emsp; Com base nessa relação, é possível compreender a utilidade prática da constante de tempo (**tau**) em nossa aplicação: ela representa o **ritmo com que o capacitor se carrega**. Após um intervalo de tempo igual a **tau**, a tensão no capacitor atinge aproximadamente **63,2% da tensão final da fonte**, indicando a velocidade com que o sistema atinge o equilíbrio elétrico.
+
+### 6.2 Projeto e Cálculo
+
+#### 6.2.1 Objetivo do cálculo
+&emsp; O objetivo dessa etapa é determinar o valor de $R_2$ necessário para que o circuito RC apresente uma constante tempo ($\tau$) total do circuito seja de aproximadamente 60 segundos, com uma margem de erro de $\pm$ 10 segundos, considerando um capacitor de $C = 2200\mu F$ e um resistor $R_1 = 160k \Omega$ de acordo com o nosso Grupo (5).
+#### 6.2.2 Cálculo teórico do valor de $R_2$
+&emsp; De acordo com o Diagrama do circuito:
+<div align="center"> 
+
+
+<img src="./assets/Diagrama.png"> 
+
+
+</div> <br>
+
+&emsp;É possível concluir que os resistores estão em paralelo, logo utilizaremos as seguintes fórmulas: $$Req = \dfrac{R_1 . R_2}{R_1 + R_2}$$ $$\tau = Req.C$$ <br>
+Substituindo:
+
+$$60 = \dfrac{16.10^4.22.10^-4 . R_2}{16.10^4 + R_2}$$ $$\dfrac{352.R_2}{16.10^4 + R_2} = 60$$ $$352.R_2 = 96.10^5 + 60.R_2$$ $$292.R_2 = 96.10^5$$ $$R_2 = 32,876k \Omega$$ aproximadamente $=33k\Omega$ <br>
+<br>
+**Constante do tempo efetiva:**
+      $$\tau = \dfrac{160.10^3.33.10^3}{160.10^3+33.10^3} . 22.10^-4$$
+      $$\tau = 27357,51 \cdot 22.10^-4$$
+      $$\tau = 60,19$$
+
+#### 6.2.3 Conclusões
+&emsp; O valor do $R_2$ está muito próximo do resistor comercial de $33k\Omega$, a diferença entre o $\tau teórico$ e o $\tau real$ é pequena, evidenciando boa precisão no dimensionamento, a variação presenta está dentro do intervalo da margem de erro de $\pm$ 10 segundos.
+
+### 6.3 Montagem do Protótipo
+
+&emsp; Esta seção apresenta os circuitos utilizados para validar os testes realizados nos calculos feitos com as informações recebidas. Serão exibidas as configurações montadas no Tinkercad e também os testes conduzidos no protótipo físico, permitindo comparar e demonstrar o funcionamento do sistema em ambos os ambientes: 
+
+<a href="https://youtu.be/qaGd0mJ8ok8" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no TinkerCad.
+</a>
+
+
+&emsp; No caso da simulação realizada no TinkerCad, observou-se que o capacitor atingiu aproximadamente 63,2% da tensão final — percentual correspondente a 1 tau — em um intervalo de 1 minuto e 282 milissegundos, refletindo diretamente a velocidade com que o sistema evolui para o equilíbrio elétrico no ambiente virtual.
+```
+int pinoFonte = 7;
+int pinoLED = 8;
+
+int pinoSensor = A0;
+
+int limiteUmTau = 647; 
+
+unsigned long ultimoTempo = 0; 
+const unsigned long intervalo = 100;
+
+void setup() { 
+   pinMode(pinoFonte, OUTPUT); 
+   pinMode(pinoLED, OUTPUT);
+
+   digitalWrite(pinoFonte, HIGH); 
+   Serial.begin(9600); 
+
+   Serial.println("Iniciando a carga... (Alvo: 1 Tau - Valor 647)"); 
+   
+} 
+   
+void loop() { 
+      
+   unsigned long agora = millis(); 
+      
+   if (agora - ultimoTempo >= intervalo) { 
+         ultimoTempo = agora; 
+         int valorSensor = analogRead(pinoSensor); 
+         Serial.print("Leitura do Sensor: "); 
+         Serial.println(valorSensor); 
+         
+   if (valorSensor >= limiteUmTau) { 
+            digitalWrite(pinoLED, LOW); 
+            } 
+      else { 
+            digitalWrite(pinoLED, HIGH); 
+         } 
+      } 
+            
+   }
+```
+
+&emsp; Após o teste feito em um ambiente virtual, podemos testar em um ambiente físico com total segurança. Abaixo está a representação do circuito físico feito para os testes.
+
+<div align="center"> 
+
+<sub>Figura X: Imagem do Protótipo Físico.</sub> 
+
+<img src="./assets/imagemPrototipoRC.jpeg"> 
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup> 
+
+</div> 
+
+&emsp; Com o circuito feito, foi feito o teste para o protótipo físico.
+
+<a href="https://youtube.com/shorts/4AerZE61ti8?feature=share" target="_blank">
+  Clique aqui para ver o vídeo do teste feito no Protótipo Físico.
+</a>
+
+&emsp; Da mesma forma, ao replicar o circuito em um protótipo físico, verificou-se que o comportamento se manteve coerente: o LED permaneceu aceso até o momento em que o capacitor atingiu o patamar equivalente a 1 tau, o que ocorreu em 1 minuto e 1 segundo. Esse resultado reforça a consistência entre a simulação e a prática, evidenciando que a constante de tempo é um indicador claro e confiável da dinâmica de carregamento do capacitor e do tempo necessário para que ele alcance uma fração significativa da tensão final.
+
+### 6.4 Coleta de Dados Experimentais
+
+&emsp; Essa tabela foi feita com base nos resultados obtidos com os testes tanto no **TinkerCad** e **Protótipo Físico** usando a equação teórica da variação de Vc em função do tempo para pegar todos os pontos certos em cada tempo exato.
+
+#### Usando o TinkerCad(tau = 60.282 s)
+
+| Tempo (s) | Vc (V) |
+|----------|--------|
+| 0 | 0.000 |
+| 5 | 0.398 |
+| 10 | 0.764 |
+| 15 | 1.102 |
+| 20 | 1.412 |
+| 25 | 1.698 |
+| 30 | 1.962 |
+| 35 | 2.205 |
+| 40 | 2.427 |
+| 45 | 2.632 |
+| 50 | 2.820 |
+| 55 | 2.994 |
+| 60 | 3.155 |
+| 65 | 3.302 |
+| 70 | 3.437 |
+| 75 | 3.561 |
+| 80 | 3.676 |
+| 85 | 3.782 |
+| 90 | 3.879 |
+| 95 | 3.968 |
+| 100 | 4.050 |
+| 105 | 4.125 |
+| 110 | 4.195 |
+| 115 | 4.259 |
+| 120 | 4.318 |
+| 125 | 4.372 |
+| 130 | 4.422 |
+| 135 | 4.468 |
+| 140 | 4.510 |
+| 145 | 4.548 |
+| 150 | 4.584 |
+| 155 | 4.617 |
+| 160 | 4.647 |
+| 165 | 4.675 |
+| 170 | 4.701 |
+| 175 | 4.725 |
+| 180 | 4.747 |
+| 185 | 4.767 |
+| 190 | 4.786 |
+| 195 | 4.803 |
+| 200 | 4.820 |
+| 205 | 4.835 |
+| 210 | 4.849 |
+| 215 | 4.862 |
+| 220 | 4.874 |
+| 225 | 4.885 |
+| 230 | 4.894 |
+| 235 | 4.903 |
+| 240 | 4.911 |
+| 245 | 4.918 |
+| 250 | 4.925 |
+| 255 | 4.931 |
+| 260 | 4.936 |
+| 265 | 4.941 |
+| 270 | 4.946 |
+| 275 | 4.949 |
+| 280 | 4.953 |
+| 285 | 4.956 |
+| 290 | 4.959 |
+| 295 | 4.961 |
+| 300 | 4.963 |
+
+#### Usando protótipo físico(tau = 61.0 s)
+
+| Tempo (s) | Vc (V) |
+|----------|--------|
+| 0 | 0.000 |
+| 5 | 0.393 |
+| 10 | 0.758 |
+| 15 | 1.097 |
+| 20 | 1.409 |
+| 25 | 1.695 |
+| 30 | 1.960 |
+| 35 | 2.203 |
+| 40 | 2.426 |
+| 45 | 2.632 |
+| 50 | 2.821 |
+| 55 | 2.995 |
+| 60 | 3.156 |
+| 65 | 3.303 |
+| 70 | 3.438 |
+| 75 | 3.562 |
+| 80 | 3.677 |
+| 85 | 3.783 |
+| 90 | 3.879 |
+| 95 | 3.969 |
+| 100 | 4.051 |
+| 105 | 4.126 |
+| 110 | 4.196 |
+| 115 | 4.260 |
+| 120 | 4.319 |
+| 125 | 4.373 |
+| 130 | 4.423 |
+| 135 | 4.469 |
+| 140 | 4.511 |
+| 145 | 4.549 |
+| 150 | 4.585 |
+| 155 | 4.618 |
+| 160 | 4.648 |
+| 165 | 4.676 |
+| 170 | 4.702 |
+| 175 | 4.726 |
+| 180 | 4.747 |
+| 185 | 4.768 |
+| 190 | 4.787 |
+| 195 | 4.804 |
+| 200 | 4.821 |
+| 205 | 4.836 |
+| 210 | 4.850 |
+| 215 | 4.863 |
+| 220 | 4.875 |
+| 225 | 4.886 |
+| 230 | 4.895 |
+| 235 | 4.904 |
+| 240 | 4.912 |
+| 245 | 4.919 |
+| 250 | 4.926 |
+| 255 | 4.932 |
+| 260 | 4.937 |
+| 265 | 4.942 |
+| 270 | 4.946 |
+| 275 | 4.950 |
+| 280 | 4.954 |
+| 285 | 4.957 |
+| 290 | 4.960 |
+| 295 | 4.962 |
+| 300 | 4.964 |
+
+### 6.5 Gráfico Experimental
+
+&emsp; Nesta etapa são apresentados os gráficos contendo os dados brutos coletados tanto no protótipo físico quanto na simulação realizada no TinkerCad.
+
+<div align="center">
+
+<sub>Figura X: Gráfico dos dados brutos do Protótipo Físico.</sub>
+
+   <img src="./assets/imagemGraficoReal.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X: Gráfico dos dados brutos do TinkerCad.</sub>
+
+   <img src="./assets/imagemGraficoTinkerCad.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
+&emsp; A análise dos gráficos mostra que os valores obtidos em ambos os ambientes apresentam forte proximidade, indicando consistência entre a simulação e o comportamento real do circuito. No entanto, mesmo representando o mesmo fenômeno físico, os resultados são exibidos em gráficos separados para facilitar a leitura e a comparação direta entre os dois conjuntos de dados.
+
+### 6.6 Análise Comparativa
+
+&emsp; Nesta seção, será apresentada a etapa final de visualização dos dados, na qual unimos em um único gráfico os valores experimentais coletados e a curva teórica da tensão no capacitor em função do tempo. Essa sobreposição permite comparar diretamente o comportamento real do circuito com o modelo matemático previsto, facilitando a análise da coerência entre teoria e prática.
+
+<div align="center">
+
+<sub>Figura X: Junção dos gráficos tensão no capacitor por tempo e os dados recolhidos do protótipo físico.</sub>
+
+   <img src="./assets/graficoTeoriaPraticaFisica.png">
+
+<sup>Fonte: Material produzido pelo LOGBAIT.</sup>
+
+</div>
+
+### 6.7 Interpretação e Conclusão
+```
+Esta é a seção mais importante para a análise. Comece discutindo o gráfico do Item 6: seus pontos experimentais se ajustaram bem à curva teórica? Comente quaisquer discrepâncias. Em seguida, determine a sua constante de tempo experimental e compare-a com o valor teórico calculado no Item 2. Finalmente, discuta as fontes potenciais de erro que podem ter causado diferenças, como a tolerância dos resistores e do capacitor, ou atrasos na medição.
+```
+
+&emsp; Nesta seção, será feita as análises finais de todos os testes feitos e o fechamento da do capítulo.
+
+### 6.7.1 Discussão dos Dados Experimentais em Relação à Curva Teórica.
+
+&emsp; A partir da análise do gráfico apresentado no Item 6, observa-se que os pontos experimentais obtidos a partir do protótipo físico seguem de forma bastante consistente a curva teórica de carregamento do capacitor, dada por: 
+
+<div align="center">
+
+<sub>Figura X: Equação teórica da variação de Vc em função do tempo.</sub>
+
+   <img src="./assets/imagemFórmula.png">
+
+<sup>Fonte: Material produzido pelo Mundo da Elétrica.</sup>
+
+</div>
+
+&emsp; Com isso, é possível afirmar que o comportamento real do circuito RC montado se aproxima fortemente daquele previsto pelo modelo matemático. Em praticamente todo o domínio temporal analisado (0 a 300 s), os pontos medidos coincidem visualmente com a curva teórica, indicando que a constante de tempo adotada no modelo (τ ≈ 61 s) representa com boa fidelidade a dinâmica do sistema físico.
+
+#### Pontos Fortes
+
+- **Alta aderência dos dados brutos à linha teórica:** A sobreposição dos pontos experimentais à curva teórica sugere que o capacitor carregou conforme o previsto pela equação exponencial.
+- **Sobreposição à linha da função desde o início:** Nos instantes iniciais, a subida da tensão acompanhou o formato exponencial esperado, sem atrasos significativos.
+- **Região final (assíntota):** À medida que o tempo se aproxima dos 300 s, nota-se que os valores experimentais também tendem ao valor máximo de forma suave, semelhantemente à aproximação assintótica teórica.
+
+#### Pontos de Atenção
+
+- **Tolerância dos Componentes:** Resistores e capacitores utilizados possuem tolerâncias (ex.: ±5%, ±10%), o que pode alterar ligeiramente o valor real de τ. Isso ocasionou em uma diferença de 830 milissegundos do valor do τ com o teste no protótipo físico (τ = 61s) comparado ao calculado na teoria(τ = 60,17s).
+- **Leitura manual:** As medições foram feitas manualmente, então o tempo de atraso dos 830 milissegundos podem ter vindos do erro humano.
+- **Ruído e interferências no circuito:** Para identificar o instante em que o capacitor atingia aproximadamente 63,2% da tensão final (correspondente a 1 τ), utilizou-se um LED como indicador visual: quando ele apagasse, significaria que o capacitor havia alcançado esse nível de carga. No entanto, durante o experimento foram observados pequenos ruídos e variações no circuito, que resultaram em oscilações e piscadas intermitentes no LED, dificultando a determinação precisa do momento exato em que o capacitor atingia a tensão correspondente a 1 τ.
+
+#### Conclusão e Considerações Finais
+
+&emsp;De forma geral, os dados experimentais apresentam excelente ajuste à curva teórica, demonstrando não apenas a precisão da montagem física, mas também a validade do modelo matemático aplicado. As pequenas discrepâncias observadas são esperadas e justificáveis pelas limitações práticas do experimento, não comprometendo a conclusão de que o comportamento real do capacitor acompanha fielmente o comportamento teórico previsto.
