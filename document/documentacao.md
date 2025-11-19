@@ -874,6 +874,9 @@ Com isso em vista nosso grupo resolveu separar a arquitetura da solução em dua
 
 * O dashboard irá exibir as informações de forma intuitiva e interativa, permitindo a análise e a interpretação dos dados de forma simples e prática.
 
+#### Vídeo Apresentando a Arquitetura
+
+Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requsitos funcionais e não funcionais. Clique [aqui para assistir](https://drive.google.com/file/d/19MiQ18kpkcXSMQAwfGkd1FiAs-BQ_jyW/view?usp=sharing)
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
