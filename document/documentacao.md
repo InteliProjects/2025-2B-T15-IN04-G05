@@ -59,11 +59,31 @@ A proposta consiste em desenvolver um sistema IoT embarcado, aplicado aos veícu
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
+Nesta sprint, foram aplicadas as etapas da metodologia RM-ODP (Reference Model of Open Distributed Processing) como base estrutural para o desenvolvimento do sistema IoT de detecção de Squeak & Rattle. A RM-ODP organiza o projeto em cinco visões complementares, que orientam as decisões técnicas e organizacionais:
+Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
+
+<img src="./assets/Imagem RM-ODP.png">
+
+Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
+
+
+Visão da Informação (Information Viewpoint): Descreve os tipos de dados manipulados pelo sistema, como sinais capturados pelos sensores analogicos (piezzo elétrico e acelerômetro), como classificação de eventos de Squeak & Rattle, além das estruturas de armazenamento e consistência dos dados.
+
+
+Visão Computacional (Computational Viewpoint): Estabelece a decomposição funcional do sistema em componentes independentes: Módulo de processamento e módulo de visualização (dashboards interativos), definindo as interfaces de comunicação entre eles.
+
+
+Visão de Engenharia (Engineering Viewpoint): Especifica os mecanismos de comunicação entre o protótipo e o micro SD, protocolos de transmissão de dados fornecidos através de sensores analógicos IoT embarcados, infraestrutura de processamento distribuído e requisitos de latência e confiabilidade.
+
+
+Visão Tecnológica (Technology Viewpoint): definição das tecnologias adotadas:, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.  
+
+
+Essas etapas foram integradas para estruturar o desenvolvimento do sistema de forma sistemática, garantindo alinhamento entre objetivos de negócio, arquitetura técnica e implementação prática.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados
 
@@ -211,11 +231,11 @@ Bibliografia da análise SWOT:
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
 
-&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema Iot embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
+&nbsp; &nbsp; &nbsp; &nbsp;A solução proposta consiste no desenvolvimento de um sistema IoT embarcado capaz de monitorar vibrações e forças durante os testes do veículo, utilizando sensores como acelerômetro e piezoelétrico. Em seguida, os dados captados por esses componentes são enviados via protocolo MQTT para uma base nuvem, onde devem ser processados e analisados por modelos matemáticos. Assim sendo, do ponto de vista de negócios, essa solução transforma o processo atual (manual, caro e demorado) , em um pipeline digital de diagnóstico, permitindo a Renault trazer uma melhor experiência de usuário para seus clientes e uma redução de custos de prototipagem.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
-&nbsp; &nbsp; &nbsp; &nbsp;O sistema Iot será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
+&nbsp; &nbsp; &nbsp; &nbsp;O sistema IoT será inserido nos veículos de teste, posicionando sensores em pontos críticos e estratégicos de vibração. Durante os testes, o piloto deverá inserir o tipo de pista o qual será testado, depois os sensores irão coletar dados de aceleração e força, que serão digitalizados e enviados a nuvem, após todo um tratamento e filtragem dos dados, os engenheiros poderão visualizar os resultados em gráficos, a fim de tomar as ações preventivas para o problema.
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
@@ -674,29 +694,26 @@ Os requisitos foram elaborados para cobrir as funcionalidades essenciais do MVP 
 
 | **RF#**  | **Descrição (Visão de Funcionalidades)**                                                                                                                        | **Regra de Negócio**                                                                                                                                          |
 | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **RF01** | O sistema embarcado deve realizar a coleta contínua e simultânea de dados de aceleração (A x t) e força (F x t) através dos sensores (MPU6050 e Potenciômetro). | A frequência de amostragem dos sensores deve ser alta o suficiente para capturar sinais dinâmicos associados ao Squeak and Rattle.                            |
+| **RF01** | O sistema embarcado deve realizar a coleta contínua e simultânea de dados de aceleração (A x t) e força (F x t) através dos sensores (MPU6050 e Piezoelétrico). | A frequência de amostragem dos sensores deve ser alta o suficiente para capturar sinais dinâmicos associados ao Squeak and Rattle.                            |
 | **RF02** | O sistema deve se conectar à rede Wi-Fi configurada para estabelecer a comunicação IoT.                                                                         | A solução deve tentar a reconexão automática em caso de perda de sinal Wi-Fi, garantindo a continuidade da transmissão de dados.                              |
 | **RF03** | O sistema deve transmitir os dados de aceleração e força, em tempo real, utilizando o protocolo MQTT para um endpoint de plataforma as a service.               | Os dados devem ser formatados em um payload JSON padronizado antes do envio via MQTT, contendo metadados como timestamp e ID do dispositivo.                  |
 | **RF04** | O sistema deve exibir no display LCD (16x2) os valores atuais de aceleração e força, permitindo o monitoramento local em tempo real.                            | A exibição no LCD deve ser atualizada em intervalos regulares (ex: 500ms) e deve ser clara para o operador.                                                   |
 | **RF05** | O sistema deve acionar um indicador visual (LED) quando a magnitude da aceleração exceder um limite de criticidade pré-definido (simulando um alerta de S&R).   | O limite de aceleração crítica é definido em 15.0 m/s² (valor de exemplo) e o LED deve permanecer aceso enquanto a condição for verdadeira.                   |
-| **RF06** | O sistema deve permitir que o operador acione um botão físico para registrar os valores de pico de aceleração e força desde o início da sessão de teste.        | O registro de pico deve ser exibido no Serial Monitor e no LCD (indicador 'P'), e os valores máximos devem ser mantidos até o próximo reset do sistema.       |
-| **RF07** | A plataforma as a service deve receber os dados via MQTT e armazená-los em uma estrutura básica de banco de dados para posterior análise.                       | A estrutura do banco de dados deve garantir a rastreabilidade e integridade dos dados (armazenando ID do dispositivo, timestamp, aceleração e força).         |
-| **RF08** | A plataforma as a service deve fornecer uma representação gráfica (dashboard) dos dados de aceleração e força em função do tempo.                               | O dashboard deve permitir a visualização dos dados mais recentes e o histórico de uma sessão de teste.                                                        |
-| **RF09** | O sistema deve incluir uma chave de identificação única para o dispositivo (Device ID) no payload de transmissão MQTT.                                          | O Device ID deve ser configurado no código e ser utilizado pela plataforma para identificar e segregar os dados de diferentes equipamentos de teste.          |
-| **RF10** | O sistema deve permitir a configuração inicial dos parâmetros de conexão (SSID, Senha, Broker MQTT, Tópico) de forma acessível.                                 | Os parâmetros de conexão devem ser definidos como constantes no código (ou lidos de uma fonte de configuração) e não devem ser alteráveis durante a execução. |
+| **RF06** | A plataforma as a service deve receber os dados via MQTT e armazená-los em uma estrutura básica de banco de dados para posterior análise.                       | A estrutura do banco de dados deve garantir a rastreabilidade e integridade dos dados (armazenando ID do dispositivo, timestamp, aceleração e força).         |
+| **RF07** | A plataforma as a service deve fornecer uma representação gráfica (dashboard) dos dados de aceleração e força em função do tempo.                               | O dashboard deve permitir a visualização dos dados mais recentes e o histórico de uma sessão de teste.                                                        |
 
 Relação com as Demandas e Problemas de Negócios
 
 Estes requisitos funcionais atacam diretamente o Problema de Negócio (a necessidade de um sinal de entrada padronizado para a análise e-line de Squeak and Rattle) e o Objetivo do projeto (Desenvolver um protótipo IoT para aquisição e transmissão de dados).
 
 •
-RF01, RF03, RF07: Garantem a Aquisição e Armazenamento dos sinais dinâmicos (A x t e F x t), que é a base para a criação do "sinal de entrada genérico" desejado pela Renault.
+RF01 e RF03: Garantem a Aquisição e Armazenamento dos sinais dinâmicos (A x t e F x t), que é a base para a criação do "sinal de entrada genérico" desejado pela Renault.
 
 •
-RF05, RF06: Introduzem a Lógica de Criticidade e Registro de Eventos, permitindo que os engenheiros da Renault identifiquem e analisem os momentos exatos em que o fenômeno S&R ocorre.
+RF04 e RF05: Introduz a Lógica de Criticidade e Registro de Eventos, permitindo que os engenheiros da Renault identifiquem e analisem os momentos exatos em que o fenômeno S&R ocorre.
 
 •
-RF02, RF08, RF09: Asseguram a Conectividade IoT e a Visualização, transformando os dados brutos em informação acessível e rastreável (MVP), o que é fundamental para a "melhor precisão nas análises e-line".
+RF02 e RF07: Asseguram a Conectividade IoT e a Visualização, transformando os dados brutos em informação acessível e rastreável (MVP), o que é fundamental para a "melhor precisão nas análises e-line".
 
 A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto, levará à implementação do MVP e à consolidação da base tecnológica para futuras expansões, como a análise automatizada com IA (diferencial desejável).
 
@@ -730,20 +747,138 @@ Assim, os requisitos não funcionais contribuem para que o sistema desenvolvido 
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+No mundo físico, é comum que projetos, como os de engenharia civil, contem com profissionais como os arquitetos, encarregados de planejar e desenhar as construções que serão erguidas. De modo semelhante, o universo da tecnologia segue a mesma lógica, pois a arquitetura de software estabelece as diretrizes, princípios e métodos que orientarão a criação de um sistema ou dispositivo (Camila Pessôa, 2024). Assim, a arquitetura de software pode ser entendida como a estrutura essencial de um sistema, delineando as bases do desenvolvimento e a forma como seus componentes se conectam entre si.
+ Desse modo, a fim de construir a arquitetura da solução para o presente projeto, que tem como objetivo realizar o monitoramento de dados como força de aceleração vibrações dentro dos carros que podem virar ruídos, no caso os carros da Renault Brasil, nossa parceira de negócio e todos estes dados são fornceidos através de sensores analogicos (piezzo elétrico e acelerômetro). A seguir fornecemos uma tabela explicativa, listando todos os componentes e justificando a escolha de cada um deles. 
+ 
+O protótipo físico foi desenvolvido utilizando um ESP32 como microcontrolador principal, conectado a um display LCD 16x2 via protocolo I2C (endereço 0x27, utilizando os pinos SDA 21 e SCL 22), dois botões para navegação e seleção (pinos 23 e 19, respectivamente), uma rede de sensores piezoelétricos conectada ao pino analógico 34 para captar variações de vibração, um módulo de cartão microSD com suporte dedicado para registro de dados e um LED vermelho no pino 25 como indicador visual. Os testes realizados abrangem desde a inicialização do sistema até cenários de falha, garantindo que todos os componentes funcionem corretamente e que o sistema seja robusto frente a condições adversas.
 
-\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+Durante os ensaios, foram verificadas as interações entre os componentes: a leitura de entradas (botões e sensores piezoelétricos), o processamento pelo microcontrolador, a gravação em memória externa e as respostas do sistema através das saídas (display LCD e LED). O sistema foi testado em diferentes condições operacionais, incluindo casos de sucesso, falhas de contato elétrico, ruídos e interrupções de energia, para validar sua confiabilidade e resiliência.
+O código-fonte do firmware utilizado no protótipo físico está disponível em src/prototipoWokwi/prog.ino. O código foi desenvolvido utilizando a linguagem Arduino/C++ e possui funções e variáveis com nomes descritivos, além de comentários explicativos que facilitam a compreensão e manutenção do sistema.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:\_
+| **Imagem**                                                                                         | **Componente**                  | **Quantidade** | **Especificações Técnicas**                                                    | **Função no Sistema**                                                                          | **Conexões/Pinos**                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------- | -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| <img src="./assets/esp32.jpg" alt="ESP32 DevKit C v4" width="100">           | **ESP32 DevKit C v4**           | 1              | Microcontrolador com Wi-Fi integrado, 32 bits, 240 MHz                         | Processa os sinais dos sensores, controla as saídas (LCD e LED) e gerencia a comunicação I2C   | Alimentação: 5V e GND                                       |
+| <img src="./assets/lcd-16x2-i2c.jpg" alt="Display LCD 16x2 I2C" width="100"> | **Display LCD 16x2 I2C**        | 1              | Display de cristal líquido 16 colunas x 2 linhas, módulo I2C com endereço 0x27 | Exibe mensagens de interface para o usuário (seleção de pista, valores lidos)                  | SDA: GPIO 21, SCL: GPIO 22, VCC: 5V, GND: GND               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Next" width="100">      | **Botão Pushbutton (Next)**     | 1              | Botão táctil momentâneo, normalmente aberto                                    | Permite navegar entre as opções de pista (Paralelepípedo, Terra, Lisa)                         | GPIO 23 (com pull-up interno)                               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Select" width="100">    | **Botão Pushbutton (Select)**   | 1              | Botão táctil momentâneo, normalmente aberto                                    | Confirma a seleção da pista escolhida pelo usuário                                             | GPIO 19 (com pull-up interno)                               |
+| <img src="./assets/acelerometro.png" alt="Acelerômetro MPU6050" width="100"> | **Acelerômetro MPU6050**        | 1              | Sensor inercial com acelerômetro e giroscópio de 6 eixos, interface I2C        | Mede acelerações triaxiais do veículo para identificar eventos de Squeak & Rattle              | SDA: GPIO 21, SCL: GPIO 22, VCC: 3.3V, GND: GND             |
+| <img src="./assets/piezo.png" alt="Sensor Piezoelétrico" width="100">        | **Sensor Piezoelétrico**        | 4              | Disco piezoelétrico de 20 mm para detecção de vibração                         | Capta vibrações mecânicas convertendo-as em sinal elétrico para análise de força               | Pino analógico: GPIO 34 (ADC), VCC: 3.3V, GND: GND          |
+| <img src="./assets/led-vermelho.jpg" alt="LED Vermelho" width="100">         | **LED Vermelho**                | 1              | LED de 5mm, cor vermelha                                                       | Indicador visual que acende quando a amplitude do sensor piezo ultrapassa o limiar configurado | GPIO 25 (através de resistor limitador de corrente)         |
+| <img src="./assets/resistor.jpeg" alt="Resistor 1kΩ" width="100">            | **Resistor 1kΩ**                | 1              | Resistor de 1000Ω (1kΩ), tolerância padrão                                     | Limita a corrente que passa pelo LED, protegendo-o contra sobrecarga                           | Conectado em série com o LED no pino 25                     |
+| <img src="./assets/breadboard.jpg" alt="Breadboard" width="100">             | **Breadboard**                  | 2              | Protoboard de meia página para montagem do circuito                            | Facilita a conexão e organização dos componentes eletrônicos                                   | -                                                           |
+| <img src="./assets/jumpers.jpg" alt="Fios/Jumpers" width="100">              | **Fios/Jumpers**                | Múltiplos      | Cabos jumper macho-macho de diferentes tamanhos                                | Realizam as conexões elétricas entre os componentes                                            | -                                                           |
+| Imagem não disponível                                                                              | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
+| Imagem não disponível                                                                              | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+Agora que terminamos de listar todos os componentes, é necessário falar como eles se comunicam com os requisitos do nosso projeto, tanto os funcionais (seção 3.3.1) quanto os não funcionais (seção 3.3.2).
+
+**Requisitos Funcionais:**
+
+* RF01: o primeiro requisito refere-se à coleta contínua e simultânea dos dados, que será realizada pelo acelerômetro e pelo piezoelétrico.
+* RF02: o segundo requisito refere-se à conexão do módulo IoT com a Internet e o responsável por isso é o ESP32.
+* RF03: o terceiro requisito refere-se à transmissão dos dados via MQTT, que será feita pelo broker e pelo serviço do Ubidots.
+* RF04: o quarto requisito refere-se à visualização dos dados, e o componente que realiza esse papel é o LCD.
+* RF05: o quinto requisito refere-se à aceleração de segurança do acelerômetro, e quem assume esse papel é um LED que acende conforme a aceleração vai aumentando.
+* RF06: o sexto requisito refere-se à transmissão dos dados para o banco de dados, essa função é atribuída ao servidor do Ubidots.
+* RF07: o sétimo requisito refere-se à visualização dos dados em um dashboard, e novamente quem assume essa função é o Ubidots.
+
+**Requisitos Não Funcionais**
+
+* RNF01: o primeiro requisito refere-se ao armazenamento seguro e local de todos os dados do teste, e quem assume esse papel é o módulo Micro SD de 16 GB.
+
+* RNF02: o segundo requisito refere-se à preservação da integridade e rastreabilidade dos registros (como timestamp e IDs), e quem assume esse papel é o firmware do microcontrolador que estrutura os dados antes da gravação.
+
+* RNF03: o terceiro requisito refere-se à segurança da informação evitando acessos remotos não autorizados, e quem assume esse papel é a arquitetura de transmissão física exclusiva via cartão de memória.
+
+* RNF04: o quarto requisito refere-se à recuperação automática em caso de falhas ou perda de energia, e quem assume esse papel é a rotina de inicialização do software que reinicia a coleta do zero.
+
+* RNF05: o quinto requisito refere-se à portabilidade e parametrização do sistema sem recompilação, e quem assume esse papel é o arquivo de configuração lido pelo dispositivo no início da operação.
+
+* RNF06: o sexto requisito refere-se à limitação de voltagem e amperagem para proteção dos componentes, e quem assume esse papel é o circuito de gerenciamento de energia do hardware.
+
+* RNF07: o sétimo requisito refere-se à conformidade com a LGPD e normas internas da Renault, e quem assume esse papel é a modelagem de dados que restringe a coleta apenas a informações técnicas, excluindo dados pessoais.
+
+Com isso em vista nosso grupo resolveu separar a arquitetura da solução em duas partes: arquitetura da solução física e arquitetura da solução back-end
+
+## Arquitetura da Solução Física:
+<br>
+
+<div align="center">
+
+<sub>Figura 10: Arquiteura da Solução Física</sub>
+
+<img src="./assets/ArquiteturaDaSoluçãoFisica.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025)</sup>
+
+</div>
+
+**Conexão com o carro (Módulo IoT):**  
+
+* Um módulo IoT é responsável por monitorar os dados gerados pelas vibrações do carro. Este módulo inclui:
+  - **Microcontrolador (ESP32):** É responsável pelo gerenciamento da coleta de dados dos sensores e realiza a comunicação sem fio via protocolo MQTT. As leituras são realizadas a cada xx minutos, para a garantia de que nenhum detalhe passe dispercebido.  
+  - **Visor LCD:** Mostra as inforações coletadas pelos sensores, como aceleração e a pressão gerada por uma peça além de mostrar a seleção de trajeto.  
+  - **Dois botões:** Apartir dele e possível realizar os ajustes ou comandos manuais, como a seleção do tipo de pista e troca das informações exibidas no LCD.
+  - **Acelerômetro MPU6050:** É o sensor responsável por medir a acelerção de determinadas peças.
+  - **Sensor Piezoelétrico:** É o sensor responsável por captar a pressão gerada por derterminadas peças em outras.
+
+**Comunicação com o servidor em nuvem:**  
+
+* O módulo IoT transmite os dados coletados para um servidor em nuvem por meio de uma conexão wi-fi (sem fio). Para que isso ocorra de forma organizada, é utilizado o protocolo MQTT, gerenciado por um broker MQTT, que garante a comunicação segura e em tempo real entre o hardware e nuvem.
+
+**Usuários e interação via dispositivos:**  
+
+* Aqui os dados do servidor são apresentados aos os usuários em dispositivos como notebooks, celulares e computadores.  
+* A presença de um dashboard que trás as informações relevantes de forma clara, permitindo a companhamento contínuo, uma análise aprofundada e decisões baseadas em dados reais e confiáveis.
+
+**Servidor da aplicação web:**  
+
+* O servidor da aplicação web que iremos utilizar é o do Ubidots, que é um vizualizador de dados, assim consolidando os dados enviados pelos hardware e os revelando para os usuários.
+
+**Dashboard:**  
+
+* O dashboard, utilizado do Ubidots, transforma os dados recebidos pelo Iot em gráficos intuitivos, permitindo:  
+  - Monitorar as vibrações e a aceleração do carro em tempo real.  
+  - Receber alertas, como por exemplo uma vibração anormal no carro.  
+  - Escolha dos materiais de um forma mais precisa, pois com o dashboard é possível analisar os dados e chegar a conclusões de forma simplificada.
+
+## Arquitetura da Solução Back-end:
+<br>
+
+<div align="center">
+
+<sub>Figura 10: Arquiteura da Solução Back-end</sub>
+
+<img src="./assets/ArquiteturaDaSoluçãoBack.jpg">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025)</sup>
+
+</div>
+
+**Cliente MQTT:**
+
+* O cliente MQTT, integrado ao ESP32, se conecta ao broker para enviar e receber mensagens. Ele é responsável pela transmissão dos dados coletados pelos sensores para o servidor e devido a isso pode opera por comandos.
+
+**Broker MQTT:**
+
+* O broker MQTT é o intermediário, garantindo a troca eficiente das mensagens entre os dispositivos IoT e o servidor backend.
+
+**Servidor Backend:**
+
+* O servidor que iremos utilizar é o do Ubidots, que é um serviço em nuvem (cloud IoT) que permite o envio de dados dos seus dispositivos e transformá-los em dashboards, alertas e automações sem precisar criar toda a infraestrutura do zero.
+
+**Banco de Dados:**
+
+* Utilizando uma plataforma (ainda a ser definida), iremos criar o nosso banco de dados que irá armazenar todas as informações em tempo real e históricos coletadas pelo nosso dispositivo, permitindo consultas rápidas e análises detalhadas.
+
+**Dashboard:**
+
+* O dashboard irá exibir as informações de forma intuitiva e interativa, permitindo a análise e a interpretação dos dados de forma simples e prática.
+
+#### Vídeo Apresentando a Arquitetura
+
+Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requsitos funcionais e não funcionais. Clique [aqui para assistir](https://drive.google.com/file/d/19MiQ18kpkcXSMQAwfGkd1FiAs-BQ_jyW/view?usp=sharing)
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
