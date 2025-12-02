@@ -1138,6 +1138,19 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6. Testes de Usabilidade
+
+1. o contexto no qual os testes foram realizados (local, data, perfil do público, parâmetros de aplicação, quantidade de testes, equipamentos etc.);
+Os testes foram realizados no dia 01/12/25, no Instituto de Tecnologia e Liderança, realizamos 3 testes com estudantes da faculdade. Para realizarmos os testes utilizamos apenas nosso protótipo e um notebook para ligar o esp32 e visualizar os dados no nosso dashboard (Ubidots).
+
+2. problemas detectados e resultados obtidos em geral (coloquem aqui links para a planilha preenchida e as fotos/vídeos realizados - deixem os links com acesso público);
+Os principais problemas detectados foram a falta de especificação dos botões, tendo em vista que atualmente temos apenas dois botões, um botão seletor que alterna as opções de pista e também para alternar entre dados fornecidos pelos sensores e um botão de confirmação que serve para confirmar a opção de pista desejada. Porém como não podíamos interferir no teste, os “testers” não tinham ideia de qual botão fazia o que, depois de alguns testes eles entenderam porém não tinha nenhum indicativo que facilitasse a percepção deles. Outro problema identificado foi a visualização de dados fornecidos pelos sensores. No caso do acelerômetro tinham muitos dados na tela, o que poluiu o monitor LCD e dificultou a visualização dos usuários. Já o piezo, os dados oscilavam bastante e não emitia um valor sólido, isso confundiu o usuário porém como o piezo elétrico capta vibrações através da pressão já era esperado de não ter resultados sólidos tendo em vista que a pressão fornecida por nós não será sempre a mesma. Um último problema citado foi 
+
+3. próximos passos para a correção de possíveis erros e conclusão.
+Visando corrigir o problema dos botões, nós iremos implementar um indicativo visual para cada botão, quando fizermos o case (caixa onde o monitor LCD e os botões estarão inseridos), vamos indicar se aquele é o botão seletor ou o botão de confirmação. Em relação ao problema de visualização de dados, ele será absolvido, pois o monitor LCD só será utilizado para a seleção de pista (que já está clara segundo os testers), e a visualização de dados será inteiramente pela plataforma do Ubidots, onde além de mostrarmos os dados iremos transformá-los em gráficos para facilitar a visualização dos engenheiros ou qualquer pessoa que for vê-los. Iremos adicionar também um novo botão permitindo que caso o usuário erre a pista possa voltar para o menu sem ter que desligar e ligar o dispositivo. 
+
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
