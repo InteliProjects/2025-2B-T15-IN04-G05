@@ -882,9 +882,7 @@ Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
-
-Visão Tecnológica (Technology Viewpoint): Definição das tecnologias adotadas:, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
+A visão Tecnológica (Technology Viewpoint) consiste na definição das tecnologias adotadas, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
 
 ## Arquitetura do protótipo (diagrama em blocos):
 <img src="./assets/diagramaUML.png">
@@ -935,8 +933,11 @@ loop {
         ESP32 -> Ubidots: add("Piezo", piezoValue)
         ESP32 -> Ubidots: add("Acelerometro", mag)
         ESP32 -> Ubidots: publish("espg5")
-    end
-}
+    end} 
+## Vídeo de explicação sobre a arquitetura do protótipo físico: 
+(https://youtu.be/fRKBfCrH9AA)
+
+## Tabela com os componentes : 
 
 | **Imagem**                                                                                         | **Componente**                  | **Quantidade** | **Especificações Técnicas**                                                    | **Função no Sistema**                                                                          | **Conexões/Pinos**                                          |
 | -------------------------------------------------------------------------------------------------- | ------------------------------- | -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -950,8 +951,8 @@ loop {
 | <img src="./assets/resistor.jpeg" alt="Resistor 1kΩ" width="100">            | **Resistor 1kΩ**                | 1              | Resistor de 1000Ω (1kΩ), tolerância padrão                                     | Limita a corrente que passa pelo LED, protegendo-o contra sobrecarga                           | Conectado em série com o LED no pino 25                     |
 | <img src="./assets/breadboard.jpg" alt="Breadboard" width="100">             | **Breadboard**                  | 2              | Protoboard de meia página para montagem do circuito                            | Facilita a conexão e organização dos componentes eletrônicos                                   | -                                                           |
 | <img src="./assets/jumpers.jpg" alt="Fios/Jumpers" width="100">              | **Fios/Jumpers**                | Múltiplos      | Cabos jumper macho-macho de diferentes tamanhos                                | Realizam as conexões elétricas entre os componentes                                            | -                                                           |
-| Imagem não disponível                                                                              | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
-| Imagem não disponível                                                                              | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
+|                                                                               | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
+|                                                                             | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
