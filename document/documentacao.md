@@ -886,6 +886,56 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 Visão Tecnológica (Technology Viewpoint): Definição das tecnologias adotadas:, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
 
+<img src="./assets/diagramaUML.png">
+
+## Diagrama de sequência: 
+
+// Fase de Configuração Inicial
+ESP32 -> ESP32: setup()
+ESP32 -> Serial: Serial.begin(115200)
+ESP32 -> LCD: init() e backlight()
+ESP32 -> WiFi: WiFi.begin(ssid, password)
+ESP32 -> Ubidots: setCallback(callback)
+ESP32 -> Ubidots: setup()
+ESP32 -> Acelerometro: iniciar()
+ESP32 -> Buzzer: tone() // Em caso de erro no MPU
+
+// Loop principal de execução
+loop {
+    // --- Bloco 1: Gerenciamento de Conexão e Menu ---
+    ESP32 -> Button: read(BTN_WIFI) // Verifica se o botão de WiFi foi pressionado
+    ESP32 -> WiFi: status() // Verifica o status da conexão
+    ESP32 -> Ubidots: reconnect() // Reconecta ao Ubidots se necessário
+
+    // --- Bloco 2: Lógica de Seleção de Pista ---
+    alt (!pistaSelecionada)
+        ESP32 -> Button: read(BTN_NEXT)
+        ESP32 -> LCD: mostrarPista(pistaAtual)
+
+        ESP32 -> Button: read(BTN_SELECT)
+        ESP32 -> LCD: mostrarPistaSelecionada(pistaAtual)
+    end
+
+    // --- Bloco 3: Leitura e Envio de Dados ---
+    alt (pistaSelecionada)
+        // Alterna a visualização no LCD
+        ESP32 -> Button: read(BTN_NEXT)
+
+        // Lê os sensores
+        ESP32 -> Acelerometro: ler()
+        ESP32 <- Acelerometro: Retorna valores (x, y, z)
+        ESP32 -> Piezo: readAnalog(piezoPin)
+        ESP32 <- Piezo: Retorna valor (int)
+
+        // Mostra os valores no LCD
+        ESP32 -> LCD: mostrarValoresAcelerometro() ou mostrarPiezo()
+
+        // Envia os dados para a nuvem
+        ESP32 -> Ubidots: add("Piezo", piezoValue)
+        ESP32 -> Ubidots: add("Acelerometro", mag)
+        ESP32 -> Ubidots: publish("espg5")
+    end
+}
 
 | **Imagem**                                                                                         | **Componente**                  | **Quantidade** | **Especificações Técnicas**                                                    | **Função no Sistema**                                                                          | **Conexões/Pinos**                                          |
 | -------------------------------------------------------------------------------------------------- | ------------------------------- | -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
