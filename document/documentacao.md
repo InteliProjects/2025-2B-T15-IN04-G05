@@ -886,6 +886,7 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 Visão Tecnológica (Technology Viewpoint): Definição das tecnologias adotadas:, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
 
+## Arquitetura do protótipo (diagrama em blocos):
 <img src="./assets/diagramaUML.png">
 
 ## Diagrama de sequência: 
