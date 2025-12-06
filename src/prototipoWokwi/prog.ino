@@ -1,216 +1,387 @@
-// Bibliotecas para comunicação I2C, display LCD e sensor MPU6050
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
+#include <WiFi.h>
+#include "UbidotsEsp32Mqtt.h"
 
-// Definição dos pinos utilizados no projeto
+// -------------------------
+// Ubidots
+// -------------------------
+const char *UBIDOTS_TOKEN = "BBUS-RV4Khr5C0s2Ml6L6KpbzqqEumISGb2";
+#define DEVICE_LABEL "espg5"
+#define VARIABLE_LABEL1 "Piezo"
+#define VARIABLE_LABEL2 "Acelerometro"
+
+Ubidots ubidots(UBIDOTS_TOKEN);
+
+void callback(char* topic, byte* payload, unsigned int length) {
+  // vazio
+}
+
+// -------------------------
+// WIFI
+// -------------------------
+const char* ssid = "Inteli.Iot"; 
+const char* password = "%(Yk(sxGMtvFEs.3";
+
+// -------------------------
+// Hardware
+// -------------------------
 const int LED_PIN = 25;
-const int BUTTON_NXT = 23;
-const int BUTTON_SELECT = 19;
-const int POT_PIN = 34;
+const int LED_PISTA_N_PIN = 27;
+const int LED_PISTA_S_PIN = 26;
+const int LED_PIEZO_PIN = 18;
+const int LED_WIFI_PIN = 17;
+const int BTN_WIFI = 16;
+const int BTN_NEXT = 23;
+const int BTN_SELECT = 19;
+const int BUZZER_PIN = 4;
+const int piezoPin = 34;
 
-// Parâmetros de lógica
-const int POT_THRESHOLD = 2000;             // Limiar para acender o LED com base no potenciômetro
-const unsigned long DEBOUNCE_DELAY = 200;   // Tempo mínimo entre leituras válidas de botões
+unsigned long debounceNext = 0;
+unsigned long debounceSelect = 0;
+unsigned long debounceWifi = 0;
 
-// Classe simples para encapsular o acelerômetro MPU6050
-class Acelerometro {
-private:
-  float x, y, z;
-  Adafruit_MPU6050 sensor;
-  
-public:
-  // Inicializa o sensor e retorna sucesso ou falha
-  bool iniciar() {
-    if (!sensor.begin()) return false;
-    return true;
-  }
-  
-  // Atualiza os valores de aceleração a partir do sensor
-  void ler() {
-    sensors_event_t accel, gyro, temp;
-    sensor.getEvent(&accel, &gyro, &temp);
-    x = accel.acceleration.x;
-    y = accel.acceleration.y;
-    z = accel.acceleration.z;
-  }
-  
-  float getX() { return x; }
-  float getY() { return y; }
-  float getZ() { return z; }
-};
+const unsigned long DEBOUNCE_DELAY = 200;
+const unsigned long UPDATE_INTERVAL = 300;
 
-// Objetos globais para o display e o sensor
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-Acelerometro acelerometro;
-
-// Variáveis de controle da interface
 int pistaAtual = 0;
 bool pistaSelecionada = false;
-bool mostrarAcelerometro = false;
-unsigned long ultimaLeituraBotao = 0;
+bool mostrandoAcelerometro = true;
+bool wifiOn = true;
 
-// Opções de pista disponíveis para seleção
-String pistas[] = {"Paralelepípedo", "Terra", "Lisa"};
+String pistas[] = {"Paralelepipedo", "Terra", "Lisa"};
 const int NUM_PISTAS = 3;
 
-// Últimos valores lidos do acelerômetro
 float accelX, accelY, accelZ;
 
-// Atualiza um marcador de tempo com o valor atual de millis()
-void atualizarTempo(unsigned long* tempo) {
-  *tempo = millis();  
-}
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Adafruit_MPU6050 mpu;
 
-// Calcula a magnitude de um vetor a partir de seus componentes X/Y/Z
-float calcularMagnitude(float* px, float* py, float* pz) {
-  float x = *px;  
-  float y = *py;
-  float z = *pz;
-  return sqrt(x * x + y * y + z * z);
-}
+// -------------------------
+// Classe Acelerometro
+// -------------------------
+class Acelerometro {
+  private:
+    Adafruit_MPU6050* sensor;
+    float x, y, z;
 
-// Função utilitária para atribuição indireta de valores float
-void atualizarValor(float* destino, float valor) {
-  *destino = valor;  
-}
+  public:
+    Acelerometro(Adafruit_MPU6050* ptr) { sensor = ptr; }
 
-// Lê o estado de um botão com debounce simples baseado em tempo
-bool lerBotao(int pin) {
+    bool iniciar() {
+      if (!sensor->begin()) return false;
+
+      sensor->setAccelerometerRange(MPU6050_RANGE_2_G);
+      sensor->setGyroRange(MPU6050_RANGE_250_DEG);
+      sensor->setFilterBandwidth(MPU6050_BAND_21_HZ);
+      return true;
+    }
+
+    void ler() {
+      sensors_event_t a, g, t;
+      sensor->getEvent(&a, &g, &t);
+      x = a.acceleration.x;
+      y = a.acceleration.y;
+      z = a.acceleration.z;
+    }
+
+    float getX() { return x; }
+    float getY() { return y; }
+    float getZ() { return z; }
+};
+
+Acelerometro acelerometro(&mpu);
+
+// -------------------------
+// Funções auxiliares
+// -------------------------
+bool botaoPressionado(int pin, unsigned long &debounceTimer) {
   unsigned long agora = millis();
   if (digitalRead(pin) == LOW) {
-    if (agora - ultimaLeituraBotao > DEBOUNCE_DELAY) {
-      atualizarTempo(&ultimaLeituraBotao);  
+    if (agora - debounceTimer > DEBOUNCE_DELAY) {
+      debounceTimer = agora;
       return true;
     }
   }
   return false;
 }
 
-// Mostra no LCD a pista atual em destaque para escolha
-void mostrarPista(int indice) {
+float magnitude(float x, float y, float z) {
+  return sqrt(x*x + y*y + z*z);
+}
+
+void mostrarPista(int i) {
   lcd.clear();
-  lcd.setCursor(0, 0);
+  lcd.setCursor(0,0);
   lcd.print("Escolha:");
-  lcd.setCursor(0, 1);
-  lcd.print(pistas[indice]);
+  lcd.setCursor(0,1);
+  lcd.print(pistas[i]);
 }
 
-// Quando uma pista está selecionada, exibe-a periodicamente
-void mostrarPistaSelecionada(int indice) {
-  static unsigned long ultimaAtualizacao = 0;
-  if (millis() - ultimaAtualizacao > 500) {
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Pista:");
-    lcd.setCursor(0, 1);
-    lcd.print(pistas[indice]);
-    ultimaAtualizacao = millis();
-  }
+void mostrarPistaSelecionada(int i) {
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Pista:");
+  lcd.setCursor(0,1);
+  lcd.print(pistas[i]);
 }
 
-// Exibe os valores X/Y/Z e magnitude do acelerômetro no LCD
 void mostrarValoresAcelerometro() {
-  static unsigned long ultimaAtualizacao = 0;
-  if (millis() - ultimaAtualizacao > 200) {
-    float magnitude = calcularMagnitude(&accelX, &accelY, &accelZ);
-    
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("X:");
-    lcd.print(accelX, 1);
-    lcd.setCursor(8, 0);
-    lcd.print("Y:");
-    lcd.print(accelY, 1);
-    lcd.setCursor(0, 1);
-    lcd.print("Z:");
-    lcd.print(accelZ, 1);
-    lcd.setCursor(8, 1);
-    lcd.print("M:");
-    lcd.print(magnitude, 1);
-    
-    ultimaAtualizacao = millis();
-  }
+  acelerometro.ler();
+  accelX = acelerometro.getX();
+  accelY = acelerometro.getY();
+  accelZ = acelerometro.getZ();
+
+  float mag = magnitude(accelX, accelY, accelZ);
+
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("X:");
+  lcd.print(accelX,1);
+  lcd.setCursor(8,0);
+  lcd.print("Y:");
+  lcd.print(accelY,1);
+
+  lcd.setCursor(0,1);
+  lcd.print("Z:");
+  lcd.print(accelZ,1);
+  lcd.setCursor(8,1);
+  lcd.print("M:");
+  lcd.print(mag,1);
 }
 
+void mostrarPiezo() {
+  int valor = analogRead(piezoPin);
+
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Piezo:");
+  lcd.setCursor(0,1);
+  lcd.print(valor);
+}
+
+// -------------------------
+// SETUP
+// -------------------------
 void setup() {
-  // Configuração dos pinos de saída/entrada
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(BUTTON_NXT, INPUT_PULLUP);
-  pinMode(BUTTON_SELECT, INPUT_PULLUP);
-  
-  // Inicialização do display LCD
+  Serial.begin(115200);
+
+  Wire.begin();
   lcd.init();
   lcd.backlight();
+  delay(200);
   lcd.clear();
-  
-  // Inicializa o acelerômetro e trata erro caso falhe
-  if (!acelerometro.iniciar()) {
-    lcd.setCursor(0, 0);
-    lcd.print("Erro MPU6050!");
-    while (1) delay(10);
+  lcd.print("Inicializando...");
+  delay(1000);
+
+  // -------------------------
+  // CORREÇÃO: WiFi com timeout
+  // -------------------------
+  lcd.clear();
+  lcd.print("WiFi...");
+  pinMode(LED_WIFI_PIN, OUTPUT);
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+
+  unsigned long startAttempt = millis();
+  bool wifiConectado = false;
+  while (millis() - startAttempt < 8000) {
+
+  // piscar durante tentativa
+  digitalWrite(LED_WIFI_PIN, HIGH);
+  delay(150);
+  digitalWrite(LED_WIFI_PIN, LOW);
+  delay(150);
+
+  if (WiFi.status() == WL_CONNECTED) {
+    wifiConectado = true;
+    break;
   }
-  
-  lcd.setCursor(0, 0);
-  lcd.print("MPU6050 OK!");
-  delay(200);
-  lcd.setCursor(0, 0);
-  lcd.print("Selecao de pista");
-  delay(200);
-  mostrarPista(pistaAtual);
 }
 
+// Resultado
+if (wifiConectado) {
+  digitalWrite(LED_WIFI_PIN, HIGH);
+  lcd.clear();
+  lcd.print("WiFi OK!");
+} else {
+  digitalWrite(LED_WIFI_PIN, LOW);
+  lcd.clear();
+  lcd.print("WiFi FAIL!");
+}
+
+delay(800);
+  // -------------------------
+  // Ubidots (correto)
+  // -------------------------
+  ubidots.setCallback(callback);
+  ubidots.setup();   
+
+  // -------------------------
+  // Hardware
+  // -------------------------
+  pinMode(LED_PIN, OUTPUT);
+  // LEDS
+  pinMode(LED_PISTA_N_PIN, OUTPUT);
+  pinMode(LED_PISTA_S_PIN, OUTPUT);
+  pinMode(LED_PIEZO_PIN, OUTPUT);
+  pinMode(BTN_NEXT, INPUT_PULLUP);
+  pinMode(BTN_SELECT, INPUT_PULLUP);
+  pinMode(BTN_WIFI, INPUT_PULLUP);
+  pinMode(piezoPin, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  // -------------------------
+  // MPU
+  // -------------------------
+  lcd.clear();
+  lcd.print("Testando MPU...");
+  bool ok = false;
+  for (int i=0;i<5;i++){
+    if (acelerometro.iniciar()) { ok = true; break; }
+    delay(300);
+  }
+
+  lcd.clear();
+  if (!ok) {
+     lcd.print("ERRO MPU!");
+     for (int i = 0; i < 3; i++) {
+      tone(BUZZER_PIN, 1000, 1000);
+      delay(1000);
+      tone(BUZZER_PIN, 0);
+      delay(1000);
+     }
+     Serial.println("Teste de buzzer concluido");
+  }
+  else lcd.print("MPU OK!");
+
+  delay(1200);
+  lcd.clear();
+
+  mostrarPista(0);
+}
 void loop() {
-  // Lê o potenciômetro e controla o LED como indicador simples
-  int potValue = analogRead(POT_PIN);
-  digitalWrite(LED_PIN, potValue > POT_THRESHOLD ? HIGH : LOW);
+
+  if (botaoPressionado(BTN_WIFI, debounceWifi)) {
+    wifiOn = !wifiOn;
+  if (wifiOn) {
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(ssid, password);
+  }else {
+    ubidots.disconnect();
+    WiFi.disconnect();
+    WiFi.mode(WIFI_OFF);
+    digitalWrite(LED_WIFI_PIN, LOW);
+  }
+  }
+  // ------------------------
+  // Gerenciamento do LED WiFi
+
+  if (wifiOn) {
+    if (WiFi.status() == WL_CONNECTED) {
+      digitalWrite(LED_WIFI_PIN, HIGH);
+    } else {
+      static unsigned long lastBlink = 0;
+      if (millis() - lastBlink > 500) {
+        lastBlink = millis();
+        digitalWrite(LED_WIFI_PIN, !digitalRead(LED_WIFI_PIN));
+      }
+    }
+  } else {
+    digitalWrite(LED_WIFI_PIN, LOW);
+  }
+
+  // ------------------------
+  // Ubidots reconnect apenas se WIFI on e ligado
+
+  if (wifiOn && WiFi.status() == WL_CONNECTED && !ubidots.connected()) {
+    ubidots.reconnect();
+  }
   
-  // Atualiza leitura do acelerômetro
-  acelerometro.ler();
-  
-  atualizarValor(&accelX, acelerometro.getX());  
-  atualizarValor(&accelY, acelerometro.getY());
-  atualizarValor(&accelZ, acelerometro.getZ());
-  
-  // Lógica principal da interface de seleção e visualização
+  // -------------------------
+  // PRIMEIRA FASE: escolher pista
+  // -------------------------
   if (!pistaSelecionada) {
-    if (lerBotao(BUTTON_NXT)) {
+
+    if (botaoPressionado(BTN_NEXT, debounceNext)) {
       pistaAtual = (pistaAtual + 1) % NUM_PISTAS;
       mostrarPista(pistaAtual);
     }
-    
-    if (lerBotao(BUTTON_SELECT)) {
+
+    if (botaoPressionado(BTN_SELECT, debounceSelect)) {
       pistaSelecionada = true;
-      mostrarAcelerometro = false;
       mostrarPistaSelecionada(pistaAtual);
-    }
-  } else {
-    if (lerBotao(BUTTON_SELECT)) {
-      mostrarAcelerometro = !mostrarAcelerometro;
-    }
-    
-    // Retorna ao menu inicial quando ambos os botões estiverem pressionados
-    if (digitalRead(BUTTON_NXT) == LOW && 
-        digitalRead(BUTTON_SELECT) == LOW && 
-        (millis() - ultimaLeituraBotao) > DEBOUNCE_DELAY) {
-      pistaSelecionada = false;
-      mostrarAcelerometro = false;
+      delay(1000);
       lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Selecao de pista");
-      delay(200);
-      mostrarPista(pistaAtual);
-      atualizarTempo(&ultimaLeituraBotao);
     }
-    
-    if (mostrarAcelerometro) {
-      mostrarValoresAcelerometro();
-    } else {
-      mostrarPistaSelecionada(pistaAtual);
+
+  } 
+  // -------------------------
+  // SEGUNDA FASE: mostrar sensores
+  // -------------------------
+  else {
+
+    // alterna entre acelerômetro e piezo
+    if (botaoPressionado(BTN_NEXT, debounceNext)) {
+      mostrandoAcelerometro = !mostrandoAcelerometro;
+      lcd.clear();
+    }
+      if (botaoPressionado(BTN_SELECT, debounceSelect)) {
+        pistaSelecionada = false;
+        digitalWrite(LED_PISTA_S_PIN, LOW);
+        digitalWrite(LED_PISTA_N_PIN, HIGH);
+        lcd.clear();
+        lcd.print("Pista Resetada");
+        return;
+      }
+
+    // atualiza LCD
+    static unsigned long ultimaTela = 0;
+    if (millis() - ultimaTela > UPDATE_INTERVAL) {
+      ultimaTela = millis();
+      if (mostrandoAcelerometro)
+        mostrarValoresAcelerometro();
+      else
+        mostrarPiezo();
+    }
+
+    // envia para Ubidots
+    static unsigned long ultimoEnvio = 0;
+    if (wifiOn && WiFi.status() == WL_CONNECTED && millis() - ultimoEnvio >= 300) {
+      ultimoEnvio = millis();
+
+      acelerometro.ler();
+      float mag = magnitude(
+        acelerometro.getX(),
+        acelerometro.getY(),
+        acelerometro.getZ()
+      );
+
+      int piezoValue = analogRead(piezoPin);
+
+      ubidots.add(VARIABLE_LABEL1, piezoValue);
+      ubidots.add(VARIABLE_LABEL2, mag);
+      ubidots.publish(DEVICE_LABEL);
     }
   }
-  
-  // Pequeno atraso para suavizar leituras e reduzir uso da CPU
-  delay(100);
+
+  if (pistaSelecionada == true) { 
+    digitalWrite(LED_PISTA_S_PIN, HIGH);
+    digitalWrite(LED_PISTA_N_PIN, LOW);
+  } else {
+    digitalWrite(LED_PISTA_S_PIN, LOW);
+    digitalWrite(LED_PISTA_N_PIN, HIGH);
+  }
+
+  //LED do piezo
+  int piezoValue = analogRead(piezoPin);
+  int brightness = map(piezoValue, 0, 4095, 0, 255);
+  brightness = constrain(brightness, 0, 255);
+
+  analogWrite(LED_PIEZO_PIN, brightness);
+
+
+  delay(5);
+
 }
