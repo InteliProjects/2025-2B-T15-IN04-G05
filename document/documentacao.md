@@ -882,24 +882,77 @@ Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+A visão Tecnológica (Technology Viewpoint) consiste na definição das tecnologias adotadas, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+## Arquitetura do protótipo (diagrama em blocos):
+<img src="./assets/diagramaUML.png">
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+## Diagrama de sequência: 
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+// Fase de Configuração Inicial
+ESP32 -> ESP32: setup()
+ESP32 -> Serial: Serial.begin(115200)
+ESP32 -> LCD: init() e backlight()
+ESP32 -> WiFi: WiFi.begin(ssid, password)
+ESP32 -> Ubidots: setCallback(callback)
+ESP32 -> Ubidots: setup()
+ESP32 -> Acelerometro: iniciar()
+ESP32 -> Buzzer: tone() // Em caso de erro no MPU
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+// Loop principal de execução
+loop {
+    // --- Bloco 1: Gerenciamento de Conexão e Menu ---
+    ESP32 -> Button: read(BTN_WIFI) // Verifica se o botão de WiFi foi pressionado
+    ESP32 -> WiFi: status() // Verifica o status da conexão
+    ESP32 -> Ubidots: reconnect() // Reconecta ao Ubidots se necessário
+
+    // --- Bloco 2: Lógica de Seleção de Pista ---
+    alt (!pistaSelecionada)
+        ESP32 -> Button: read(BTN_NEXT)
+        ESP32 -> LCD: mostrarPista(pistaAtual)
+
+        ESP32 -> Button: read(BTN_SELECT)
+        ESP32 -> LCD: mostrarPistaSelecionada(pistaAtual)
+    end
+
+    // --- Bloco 3: Leitura e Envio de Dados ---
+    alt (pistaSelecionada)
+        // Alterna a visualização no LCD
+        ESP32 -> Button: read(BTN_NEXT)
+
+        // Lê os sensores
+        ESP32 -> Acelerometro: ler()
+        ESP32 <- Acelerometro: Retorna valores (x, y, z)
+        ESP32 -> Piezo: readAnalog(piezoPin)
+        ESP32 <- Piezo: Retorna valor (int)
+
+        // Mostra os valores no LCD
+        ESP32 -> LCD: mostrarValoresAcelerometro() ou mostrarPiezo()
+
+        // Envia os dados para a nuvem
+        ESP32 -> Ubidots: add("Piezo", piezoValue)
+        ESP32 -> Ubidots: add("Acelerometro", mag)
+        ESP32 -> Ubidots: publish("espg5")
+    end} 
+## Vídeo de explicação sobre a arquitetura do protótipo físico: 
+(https://youtu.be/fRKBfCrH9AA)
+
+## Tabela com os componentes : 
+
+| **Imagem**                                                                                         | **Componente**                  | **Quantidade** | **Especificações Técnicas**                                                    | **Função no Sistema**                                                                          | **Conexões/Pinos**                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------- | -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| <img src="./assets/esp32.jpg" alt="ESP32 DevKit C v4" width="100">           | **ESP32 DevKit C v4**           | 1              | Microcontrolador com Wi-Fi integrado, 32 bits, 240 MHz                         | Processa os sinais dos sensores, controla as saídas (LCD e LED) e gerencia a comunicação I2C   | Alimentação: 5V e GND                                       |
+| <img src="./assets/lcd-16x2-i2c.jpg" alt="Display LCD 16x2 I2C" width="100"> | **Display LCD 16x2 I2C**        | 1              | Display de cristal líquido 16 colunas x 2 linhas, módulo I2C com endereço 0x27 | Exibe mensagens de interface para o usuário (seleção de pista, valores lidos)                  | SDA: GPIO 21, SCL: GPIO 22, VCC: 5V, GND: GND               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Next" width="100">      | **Botão Pushbutton (Next)**     | 1              | Botão táctil momentâneo, normalmente aberto                                    | Permite navegar entre as opções de pista (Paralelepípedo, Terra, Lisa)                         | GPIO 23 (com pull-up interno)                               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Select" width="100">    | **Botão Pushbutton (Select)**   | 1              | Botão táctil momentâneo, normalmente aberto                                    | Confirma a seleção da pista escolhida pelo usuário                                             | GPIO 19 (com pull-up interno)                               |
+| <img src="./assets/acelerometro.png" alt="Acelerômetro MPU6050" width="100"> | **Acelerômetro MPU6050**        | 1              | Sensor inercial com acelerômetro e giroscópio de 6 eixos, interface I2C        | Mede acelerações triaxiais do veículo para identificar eventos de Squeak & Rattle              | SDA: GPIO 21, SCL: GPIO 22, VCC: 3.3V, GND: GND             |
+| <img src="./assets/piezo.png" alt="Sensor Piezoelétrico" width="100">        | **Sensor Piezoelétrico**        | 4              | Disco piezoelétrico de 20 mm para detecção de vibração                         | Capta vibrações mecânicas convertendo-as em sinal elétrico para análise de força               | Pino analógico: GPIO 34 (ADC), VCC: 3.3V, GND: GND          |
+| <img src="./assets/led-vermelho.jpg" alt="LED Vermelho" width="100">         | **LED Vermelho**                | 1              | LED de 5mm, cor vermelha                                                       | Indicador visual que acende quando a amplitude do sensor piezo ultrapassa o limiar configurado | GPIO 25 (através de resistor limitador de corrente)         |
+| <img src="./assets/resistor.jpeg" alt="Resistor 1kΩ" width="100">            | **Resistor 1kΩ**                | 1              | Resistor de 1000Ω (1kΩ), tolerância padrão                                     | Limita a corrente que passa pelo LED, protegendo-o contra sobrecarga                           | Conectado em série com o LED no pino 25                     |
+| <img src="./assets/breadboard.jpg" alt="Breadboard" width="100">             | **Breadboard**                  | 2              | Protoboard de meia página para montagem do circuito                            | Facilita a conexão e organização dos componentes eletrônicos                                   | -                                                           |
+| <img src="./assets/jumpers.jpg" alt="Fios/Jumpers" width="100">              | **Fios/Jumpers**                | Múltiplos      | Cabos jumper macho-macho de diferentes tamanhos                                | Realizam as conexões elétricas entre os componentes                                            | -                                                           |
+|                                                                               | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
+|                                                                             | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
@@ -1137,6 +1190,22 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+### 3.4.6. Testes de Usabilidade
+
+## 1. o contexto no qual os testes foram realizados;
+Os testes foram realizados no dia 01/12/25, no Instituto de Tecnologia e Liderança, realizamos 3 testes com estudantes da faculdade. Para realizarmos os testes utilizamos apenas nosso protótipo e um notebook para ligar o esp32 e visualizar os dados no nosso dashboard (Ubidots).
+
+## 2. Problemas detectados e resultados obtidos em geral;
+Link da planilha dos testes de guerrilha: (https://docs.google.com/spreadsheets/d/15w5WvPtfcMAr8IY1HZcMrLe2DK0IBaLPpq09FHvVwhc/edit?gid=0#gid=0);
+Link do vídeo do teste de guerrilha: (https://youtu.be/EDVAgV8rUQA)
+
+Os principais problemas detectados foram a falta de especificação dos botões, tendo em vista que atualmente temos apenas dois botões, um botão seletor que alterna as opções de pista e também para alternar entre dados fornecidos pelos sensores e um botão de confirmação que serve para confirmar a opção de pista desejada. Porém como não podíamos interferir no teste, os “testers” não tinham ideia de qual botão fazia o que, depois de alguns testes eles entenderam porém não tinha nenhum indicativo que facilitasse a percepção deles. Outro problema identificado foi a visualização de dados fornecidos pelos sensores. No caso do acelerômetro tinham muitos dados na tela, o que poluiu o monitor LCD e dificultou a visualização dos usuários. Já o piezo, os dados oscilavam bastante e não emitia um valor sólido, isso confundiu o usuário porém como o piezo elétrico capta vibrações através da pressão já era esperado de não ter resultados sólidos tendo em vista que a pressão fornecida por nós não será sempre a mesma. Um último problema citado foi que para você voltar ao menu das pistas, o dispositivo tem de ser reiniciado, nós temos de reiniciar o protótipo toda vez que errarmos a pista, o que é uma falha clara.
+
+ ## 3. Próximos passos para a correção de possíveis erros e conclusão;
+Visando corrigir o problema dos botões, nós iremos implementar um indicativo visual para cada botão, quando fizermos o case (caixa onde o monitor LCD e os botões estarão inseridos), vamos indicar se aquele é o botão seletor ou o botão de confirmação. Em relação ao problema de visualização de dados, ele será absolvido, pois o monitor LCD só será utilizado para a seleção de pista (que já está clara segundo os testers), e a visualização de dados será inteiramente pela plataforma do Ubidots, onde além de mostrarmos os dados iremos transformá-los em gráficos para facilitar a visualização dos engenheiros ou qualquer pessoa que for vê-los. Iremos adicionar também um novo botão permitindo que o usuário possa voltar para o menu caso ele erre a pista, anulando o trabalho de ligar e desligar o dispositivo.  
+
+
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
