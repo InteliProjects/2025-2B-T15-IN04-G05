@@ -8,9 +8,10 @@
 
 # Detector de Ruidos
 
-## LogBait
+## Projeto: LogBait
 
-## 👨‍🎓 Integrantes:
+## Grupo: Sensoriais 
+## 👨‍🎓integrantes:
 
 - <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
 - <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
@@ -26,7 +27,7 @@
 
 - <a href="https://www.linkedin.com/in/victorbarq/">Claudio André</a>
 
-### Instrutores
+### Instrutores: 
 
 - <a href="https://www.linkedin.com/in/victorbarq/">Bruna Mayer</a>
 - <a href="https://www.linkedin.com/in/victorbarq/">Rafael Ricado</a>
@@ -54,10 +55,11 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Instalação
 
-Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
+Instalação das seguintes bibliotecas: Adafruit e Liquidcrystal.
+Instalações dos drivers para a comunicação com o ESP32. 
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
-
+Link do manual de instruções: (https://docs.google.com/document/d/1uzrfyhp44b8oFcRcORRH1PKGBBB9r39S4-klwahfHSs/edit?tab=t.0)
+Link do tutorial para instalação dos drivers: https://www.robocore.net/tutoriais/instalando-driver-do-nodemcu?gad_source=1&gad_campaignid=16509321328&gbraid=0AAAAADzrkI44NFIcXXTv46q4yJfkOaJMv&gclid=Cj0KCQiArt_JBhCTARIsADQZaynXa19g5V-AdgLIlt52JkmtfIZOd6-_FEJ2Tds3lBXRJjw26NC2KuUaAjo0EALw_wcB)
 ## 🗃 Histórico de lançamentos
 
 - ## 0.5.0 - 24/10/2023
