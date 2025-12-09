@@ -69,3 +69,19 @@ Link do tutorial para instalação dos drivers: https://www.robocore.net/tutoria
 - ## 0.1.0 - XX/XX/2023
 
 ## 📋 Licença/License
+Este projeto é licenciado sob os termos da **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+
+Você é livre para:
+- **Compartilhar** — copiar e redistribuir o material em qualquer suporte ou formato;
+- **Adaptar** — remixar, transformar e criar a partir do material para qualquer fim, mesmo que comercial.
+
+Desde que respeite os seguintes termos:
+- **Atribuição** — você deve dar o devido crédito, fornecer um link para a licença e indicar se foram feitas alterações. Você deve fazê-lo em qualquer maneira razoável, mas não de forma que sugira que o licenciante endossa você ou o seu uso.
+
+Atribuição sugerida para este projeto:
+
+> Este projeto foi desenvolvido por **Inteli – Instituto de Tecnologia e Liderança** e pelo grupo "Log Bait" composto pelos estudantes:  
+> **Eduardo Jesus, Lucas Pomin, João Agmont, Leandro Filho, Lucas Lopes,  
+> Leonardo Corbi e Guilherme Schmidt**, sob a licença  
+> **Creative Commons Attribution 4.0 International (CC BY 4.0)**.  
+> Para mais informações consulte [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/).
