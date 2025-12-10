@@ -53,14 +53,16 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 - <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto, incluindo firmware, notebooks, backend e frontend, se aplicáveis.
 
-- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+- <b>README.md</b>: Arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+
+- <b>Firmware</b>: Contém o arquivo .ino, dando acesso ao nossa versão final do código. 
 
 ## 🔧 Instalação
 
 Instalação das seguintes bibliotecas: Adafruit e Liquidcrystal.
 Instalações dos drivers para a comunicação com o ESP32. 
 
-Link do manual de instruções: (https://docs.google.com/document/d/1uzrfyhp44b8oFcRcORRH1PKGBBB9r39S4-klwahfHSs/edit?tab=t.0)
+Link do manual de instruções:  (https://docs.google.com/document/d/1uzrfyhp44b8oFcRcORRH1PKGBBB9r39S4-klwahfHSs/edit?tab=t.0)
 Link do tutorial para instalação dos drivers: https://www.robocore.net/tutoriais/instalando-driver-do-nodemcu?gad_source=1&gad_campaignid=16509321328&gbraid=0AAAAADzrkI44NFIcXXTv46q4yJfkOaJMv&gclid=Cj0KCQiArt_JBhCTARIsADQZaynXa19g5V-AdgLIlt52JkmtfIZOd6-_FEJ2Tds3lBXRJjw26NC2KuUaAjo0EALw_wcB)
 ## 🗃 Histórico de lançamentos
 
