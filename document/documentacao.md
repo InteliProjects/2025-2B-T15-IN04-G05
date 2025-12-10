@@ -1180,11 +1180,195 @@ O protótipo físico integra comunicação MQTT com a plataforma Ubidots para tr
 - O debounce de 200ms nos botões previne leituras múltiplas acidentais, melhorando a experiência do usuário.
 - A magnitude do acelerômetro é calculada e publicada, fornecendo uma medida unificada da intensidade de vibração, complementando os valores individuais de X, Y e Z exibidos localmente.
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (Online) (Sprint 4)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+Nesta seção, o protótipo físico da solução, LogBait, foi submetido a testes integrados para validar a robustez do sistema IoT em cenários reais de aplicação na pista de testes da Renault. O foco não foi apenas mostrar os casos de sucesso, mas na resiliência do dispositivo frente a falhas de hardware e conectividade, garantindo que os dados de Squeak & Rattle sejam preservados ou que o piloto seja alertado em caso de erro.
+
+#### 3.4.4.1. Evidências do Protótipo
+
+Abaixo, registram-se as evidências visuais do hardware em operação e o reflexo dos dados no painel de controle remoto.
+
+| Protótipo Físico Integrado | Dashboard de Telemetria (Ubidots) |
+| :---: | :---: |
+| ![Foto do Protótipo](./assets/foto_prototipo.jpg) | ![Dashboard Ubidots](./assets/print_ubidots.jpg) |
+| *Hardware montado com sensores e display ativos* | *Visualização de dados de vibração e aceleração* |
+
+#### 3.4.4.2. Detalhamento dos Testes Realizados
+
+A validação foi segmentada em quatro grupos funcionais: **Inicialização**, **Conectividade IoT**, **Experiência do Usuário (UX)** e **Robustez e Falhas**.
+
+**Grupo A: Inicialização e Setup**
+
+Testes focados na integridade do hardware e estabelecimento de condições iniciais.
+
+**CT-003-01: Inicialização do Sistema com MQTT**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | ESP32 conectado à alimentação [E5], WiFi disponível. |
+| **Procedimento** | Conectar a alimentação e observar a sequência de boot no display [S1] e Serial. |
+| **Resultado Esperado** | Exibir "MPU6050 OK!", estabelecer conexão WiFi e iniciar loop de envio. |
+| **Observações** | O sistema completou a sequência de boot em 4 segundos. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-01.png" alt="Diagrama de Sequência UML - Inicialização" width="auto"><br>
+  <em>Figura 1: Fluxo de inicialização e handshake com periféricos</em>
+</p>
+
+**CT-003-07: Falha na Inicialização do MPU6050 (Hardware)**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Sensor MPU6050 [E3] desconectado ou com falha simulada. |
+| **Procedimento** | Tentar inicializar o sistema conectando a alimentação. |
+| **Resultado Esperado** | O sistema deve identificar a falha crítica e bloquear a operação insegura. |
+| **Observações** | O display exibiu "Erro MPU6050!", impedindo a coleta de dados espúrios. |
+| **Status** | **APROVADO (Teste de Falha)** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-07.png" alt="Diagrama de Sequência UML - Falha de Hardware" width="auto"><br>
+  <em>Figura 2: Fluxo de tratamento de erro crítico de sensor</em>
+</p>
+
+---
+
+**Grupo B: Conectividade e Telemetria (IoT)**
+
+Testes referentes à transmissão de dados para a nuvem e manutenção da conexão.
+
+**CT-003-02: Publicação Periódica de Dados**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Sistema operacional, WiFi conectado, Dashboard aberto. |
+| **Procedimento** | Operar o sistema por 30 segundos observando o Ubidots. |
+| **Resultado Esperado** | Atualizações de payload JSON a cada 3 segundos. |
+| **Observações** | Gráficos plotados com latência média de 1.5s. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-02.png" alt="Diagrama de Sequência UML - Publicação Periódica" width="auto"><br>
+  <em>Figura 3: Loop principal de coleta e envio MQTT</em>
+</p>
+
+**CT-003-06: Reconexão Automática (Resiliência de Rede)**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Sistema conectado e transmitindo dados. |
+| **Procedimento** | Interromper o sinal WiFi (desligar AP) por 10s e restabelecer. |
+| **Resultado Esperado** | O sistema deve detectar a desconexão, tentar reconectar e retomar o envio automaticamente. |
+| **Observações** | Houve pausa no gráfico, seguida de preenchimento após a reconexão automática. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-06.png" alt="Diagrama de Sequência UML - Reconexão Automática" width="auto"><br>
+  <em>Figura 4: Fluxo de recuperação de conexão WiFi</em>
+</p>
+
+**CT-003-10: Estabilidade de Longa Duração**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Sistema em operação contínua. |
+| **Procedimento** | Manter o sistema ativo por 5 minutos com estímulos variados. |
+| **Resultado Esperado** | Ausência de travamentos ou *memory leaks* (estouro de memória). |
+| **Observações** | O sistema manteve a taxa de envio estável durante todo o período. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-10.png" alt="Diagrama de Sequência UML - Estabilidade" width="auto"><br>
+  <em>Figura 5: Verificação de estabilidade temporal</em>
+</p>
+
+---
+
+**Grupo C: Experiência do Usuário (UX)**
+
+Testes focados na interação do piloto com a interface física do dispositivo.
+
+**CT-003-03: Seleção e Navegação entre Pistas**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Menu inicial exibido no [S1]. |
+| **Procedimento** | Utilizar botão NEXT para navegar e o botão SELECT para confirmar a pista. |
+| **Resultado Esperado** | Atualização imediata do texto no display e confirmação da seleção. |
+| **Observações** | Interface responsiva. Variável de contexto atualizada corretamente. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-03.png" alt="Diagrama de Sequência UML - Seleção de Pista" width="auto"><br>
+  <em>Figura 6: Máquina de estados do menu de seleção</em>
+</p>
+
+**CT-003-04: Alternância de Visualização**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Pista já selecionada. |
+| **Procedimento** | Pressionar botão [E2] para alternar o modo de exibição. |
+| **Resultado Esperado** | Alternar entre o nome da pista e os valores brutos dos sensores (XYZ). |
+| **Observações** | Permite ao engenheiro verificar o funcionamento dos sensores em campo. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-04.png" alt="Diagrama de Sequência UML - Alternância de Tela" width="auto"><br>
+  <em>Figura 7: Fluxo de troca de visualização no display</em>
+</p>
+
+---
+
+**Grupo D: Sensores, Robustez e Cenários de Fracasso**
+
+Simulação de condições extremas do ambiente veicular para garantir a integridade dos dados.
+
+**CT-003-05: Ativação do LED por Limiar (Piezo)**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Sensor Piezo [E4] e LED [S2] conectados. |
+| **Procedimento** | Aplicar toque leve (<2000) e batida forte (≥2000) no sensor. |
+| **Resultado Esperado** | LED acende apenas na batida forte, indicando superação do limiar de ruído. |
+| **Observações** | O LED atuou corretamente como gatilho visual de severidade. |
+| **Status** | **APROVADO** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-05.png" alt="Diagrama de Sequência UML - Ativação LED(Azul)" width="auto"><br>
+  <em>Figura 8: Lógica condicional de hardware para alerta visual</em>
+</p>
+
+**CT-003-08: Operação com Display Instável (Robustez)**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Simulação de mau contato no barramento I2C do display. |
+| **Procedimento** | Movimentar o conector ou desconectar o display durante a operação. |
+| **Resultado Esperado** | **Continuidade de Negócio:** Os dados devem continuar sendo enviados à nuvem mesmo sem feedback local. |
+| **Observações** | O display falhou visualmente, mas o Dashboard Ubidots continuou recebendo dados, preservando a missão crítica. |
+| **Status** | **APROVADO (Teste de Robustez)** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-08.png" alt="Diagrama de Sequência UML - Falha de Display" width="auto"><br>
+  <em>Figura 9: Priorização da telemetria sobre a interface local</em>
+</p>
+
+
+**CT-003-12: Latência de Rede Elevada**
+
+| Parâmetro | Descrição |
+| :--- | :--- |
+| **Configuração** | Veículo longe do ponto de acesso (Sinal fraco). |
+| **Procedimento** | Simular rede com ping elevado (> 2000ms). |
+| **Resultado Esperado** | O loop principal de coleta de dados não deve ser bloqueado pela espera da rede. |
+| **Observações** | Houve atraso na atualização da nuvem, mas a interface local permaneceu fluida (assincronismo). |
+| **Status** | **APROVADO (Teste de Estresse)** |
+
+<p align="center">
+  <img src="assets/diagramas/CT-003-12.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
+  <em>Figura 10: Comportamento assíncrono em rede instável</em>
+</p>
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
