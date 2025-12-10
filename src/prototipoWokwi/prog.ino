@@ -4,6 +4,9 @@
 #include <Adafruit_Sensor.h>
 #include <WiFi.h>
 #include "UbidotsEsp32Mqtt.h"
+#include "FS.h"
+#include "SD.h"
+#include "SPI.h"
 
 // -------------------------
 // Ubidots
@@ -12,6 +15,7 @@ const char *UBIDOTS_TOKEN = "BBUS-RV4Khr5C0s2Ml6L6KpbzqqEumISGb2";
 #define DEVICE_LABEL "espg5"
 #define VARIABLE_LABEL1 "Piezo"
 #define VARIABLE_LABEL2 "Acelerometro"
+
 
 Ubidots ubidots(UBIDOTS_TOKEN);
 
@@ -39,6 +43,12 @@ const int BTN_SELECT = 19;
 const int BUZZER_PIN = 4;
 const int piezoPin = 34;
 
+// Pinos para o microSD
+#define HSPI_SCK 14
+#define HSPI_MISO 12
+#define HSPI_MOSI 13
+#define HSPI_CS 15
+
 unsigned long debounceNext = 0;
 unsigned long debounceSelect = 0;
 unsigned long debounceWifi = 0;
@@ -58,6 +68,9 @@ float accelX, accelY, accelZ;
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 Adafruit_MPU6050 mpu;
+
+SPIClass hspi(HSPI);
+const char* dataFile = "/dados.csv";
 
 // -------------------------
 // Classe Acelerometro
@@ -162,6 +175,61 @@ void mostrarPiezo() {
   lcd.print(valor);
 }
 
+// Funções para SD
+//Salvar dados no microSD
+void salvarDados(unsigned long tempo, int piezo, float mag) {
+  File file = SD.open(dataFile, FILE_APPEND);
+  if (file) {
+    file.printf("%lu,%d,%.2f\n", tempo, piezo, mag);
+    file.close();
+    Serial.println("Dados salvos no SD");
+  } else {
+    Serial.println("Erro ao abrir arquivo no SD");
+  }
+}
+
+// Envia backlog do SD para Ubidots e limpa o arquivo
+void enviarBacklog() {
+  File file = SD.open(dataFile, FILE_READ);
+  if (!file) {
+    Serial.println("Nenhum backlog no SD");
+    return;
+  }
+  while (file.available()) {
+    String linha = file.readStringUntil('\n');
+    if (linha.length() == 0) continue;
+
+
+    int comma1 = linha.indexOf(',');
+    int comma2 = linha.lastIndexOf(',');
+    if (comma1 == -1 || comma2 == -1) continue;
+
+    int piezo = linha.substring(comma1 + 1, comma2).toInt();
+    float mag = linha.substring(comma2 + 1).toFloat();
+
+    ubidots.add(VARIABLE_LABEL1, piezo);
+    ubidots.add(VARIABLE_LABEL2, mag);
+    ubidots.publish(DEVICE_LABEL);
+    delay(100);
+  }
+
+  file.close();
+  SD.remove(dataFile);
+  Serial.println("Backlog enviado e arquivo limpo");
+}
+
+// Teste do sd
+void testeSD() {
+  File f = SD.open("/teste.txt", FILE_WRITE);
+  if (!f) {
+    Serial.println("Erro ao criar teste.txt");
+    return;
+  }
+
+  f.println("Arquivo criado");
+  f.close();
+  Serial.println("Teste concluído: teste.txt criado");
+}
 // -------------------------
 // SETUP
 // -------------------------
@@ -176,6 +244,26 @@ void setup() {
   lcd.print("Inicializando...");
   delay(1000);
 
+  //Inicializando SD
+  lcd.clear();
+  lcd.print("SD Card...");
+  hspi.begin(HSPI_SCK, HSPI_MISO, HSPI_MOSI, HSPI_CS);
+  if (!SD.begin(HSPI_CS, hspi)) {
+    lcd.clear();
+    lcd.print("SD FALHOU!");
+    Serial.println("Falha ao montar SD");
+    delay(2000);
+  } else {
+    lcd.clear();
+    lcd.print("SD OK!");
+    Serial.println("SD montado");
+    delay(800);
+  }
+// Teste do microSD
+if (SD.begin(HSPI_CS, hspi)) {
+  Serial.println("SD OK");
+  testeSD();
+}
   // -------------------------
   // CORREÇÃO: WiFi com timeout
   // -------------------------
@@ -346,23 +434,33 @@ void loop() {
         mostrarPiezo();
     }
 
-    // envia para Ubidots
+    // Coleta dados dos sensores
+    acelerometro.ler();
+    float mag = magnitude(
+      acelerometro.getX(),
+      acelerometro.getY(),
+      acelerometro.getZ()
+    );
+
+    int piezoValue = analogRead(piezoPin);
+    unsigned long tempoAtual = millis();
+
+    // envia para Ubidots ou salva no SD
     static unsigned long ultimoEnvio = 0;
-    if (wifiOn && WiFi.status() == WL_CONNECTED && millis() - ultimoEnvio >= 300) {
+    if (millis() - ultimoEnvio >= 300) {
       ultimoEnvio = millis();
 
-      acelerometro.ler();
-      float mag = magnitude(
-        acelerometro.getX(),
-        acelerometro.getY(),
-        acelerometro.getZ()
-      );
+      if (wifiOn && WiFi.status() == WL_CONNECTED && ubidots.connected()) {
+        enviarBacklog();
 
-      int piezoValue = analogRead(piezoPin);
-
-      ubidots.add(VARIABLE_LABEL1, piezoValue);
-      ubidots.add(VARIABLE_LABEL2, mag);
-      ubidots.publish(DEVICE_LABEL);
+        ubidots.add(VARIABLE_LABEL1, piezoValue);
+        ubidots.add(VARIABLE_LABEL2, mag);
+        ubidots.publish(DEVICE_LABEL);
+        Serial.println("Dados enviados para Ubidots");
+      } else {
+        // Salva no SD se não conectado
+        salvarDados(tempoAtual, piezoValue, mag);
+      }
     }
   }
 
