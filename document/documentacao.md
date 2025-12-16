@@ -1400,7 +1400,53 @@ As figuras a seguir apresentam a versão final do protótipo físico e o dashboa
 // FALTA FOTOS DOS CASOS DE TESTE
 Os fluxos descritos nos casos de teste CT-001 a CT-010 são representados nos diagramas de sequência UML apresentados na Seção 3.4.5.3, os quais detalham o comportamento do sistema durante a inicialização, operação normal, falhas de conectividade e interação do usuário.
 
-#### 3.4.5.3
+#### 3.4.5.3 Visão Geral do Sistema Atualizado 
+O objetivo dessa subseção é apresentar a estrutura lógica do sistema final, destacando os principais componentes de hardware e software e suas responsabilidades.
+
+Evidenciado pelo seguinte diagrama:
+
+<p align="center">
+  <img src="assets/Diagrama-3.4.5.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
+  <em>Figura 1: Diagrama UML do uso do sistema</em>
+</p>
+
+O diagrama UML final apresentado descreve a arquitetura lógica do sistema embarcado baseado no ESP32. O microcontrolador atua como elemento central, sendo responsável por inicializar os módulos, coordenar a coleta de dados e gerenciar a interação entre sensores, interface do usuário e comunicação IoT.
+
+
+| Classe| Responsabilidade |
+| :--- | :--- |
+| ESP32 | Atua como controlador central do sistema, sendo responsável pela inicialização dos módulos, coordenação da coleta de dados e gerenciamento do fluxo principal da aplicação.|
+| DataCollector |	Realiza a coleta contínua dos dados provenientes dos sensores de aceleração e vibração, organizando-os para exibição, transmissão ou armazenamento. |
+| Sensor (MPU/Piezo) |	Responsável pela leitura e verificação dos sensores físicos, fornecendo dados de aceleração e vibração ao sistema. |
+| WiFiManager |	Gerencia a conexão com a rede Wi-Fi, controla tentativas de reconexão e realiza o envio de dados via protocolo MQTT. |
+| MicroSD |	Responsável pela inicialização do cartão MicroSD e pelo armazenamento local dos dados quando não há conectividade Wi-Fi. |
+| UserInterface |	Gerencia a interação com o usuário por meio dos botões físicos, permitindo a navegação e seleção de pistas.
+| Display |	Exibe mensagens de status, erros e informações de seleção de pista/sensores para o usuário. |
+| LED |	Fornece feedback visual sobre o estado do sistema, incluindo status de Wi-Fi e seleção de pista. |
+| Buzzer |	Emite alertas sonoros em situações de falha crítica, como ausência de sensores. |
+
+Por fim, os fluxos representados neste diagrama UML dão suporte direto aos casos de teste descritos na Seção 3.4.5.2, especialmente aqueles relacionados à inicialização do sistema, coleta de dados, conectividade Wi-Fi, armazenamento no MicroSD, seleção de pista e sinalização de falhas.
+
+#### 3.4.5.4 Vídeos e Testes
+
+**CT-009** - Vídeo demonstrando caso de teste: 
+
+Diagrama:
+<p align="center">
+  <img src="assets/Diagrama-CT001.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
+  <em>Figura 2: Diagrama UML do caso de teste 9</em>
+</p>
+O diagrama de sequência representa o fluxo de inicialização do sistema quando ocorre falha na comunicação com os sensores MPU ou Piezo, resultando no acionamento do buzzer como alerta sonoro e na exibição de mensagem de erro ao usuário. <br>
+
+<br>**CT-010** - Vídeo demonstrando caso de teste:
+
+Diagrama:
+<p align="center">
+  <img src="assets/Diagrama-CT010.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
+  <em>Figura 2: Diagrama UML do caso de teste 10</em>
+</p>
+Este diagrama de sequência ilustra o comportamento do sistema quando o cartão MicroSD não é detectado durante a inicialização, ocasionando a sinalização de erro no display e o bloqueio do armazenamento local de dados.
+
 
 ### 3.4.6. Testes de Usabilidade
 
