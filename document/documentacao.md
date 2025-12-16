@@ -1193,7 +1193,20 @@ Abaixo, registram-se as evidências visuais do hardware em operação e o reflex
 | ![Foto do Protótipo](./assets/foto_prototipo.jpg) | ![Dashboard Ubidots](./assets/print_ubidots.jpg) |
 | *Hardware montado com sensores e display ativos* | *Visualização de dados de vibração e aceleração* |
 
-#### 3.4.4.2. Detalhamento dos Testes Realizados
+#### 3.4.4.2. Tabela de Componentes do Protótipo
+
+Abaixo, apresentamos os componentes físicos utilizados no dispositivo, explicando de forma direta qual o papel de cada um no funcionamento do sistema LogBait.
+
+| Componente | Funcionalidade Prática | Imagem |
+| :--- | :--- | :---: |
+| **ESP32 DevKit V1** | É o "cérebro" do sistema. Ele processa todas as informações, controla os sensores e é responsável por enviar os dados coletados para a internet (Nuvem) via WiFi. | ![ESP32](./assets/comp_esp32.jpg) |
+| **Acelerômetro (MPU6050)** | Sensor que detecta o movimento e a inclinação do veículo. Ele é fundamental para medir a intensidade das vibrações contínuas enquanto o carro passa pela pista de testes. | ![MPU6050](./assets/comp_mpu6050.jpg) |
+| **Sensor Piezoelétrico** | Funciona como um detector de impactos e batidas. Ele é muito sensível e serve para captar choques secos e ruídos agudos (o "Squeak") que ocorrem na estrutura. | ![Piezo](./assets/comp_piezo.jpg) |
+| **Display LCD 16x2 (I2C)** | A tela de comunicação com o piloto. Ela mostra mensagens essenciais em texto, como "WiFi Conectado", qual pista foi escolhida e avisa se houver algum erro, dispensando o uso de computador. | ![Display LCD](./assets/comp_lcd.jpg) |
+| **Botões de Comando** | Controles físicos que permitem ao piloto interagir com o sistema. Um botão serve para navegar entre as opções do menu e o outro para confirmar a escolha da pista e ainda outro para reconectar ao wifi. | ![Botões](./assets/comp_botoes.jpg) |
+| **LED's Indicador** | Um serve para quando recebe captação do piezo eletrico, mostrando que o mesmo funciona(azul). Os outros dois (vermelho e verde) para quando uma pista está ou não selecionada. E ainda um outro (amarelo) para mostrar o Wifi conectado. | ![LED](./assets/comp_led.jpg) |
+
+#### 3.4.4.3. Detalhamento dos Testes Realizados
 
 A validação foi segmentada em quatro grupos funcionais: **Inicialização**, **Conectividade IoT**, **Experiência do Usuário (UX)** e **Robustez e Falhas**.
 
