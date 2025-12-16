@@ -1375,6 +1375,33 @@ Simulação de condições extremas do ambiente veicular para garantir a integri
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+Nesta Sprint final, o foco desta etapa foi validar o sistema como produto final, garantindo estabilidade, rastreabilidade dos fluxos de uso, clareza na modelagem UML e coerência entre hardware, software embarcado e dashboard. As principais modificações incluem a adição de uma case para o protótipo, que facilita o uso do mesmo, garantindo também maior durabilidade e eficiência do uso dos sensores como o piezo elétrico.
+
+Foram revisadas as situações de uso do sistema, atualizados os diagramas UML de sequência para refletir o comportamento final do firmware e executados testes finais de verificação funcional e robustez, comprovando o correto funcionamento do protótipo em condições reais de operação.
+
+#### 3.4.5.1 Evidências do protótipo final
+As figuras a seguir apresentam a versão final do protótipo físico e o dashboard definitivo no Ubidots, utilizados como referência para validação do sistema.
+
+#### 3.4.5.2 Situações de uso Revisadas
+
+| # | Objetivo | Procedimento | Resultado Esperado | Status 
+| :--- | :--- | :--- | :--- | :---| 
+| **CT-001** | Validar coleta contínua de dados (aceleração e força)| 1. Ligar o sistema e aguardar inicialização. <br> 2. Movimentar sensores. <br>3. Observar os dados na tela | Dados de aceleração e piezo devem ser coletados e exibidos continuamente.| Passou
+| **CT-002** | Validar conexão Wi-Fi| 1. Ligar o dispositivo. <br>2. Observar o LED Wi-Fi. | LED Wi-Fi pisca ao conectar, acende quando conectado e apaga quando sem conexão. | Passou
+| **CT-003** | Validar publicação de dados via MQTT| 1. Conectar ao Wi-Fi. <br>2. Observar no Ubidots. <br>3. Verificar atualização dos dados. | Dados de aceleração e piezo devem ser publicados no Ubidots e aparecer corretamente no dashboard.| Passou
+| **CT-004** | Validar armazenamento no MicroSD | 1. Desligar Wi-Fi. <br>2. Observar se dados são salvos no MicroSD. <br>3. Verificar no PC se os dados estão salvos corretamente.| Dados são salvos corretamente no MicroSD, com timestamp, ID e valores de aceleração e piezo.| Passou
+| **CT-005** |Validar integridade e rastreabilidade dos dados| 1. Coletar dados. <br>2. Salvar no MicroSD ou enviar via MQTT. <br>3. Verificar se os dados contêm timestamp, ID, e valores completos. | Dados devem conter informações completas de rastreabilidade, como timestamp e ID do dispositivo. | Passou
+| **CT-006** | Validar seleção de pista | 1. Ligar o sistema. <br>2. Navegar pelas pistas com botão NEXT. <br>3. Confirmar com SELECT. | LED de pista selecionada acende e sistema entra em modo de coleta. | Passou |
+| **CT-007** | Validar retorno ao menu de pistas | 1. Selecionar uma pista. <br>2. Pressionar SELECT novamente. | Sistema retorna à tela de seleção de pistas sem reinicialização. | Passou |
+| **CT-008** | Validar feedback visual dos LEDs | 1. Inicializar sistema sem pista. <br>2. Selecionar pista. <br>3. Conectar Wi-Fi. | LED de pista selecionada apaga quando uma pista é confirmada, LED Wi-Fi acende quando o dispositivo estiver conectado à rede. | Passou |
+| **CT-009** | Validar alerta sonoro por falha de sensor | 1. Inicializar sistema sem MPU ou Piezo. | Quando o sistema for inicializado sem os sensores MPU ou Piezo conectados, o buzzer deve ser acionado para alertar o usuário de que houve uma falha de sensor. | Passou |
+| **CT-010** | Validar comportamento sem MicroSD | 1. Inicializar sistema sem cartão SD. | Sistema sinaliza falha e bloqueia salvamento local. | Passou |
+
+// FALTA FOTOS DOS CASOS DE TESTE
+Os fluxos descritos nos casos de teste CT-001 a CT-010 são representados nos diagramas de sequência UML apresentados na Seção 3.4.5.3, os quais detalham o comportamento do sistema durante a inicialização, operação normal, falhas de conectividade e interação do usuário.
+
+#### 3.4.5.3
+
 ### 3.4.6. Testes de Usabilidade
 
 ## 1. o contexto no qual os testes foram realizados;
