@@ -1464,7 +1464,7 @@ Este diagrama de sequência ilustra o comportamento do sistema quando o cartão 
 
 ### 3.4.6. Testes de Usabilidade
 
-## 1. o contexto no qual os testes foram realizados;
+## 1. Contexto no qual os testes foram realizados;
 Os testes foram realizados no dia 01/12/25, no Instituto de Tecnologia e Liderança, realizamos 3 testes com estudantes da faculdade. Para realizarmos os testes utilizamos apenas nosso protótipo e um notebook para ligar o esp32 e visualizar os dados no nosso dashboard (Ubidots).
 
 ## 2. Problemas detectados e resultados obtidos em geral;
@@ -1480,7 +1480,15 @@ Visando corrigir o problema dos botões, nós iremos implementar um indicativo v
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+&emsp; Durante o desenvolvimento deste projeto, foi implementado um sistema IoT embarcado aplicado a veículos de teste, com foco na detecção, quantificação e análise objetiva de eventos de Squeak and Rattle (S&R). A solução integra sensores acelerométricos e piezoelétricos instalados no cockpit e amortecedor, possibilitando a aquisição contínua de dados de aceleração e força durante ensaios de pista, bem como sua disponibilização para análise local e remota por meio de uma plataforma platform as a service.
+
+&emsp; Os testes realizados demonstraram que o sistema atende de forma consistente aos objetivos propostos. A inicialização do dispositivo, a comunicação IoT via protocolo MQTT, a publicação periódica de dados, a visualização no Ubidots e a interação por meio da interface física apresentaram funcionamento estável e confiável. A frequência de publicação configurada em intervalos de três segundos mostrou-se adequada, equilibrando atualização em tempo quase real, consumo de recursos e largura de banda, conforme observado nos testes de telemetria e estabilidade de longa duração.
+
+&emsp;Juntamente, os testes de falha evidenciaram a robustez do sistema em cenários adversos. A detecção de falha crítica do sensor acelerométrico impede a operação insegura do sistema, não recolhendo dados inexistentes ou duvidosos. Da mesma forma, a manutenção da coleta e transmissão de informações mesmo diante de instabilidades no display local demonstra resiliência operacional, característica essencial em ambientes automotivos experimentais. A reconexão automática após perda temporária de conectividade Wi-Fi confirmou a confiabilidade da arquitetura IoT adotada.
+
+&emsp;Os Requisitos Funcionais definidos foram validados experimentalmente, abrangendo desde a aquisição simultânea dos sinais dinâmicos até a visualização gráfica dos dados ao longo do tempo. De forma complementar, os Requisitos Não Funcionais asseguraram aspectos críticos de qualidade, como confiabilidade operacional, rastreabilidade das medições, segurança das informações, conformidade com as políticas internas da Renault e aderência à LGPD. A parametrização do sistema e sua operação dentro de limites seguros de alimentação reforçam a adequação do protótipo ao contexto de testes veiculares.
+
+&emsp;Diante dos resultados obtidos, conclui-se que a solução desenvolvida constitui um Produto Mínimo Viável funcional e tecnicamente consistente, capaz de apoiar os processos de teste de ruídos e vibrações da Renault por meio de dados quantitativos e rastreáveis. Recomenda-se utilizar melhores sensores e, se possível, melhores componentes em geral, além de materiais de mais resistente comparados aos velcros e o case. O uso do Manual de Instruções para qualaquer dúvida sobre montagem, instalação, operação, discarte do IoT e casos de erros do protótipo será essencial para sanar quaisquer dúvidas.
 
 ## <a name="c5"></a>5. Referências
 
