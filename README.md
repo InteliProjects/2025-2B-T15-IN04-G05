@@ -85,7 +85,12 @@ Desde que respeite os seguintes termos:
 Atribuição sugerida para este projeto:
 
 > Este projeto foi desenvolvido por **Inteli – Instituto de Tecnologia e Liderança** e pelo grupo "Log Bait" composto pelos estudantes:  
-> **Eduardo Jesus, Lucas Pomin, João Agmont, Leandro Filho, Lucas Lopes,  
-> Leonardo Corbi e Guilherme Schmidt**, sob a licença  
+> - <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
+- <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
+- <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a>
+- <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Lucas Lopes</a>
+- <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a>
+- <a href="https://www.linkedin.com/in/victorbarq/">Guilherme Schmidt</a>, sob a licença  
 > **Creative Commons Attribution 4.0 International (CC BY 4.0)**.  
 > Para mais informações consulte [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/).
