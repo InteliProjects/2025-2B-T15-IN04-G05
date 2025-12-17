@@ -1,4 +1,4 @@
-# Documentação IoTDoc - Módulo 4 - Inteli
+https://github.com/Inteli-College/2025-2B-T15-IN04-G05/pull/58#issue-3739160441# Documentação IoTDoc - Módulo 4 - Inteli
 
 ## LogBait
 
@@ -1193,7 +1193,7 @@ Abaixo, registram-se as evidências visuais do hardware em operação e o reflex
 | ![Foto do Protótipo](assets\prototipo.jpeg) | ![Dashboard Ubidots](assets\dashboard.jpeg) |
 | *Hardware montado com sensores e display ativos* | *Visualização de dados de vibração e aceleração* |
 
-Para entender melhor nosso projeto e todda sua funcionalidade de maneira mais visual, [clique aqui](https://youtu.be/qpUwo_N_kRg?si=Nnk9XxeWt1GTEMBb) para acessar o vídeo demonstrativo deste prototipo.
+Para entender melhor nosso projeto e toda sua funcionalidade de maneira mais visual, [clique aqui](https://youtu.be/qpUwo_N_kRg?si=Nnk9XxeWt1GTEMBb) para acessar o vídeo demonstrativo deste prototipo.
 
 #### 3.4.4.2. Tabela de Componentes do Protótipo
 
