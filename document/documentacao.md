@@ -1193,6 +1193,8 @@ Abaixo, registram-se as evidências visuais do hardware em operação e o reflex
 | ![Foto do Protótipo](assets\prototipo.jpeg) | ![Dashboard Ubidots](assets\dashboard.jpeg) |
 | *Hardware montado com sensores e display ativos* | *Visualização de dados de vibração e aceleração* |
 
+Para entender melhor nosso projeto e todda sua funcionalidade de maneira mais visual, [clique aqui](https://youtu.be/qpUwo_N_kRg?si=Nnk9XxeWt1GTEMBb) para acessar o vídeo demonstrativo deste prototipo.
+
 #### 3.4.4.2. Tabela de Componentes do Protótipo
 
 Abaixo, apresentamos os componentes físicos utilizados no dispositivo, explicando de forma direta qual o papel de cada um no funcionamento do sistema LogBait.
