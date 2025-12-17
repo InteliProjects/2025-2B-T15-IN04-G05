@@ -1480,7 +1480,7 @@ Visando corrigir o problema dos botões, nós iremos implementar um indicativo v
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+
 
 ## <a name="c5"></a>5. Referências
 
