@@ -84,8 +84,8 @@ Desde que respeite os seguintes termos:
 
 Atribuição sugerida para este projeto:
 
-> Este projeto foi desenvolvido por **Inteli – Instituto de Tecnologia e Liderança** e pelo grupo "Log Bait" composto pelos estudantes:  
-> - <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
+> Este projeto foi desenvolvido por **Inteli – Instituto de Tecnologia e Liderança** e pelo grupo "Log Bait" composto pelos estudantes: 
+- <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
 - <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
 - <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a>
 - <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a>
