@@ -644,7 +644,7 @@ A seguir apresenta-se o Mapa de Jornada do Consumidor:
 
 <div align="center">
 
-<sub>Figura 10: Storyboard da Persona Juliana Martins - Digitalizado (Piloto de Testes) </sub>
+<sub>Figura X: Storyboard da Persona Juliana Martins - Digitalizado (Piloto de Testes) </sub>
 
    <img src="./assets/storyboard-digitalizado.png">
 
@@ -806,7 +806,7 @@ Com isso em vista nosso grupo resolveu separar a arquitetura da solução em dua
 
 <div align="center">
 
-<sub>Figura 10: Arquiteura da Solução Física</sub>
+<sub>Figura X: Arquiteura da Solução Física</sub>
 
 <img src="./assets/ArquiteturaDaSoluçãoFisica.jpg">
 
@@ -848,7 +848,7 @@ Com isso em vista nosso grupo resolveu separar a arquitetura da solução em dua
 
 <div align="center">
 
-<sub>Figura 10: Arquiteura da Solução Back-end</sub>
+<sub>Figura X: Arquiteura da Solução Back-end</sub>
 
 <img src="./assets/ArquiteturaDaSoluçãoBack.jpg">
 
@@ -956,11 +956,114 @@ loop {
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+Essa sessão existe para melhorar a 3.3.3, portanto dessa forma irei mencionar e explicar as mudanças que ocorreram de uma sessão para a outra. Na sessão 3.3.3 o que fizemos foi um infográfico da solução. Diferentemente da 3.3.5 que iremos apresentar é um diagrama UML. 
+Diagrama UML (Unified Modeling Language) é uma linguagem padronizada de modelagem visual que permite representar estruturas, comportamentos e interações de sistemas complexos por meio de diversos tipos de diagramas, como de classes, sequências e casos de uso, facilitando a comunicação entre stakeholders e o desenvolvimento de software. Essa abordagem é especialmente relevante para explicar soluções IoT, pois lida com a heterogeneidade de componentes físicos e virtuais, promovendo a integração de sensores, redes e aplicações em uma visão unificada, o que auxilia no design, análise e resolução de desafios em ambientes conectados (GELLER; MENESES, 2021).
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+<br>
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+<div align="center">
+
+<sub>Figura X: Diagrama UML da Solção</sub>
+
+<img src="./assets/diagramaDaSolucaoUML.png">
+
+<sup>Fonte: Material produzido pelo grupo LOGBAIT (2025)</sup>
+
+</div>
+
+O sistema inicia com o ESP32 atuando como controlador central, iniciando periféricos e conexões. Em seguida, entra em um loop infinito onde verifica conexões, lê entradas de usuário (botões), coleta dados de sensores, exibe informações no LCD e publica dados na nuvem via Ubidots. Isso permite um monitoramento em tempo real, com lógica condicional para gerenciamento de WiFi e seleção de tipos de pistas.
+Fase de Setup (Inicialização)
+O ESP32 inicia a comunicação serial (Serial.begin a 115200 bps) para depuração ou logs.
+Inicializa o LCD com backlight para exibição visual.
+Conecta ao WiFi usando credenciais (ssid e password).
+Configura um callback no Ubidots (plataforma IoT para dados) e realiza o setup completo.
+Inicializa o acelerômetro; se houver erro (ex.: no MPU), ativa um tom no buzzer para alertar.
+Finaliza a conexão com Ubidots, preparando o sistema para operação.
+Essa fase garante que todos os componentes estejam prontos antes do loop principal, evitando falhas durante a execução.
+Loop Principal (Execução Contínua)
+O loop roda indefinidamente, processando entradas e saídas em sequência:
+Lê o botão BTN_WIFI para verificar ações relacionadas à rede.
+Verifica o status do WiFi:
+Se não conectado, tenta reconectar.
+Se conectado, exibe o status no LCD.
+Condicional para "pista selecionada" (possivelmente seleção de modo de teste):
+Se sim, lê botões BTN_NEXT e BTN_SELECT, e exibe a pista atual e selecionada no LCD.
+Se não, permite navegação livre lendo apenas BTN_NEXT.
+Lê valores do acelerômetro (x, y, z para vibrações).
+Lê o valor analógico do sensor piezoelétrico (para detecção de ruídos).
+Exibe os valores lidos no LCD (mostraValores ou mostrarPiezo).
+Adiciona os dados do piezo e acelerômetro ao Ubidots.
+Publica os dados acumulados via tag no Ubidots para armazenamento e análise remota.
+Essa estrutura promove robustez, com verificações condicionais para lidar com estados variáveis como conexão WiFi ou seleção de modos, e integração IoT para envio de dados em tempo real. No contexto do nosso projeto com a Renault, isso modela uma solução de fácil depuração, usabilidade e escalabilidade.
+Além do diagrama é necessário listar mais uma vez os componentes utilizados em nosso projeto, dessa vez de forma definitiva.
+| **Imagem**                                                                                         | **Componente**                  | **Quantidade** | **Especificações Técnicas**                                                    | **Função no Sistema**                                                                          | **Conexões/Pinos**                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------- | -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| <img src="./assets/esp32.jpg" alt="ESP32 DevKit C v4" width="100">           | **ESP32 DevKit C v4**           | 1              | Microcontrolador com Wi-Fi integrado, 32 bits, 240 MHz                         | Processa os sinais dos sensores, controla as saídas (LCD e LED) e gerencia a comunicação I2C   | Alimentação: 5V e GND                                       |
+| <img src="./assets/lcd-16x2-i2c.jpg" alt="Display LCD 16x2 I2C" width="100"> | **Display LCD 16x2 I2C**        | 1              | Display de cristal líquido 16 colunas x 2 linhas, módulo I2C com endereço 0x27 | Exibe mensagens de interface para o usuário (seleção de pista, valores lidos)                  | SDA: GPIO 21, SCL: GPIO 22, VCC: 5V, GND: GND               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Next" width="100">      | **Botão Pushbutton (Next)**     | 1              | Botão táctil momentâneo, normalmente aberto                                    | Permite navegar entre as opções de pista (Paralelepípedo, Terra, Lisa)                         | GPIO 23 (com pull-up interno)                               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Select" width="100">    | **Botão Pushbutton (Select)**   | 1              | Botão táctil momentâneo, normalmente aberto                                    | Confirma a seleção da pista escolhida pelo usuário                                             | GPIO 19 (com pull-up interno)                               |
+| <img src="./assets/botao.jpeg" alt="Botão Pushbutton Wi-fi" width="100">      | **Botão Pushbutton (Wi-fi)**     | 1              | Botão táctil momentâneo, normalmente aberto                                    | Ao apertá lo o ESP32 tentará conectar se com o wi-fi  	                        | GPIO 16 (com pull-up interno)                               |
+| <img src="./assets/acelerometro.png" alt="Acelerômetro MPU6050" width="100"> | **Acelerômetro MPU6050**        | 1              | Sensor inercial com acelerômetro e giroscópio de 6 eixos, interface I2C        | Mede acelerações triaxiais do veículo para identificar eventos de Squeak & Rattle              | SDA: GPIO 21, SCL: GPIO 22, VCC: 3.3V, GND: GND             |
+| <img src="./assets/piezo.png" alt="Sensor Piezoelétrico" width="100">        | **Sensor Piezoelétrico**        | 4              | Disco piezoelétrico de 20 mm para detecção de vibração                         | Capta vibrações mecânicas convertendo-as em sinal elétrico para análise de força               | Pino analógico: GPIO 34 (ADC), VCC: 3.3V, GND: GND          |
+| <img src="./assets/led-vermelho.jpg" alt="LED Vermelho" width="100">         | **LED Vermelho**                | 1              | LED de 5mm, cor vermelha                                                       | Indicador visual que acende enquanto a pista não está selecionada | GPIO 27 (através de resistor limitador de corrente)         |
+| <img src="./assets/led-verde.jpg" alt="LED Verde" width="100">         | **LED Verde**                | 1              | LED de 5mm, cor verde                                                       | Indicador visual que acende enquanto a pista está selecionada | GPIO 26 (através de resistor limitador de corrente)         |
+| <img src="./assets/led-azul.jpg" alt="LED Azul" width="100">         | **LED Azul**                | 1              | LED de 5mm, cor azul                                                       | Indicador visual que acende quando os dados captados pelo piezo são coletados pelo ESP32 | GPIO 18 (através de resistor limitador de corrente)         |
+| <img src="./assets/led-amarelo.jpg" alt="LED Amarelo" width="100">         | **LED Amarelo**                | 1              | LED de 5mm, cor vermelha                                                       | Indicador visual que acende enquanto o wifi não está conectado e pisca enquanto a conexão está tentando ser feita | GPIO 17 (através de resistor limitador de corrente)         |
+| <img src="./assets/resistor.jpeg" alt="Resistor 1kΩ" width="100">            | **Resistor**                | 1              | Resistor de 1000Ω (1kΩ), tolerância padrão                                     | Limita a corrente que passa pelo LED, protegendo-o contra sobrecarga                           | Conectado em série com o LED no pino 25                     |
+| <img src="./assets/breadboard.jpg" alt="Breadboard" width="100">             | **Breadboard**                  | 2              | Protoboard de meia página para montagem do circuito                            | Facilita a conexão e organização dos componentes eletrônicos                                   | -                                                           |
+| <img src="./assets/jumpers.jpg" alt="Fios/Jumpers" width="100">              | **Fios/Jumpers**                | Múltiplos      | Cabos jumper macho-macho de diferentes tamanhos                                | Realizam as conexões elétricas entre os componentes                                            | -                                                           |
+| <img src="./assets/cartao-microSD.jpg" alt="Cartão MicroSD" width="100">                                                                             | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
+| <img src="./assets/leitor-microSD.jpg" alt="Leitor de MicroSD" width="100">                                                                         | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
+
+
+E por fim depois de listar todos os componentes, pela última vez, é necessário falar como eles se comunicam com os requisitos do nosso projeto, tanto os funcionais (seção 3.3.1) quanto os não funcionais (seção 3.3.2).
+
+
+**Requisitos Funcionais:**
+
+
+* RF01: o primeiro requisito refere-se à coleta contínua e simultânea dos dados, que será realizada pelo acelerômetro e pelo piezoelétrico.
+
+* RF02: o segundo requisito refere-se à conexão do módulo IoT com a Internet e o responsável por isso é o ESP32.
+
+* RF03: o terceiro requisito refere-se à transmissão dos dados via MQTT, que será feita pelo broker e pelo serviço do Ubidots.
+
+* RF04: o quarto requisito refere-se à visualização dos dados, e o componente que realiza esse papel é o LCD.
+
+* RF05: o quinto requisito refere-se à aceleração de segurança do acelerômetro, e quem assume esse papel é um LED que acende conforme a aceleração vai aumentando.
+
+* RF06: o sexto requisito refere-se à transmissão dos dados para o banco de dados, essa função é atribuída ao servidor do Ubidots.
+
+* RF07: o sétimo requisito refere-se à visualização dos dados em um dashboard, e novamente quem assume essa função é o Ubidots.
+
+
+**Requisitos Não Funcionais**
+
+
+* RNF01: o primeiro requisito refere-se ao armazenamento seguro e local de todos os dados do teste, e quem assume esse papel é o módulo Micro SD.
+
+
+* RNF02: o segundo requisito refere-se à preservação da integridade e rastreabilidade dos registros (como timestamp e IDs), e quem assume esse papel é o firmware do microcontrolador que estrutura os dados antes da gravação.
+
+
+* RNF03: o terceiro requisito refere-se à segurança da informação evitando acessos remotos não autorizados, e quem assume esse papel é a arquitetura de transmissão física exclusiva via cartão de memória.
+
+
+* RNF04: o quarto requisito refere-se à recuperação automática em caso de falhas ou perda de energia, e quem assume esse papel é a rotina de inicialização do software que reinicia a coleta do zero.
+
+
+* RNF05: o quinto requisito refere-se à portabilidade e parametrização do sistema sem recompilação, e quem assume esse papel é o arquivo de configuração lido pelo dispositivo no início da operação.
+
+
+* RNF06: o sexto requisito refere-se à limitação de voltagem e amperagem para proteção dos componentes, e quem assume esse papel é o circuito de gerenciamento de energia do hardware.
+
+
+* RNF07: o sétimo requisito refere-se à conformidade com a LGPD e normas internas da Renault, e quem assume esse papel é a modelagem de dados que restringe a coleta apenas a informações técnicas, excluindo dados pessoais.
+
+#### Vídeo Apresentando a Arquitetura
+
+E para finalizar, novamente um vídeo explicativo sobre a arquitetura.
+Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requisitos funcionais e não funcionais. Clique [aqui para assistir]()
 
 ## 3.4. Resultados
 
