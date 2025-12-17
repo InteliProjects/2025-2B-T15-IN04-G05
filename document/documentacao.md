@@ -1430,17 +1430,12 @@ Evidenciado pelo seguinte diagrama:
 O diagrama UML final apresentado descreve a arquitetura lógica do sistema embarcado baseado no ESP32. O microcontrolador atua como elemento central, sendo responsável por inicializar os módulos, coordenar a coleta de dados e gerenciar a interação entre sensores, interface do usuário e comunicação IoT.
 
 
-| Classe| Responsabilidade |
-| :--- | :--- |
-| ESP32 | Atua como controlador central do sistema, sendo responsável pela inicialização dos módulos, coordenação da coleta de dados e gerenciamento do fluxo principal da aplicação.|
-| DataCollector |	Realiza a coleta contínua dos dados provenientes dos sensores de aceleração e vibração, organizando-os para exibição, transmissão ou armazenamento. |
-| Sensor (MPU/Piezo) |	Responsável pela leitura e verificação dos sensores físicos, fornecendo dados de aceleração e vibração ao sistema. |
-| WiFiManager |	Gerencia a conexão com a rede Wi-Fi, controla tentativas de reconexão e realiza o envio de dados via protocolo MQTT. |
-| MicroSD |	Responsável pela inicialização do cartão MicroSD e pelo armazenamento local dos dados quando não há conectividade Wi-Fi. |
-| UserInterface |	Gerencia a interação com o usuário por meio dos botões físicos, permitindo a navegação e seleção de pistas.
-| Display |	Exibe mensagens de status, erros e informações de seleção de pista/sensores para o usuário. |
-| LED |	Fornece feedback visual sobre o estado do sistema, incluindo status de Wi-Fi e seleção de pista. |
-| Buzzer |	Emite alertas sonoros em situações de falha crítica, como ausência de sensores. |
+| Classe / Componente | Funcionalidade Prática | Imagem |
+| :--- | :--- | :---: |
+| *DataCollector* | Realiza a coleta contínua dos dados provenientes dos sensores de aceleração e vibração, organizando-os para exibição, transmissão ou armazenamento. | Não possui imagem para representação. |
+| *WiFiManager* | Gerencia a conexão com a rede Wi-Fi, controla tentativas de reconexão e realiza o envio de dados via protocolo MQTT. | Não possui imagem para representação. |
+| *MicroSD* | Responsável pela inicialização do cartão MicroSD e pelo armazenamento local dos dados quando não há conectividade Wi-Fi, garantindo redundância. | ![MicroSD](assets\componentes\leitor_SD.jpeg) |
+| *Buzzer* | Emite alertas sonoros em situações de falha crítica, como ausência de sensores, servindo como aviso imediato ao piloto. | ![Buzzer](assets\componentes\buzzer.jpeg) |
 
 Por fim, os fluxos representados neste diagrama UML dão suporte direto aos casos de teste descritos na Seção 3.4.5.2, especialmente aqueles relacionados à inicialização do sistema, coleta de dados, conectividade Wi-Fi, armazenamento no MicroSD, seleção de pista e sinalização de falhas.
 
