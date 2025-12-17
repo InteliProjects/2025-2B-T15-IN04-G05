@@ -1190,7 +1190,7 @@ Abaixo, registram-se as evidências visuais do hardware em operação e o reflex
 
 | Protótipo Físico Integrado | Dashboard de Telemetria (Ubidots) |
 | :---: | :---: |
-| ![Foto do Protótipo](./assets/foto_prototipo.jpg) | ![Dashboard Ubidots](./assets/print_ubidots.jpg) |
+| ![Foto do Protótipo](assets\prototipo.jpeg) | ![Dashboard Ubidots](assets\dashboard.jpeg) |
 | *Hardware montado com sensores e display ativos* | *Visualização de dados de vibração e aceleração* |
 
 #### 3.4.4.2. Tabela de Componentes do Protótipo
@@ -1382,6 +1382,10 @@ Simulação de condições extremas do ambiente veicular para garantir a integri
   <img src="assets/diagramas/CT-003-12.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
   <em>Figura 10: Comportamento assíncrono em rede instável</em>
 </p>
+
+#### 3.4.4.4. Conclusão Preliminar dos Testes (Sprint 4)
+
+&emsp; Com base na bateria de testes realizada, o protótipo demonstrou estabilidade satisfatória para a coleta de dados de Squeak & Rattle. O sistema foi capaz de recuperar-se autonomamente de falhas de conectividade (CT-003-06) e tratou corretamente erros de hardware (CT-003-07), atendendo aos requisitos de robustez. As validações confirmam que a arquitetura IoT via MQTT e a interface local estão prontas para a integração final e encapsulamento na próxima etapa.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
