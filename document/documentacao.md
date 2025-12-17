@@ -1488,7 +1488,7 @@ Visando corrigir o problema dos botões, nós iremos implementar um indicativo v
 
 &emsp;Os Requisitos Funcionais definidos foram validados experimentalmente, abrangendo desde a aquisição simultânea dos sinais dinâmicos até a visualização gráfica dos dados ao longo do tempo. De forma complementar, os Requisitos Não Funcionais asseguraram aspectos críticos de qualidade, como confiabilidade operacional, rastreabilidade das medições, segurança das informações, conformidade com as políticas internas da Renault e aderência à LGPD. A parametrização do sistema e sua operação dentro de limites seguros de alimentação reforçam a adequação do protótipo ao contexto de testes veiculares.
 
-&emsp;Diante dos resultados obtidos, conclui-se que a solução desenvolvida constitui um Produto Mínimo Viável funcional e tecnicamente consistente, capaz de apoiar os processos de teste de ruídos e vibrações da Renault por meio de dados quantitativos e rastreáveis. Recomenda-se utilizar melhores sensores e, se possível, melhores componentes em geral, além de materiais de mais resistente comparados aos velcros e o case.
+&emsp;Diante dos resultados obtidos, conclui-se que a solução desenvolvida constitui um Produto Mínimo Viável funcional e tecnicamente consistente, capaz de apoiar os processos de teste de ruídos e vibrações da Renault por meio de dados quantitativos e rastreáveis. Recomenda-se utilizar melhores sensores e, se possível, melhores componentes em geral, além de materiais de mais resistente comparados aos velcros e o case. O uso do Manual de Instruções para qualaquer dúvida sobre montagem, instalação, operação, discarte do IoT e casos de erros do protótipo será essencial para sanar quaisquer dúvidas.
 
 ## <a name="c5"></a>5. Referências
 
