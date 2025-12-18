@@ -1400,7 +1400,7 @@ Foram revisadas as situações de uso do sistema, atualizados os diagramas UML d
 </p>
 
 <p align="center">
-  <img src="assets/ubidots.jpeg" width="auto"><br>
+  <img src="assets/ubidots-finl.jpeg" width="auto"><br>
   <em>Figura 1: Diagrama UML do uso do sistema</em>
 </p>
 
