@@ -1063,7 +1063,7 @@ E por fim depois de listar todos os componentes, pela última vez, é necessári
 #### Vídeo Apresentando a Arquitetura
 
 E para finalizar, novamente um vídeo explicativo sobre a arquitetura.
-Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requisitos funcionais e não funcionais. Clique [aqui para assistir]()
+Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requisitos funcionais e não funcionais. Clique [aqui para assistir](https://youtu.be/gOJrdD9JdIQ?si=QiBCkuxrxByLKa2r)
 
 ## 3.4. Resultados
 
