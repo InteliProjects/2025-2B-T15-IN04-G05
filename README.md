@@ -52,6 +52,9 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
 
+## 🎬 Vídeo demonstrativo
+[Cliando aqui](https://youtu.be/Bf5ljD7whMU?si=kqhCmmeIbeJ3RGSX) você pode acompanhar o vídeo que mostra o funcionamento do nosso prototipo.
+
 ## 🔧 Instalação
 
 Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
