@@ -52,6 +52,9 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
 
+## 🎬 Vídeo demonstrativo
+[Cliando aqui](https://youtu.be/Bf5ljD7whMU?si=kqhCmmeIbeJ3RGSX) você pode acompanhar o vídeo que mostra o funcionamento do nosso prototipo.
+
 ## 🔧 Instalação
 
 Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
@@ -60,10 +63,10 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
-- ## 0.5.0 - 24/10/2023
-- ## 0.4.0 - XX/XX/2023
-- ## 0.3.0 - XX/XX/2023
-- ## 0.2.0 - XX/XX/2023
-- ## 0.1.0 - XX/XX/2023
+- ## 0.5.0 - 18/12/2025
+- ## 0.4.0 - 05/12/2025
+- ## 0.3.0 - 19/11/2025
+- ## 0.2.0 - 07/11/2025
+- ## 0.1.0 - 24/10/2025
 
 ## 📋 Licença/License
