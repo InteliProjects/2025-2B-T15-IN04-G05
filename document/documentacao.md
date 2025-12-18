@@ -1444,7 +1444,7 @@ Por fim, os fluxos representados neste diagrama UML dão suporte direto aos caso
 #### 3.4.5.4 Vídeos e Testes
 **Para fins de testar os casos de teste foi retirado a case do protótipo**
 
-**CT-009** - Vídeo demonstrando caso de teste: 
+**CT-009** - Vídeo demonstrando caso de teste: https://youtu.be/UCAfbU6iNwI?si=8nXltcBFy-Ol8Yku
 
 Diagrama:
 <p align="center">
@@ -1453,7 +1453,7 @@ Diagrama:
 </p>
 O diagrama de sequência representa o fluxo de inicialização do sistema quando ocorre falha na comunicação com os sensores MPU ou Piezo, resultando no acionamento do buzzer como alerta sonoro e na exibição de mensagem de erro ao usuário. <br>
 
-<br>**CT-010** - Vídeo demonstrando caso de teste:
+<br>**CT-010** - Vídeo demonstrando caso de teste: https://youtu.be/VcCzGYhYK3o?si=33lNiYh0qXBm8wbc
 
 Diagrama:
 <p align="center">
