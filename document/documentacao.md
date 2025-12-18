@@ -22,7 +22,7 @@ https://github.com/Inteli-College/2025-2B-T15-IN04-G05/pull/58#issue-3739160441#
 
 <br>
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução 
 
 A Renault do Brasil é uma das principais montadoras automotivas do país, integrante do Grupo Renault, com sede no Complexo Ayrton Senna, em São José dos Pinhais (PR). Reconhecida pela inovação e pela busca contínua por qualidade, a empresa investe fortemente em pesquisa e desenvolvimento para aprimorar seus processos de engenharia e testes veiculares.
 
@@ -61,7 +61,7 @@ A proposta consiste em desenvolver um sistema IoT embarcado, aplicado aos veícu
 
 A proposta se destaca por substituir o método manual e subjetivo de detecção de ruídos por um sistema IoT inteligente, capaz de identificar, classificar e localizar eventos de Squeak & Rattle de forma automática e precisa. Ao combinar sensores embarcados, processamento em nuvem e modelos híbridos de aprendizado de máquina, a solução oferece diagnósticos rápidos e confiáveis, reduzindo custos, tempo de teste e ciclos de prototipagem. Além disso, o uso de dashboards interativos torna o processo de análise mais eficiente e fundamentado em dados, elevando o padrão de qualidade e inovação da Renault.
 
-# <a name="c2"></a>2. Metodologia (sprint 3)
+# <a name="c2"></a>2. Metodologia 
 
 Nesta sprint, foram aplicadas as etapas da metodologia RM-ODP (Reference Model of Open Distributed Processing) como base estrutural para o desenvolvimento do sistema IoT de detecção de Squeak & Rattle. A RM-ODP organiza o projeto em cinco visões complementares, que orientam as decisões técnicas e organizacionais:
 Visão Empresarial (Enterprise Viewpoint): O propósito do sistema é substituir o método manual e subjetivo de detecção de ruídos por uma solução IoT inteligente, identifica os stakeholders (engenheiros, pilotos de testes da Renault) e estabelece as políticas de qualidade e inovação da empresa.
@@ -91,7 +91,7 @@ Essas etapas foram integradas para estruturar o desenvolvimento do sistema de fo
 
 _Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
-### 3.1.1. Contexto da Indústria (sprint 1)
+### 3.1.1. Contexto da Indústria 
 
 De acordo com o livro "Engenharia de Produção e a Indústria 4.0", de Luiz Henrique Domingues, a contextualização da indústria se refere a um processo de transformação socioeconômica profunda. Ele observa que a indústria enfrenta atualmente um mundo cada vez mais globalizado e conectado, exigindo agilidade e assertividade para inovar e atender às demandas mais personalizadas dos clientes.
 
@@ -106,9 +106,9 @@ A Renault tem concorrentes tradicionais como Toyota, Volkswagen, Ford, GM, Fiat 
 Tendências tecnológicas e regulatórias
 Atualmente a Renault vem investindo forte em eletrificação dos veículos (EVs, híbridos e PHEVs): Metas de CO2 na UE e outras regiões aceleram o mix de EVs que visam a neutralidade climática até 2050, com objetivos intermediários para reduzir as emissões de gases de efeito estufa. Baterias: foco em LFP/LFMP para custo, NMC para autonomia; verticalização e reciclagem (economia circular) ganham relevância. Software-defined vehicle: Arquiteturas eletrônicas centralizadas, atualizações OTA, serviços conectados e monetização pós-venda (features on demand). ADAS e segurança: Adoção crescente de sistemas de assistência (nível 2/2+) como diferenciador; computação embarcada e sensores mais acessíveis Sustentabilidade e ESG: Ciclo de vida do produto (LCA), conteúdo reciclado, energia renovável em fábricas, rastreabilidade da cadeia de suprimentos. No cenário competitivo atual, com a chegada de novas marcas e a eletrificação, a Renault pretende fortalecer sua identidade e se diferenciar no mercado brasileiro.
 
-### 3.1.1.2
+## 3.1.1.2 5 Forças de Porter
 
-## 5 Forças de Porter
+### 5 Forças de Porter
 
 &nbsp; &nbsp; &nbsp; &nbsp;Segundo o livro "Entendendo Michael Porter", escrito por Magretta (2019) e que destrincha a teoria de Michael Porter, o modelo de 5 forças de Porter consiste em um framework de análise de um setor de mercado que contém os seguintes itens: rivalidade entre concorrentes, poder de barganha dos clientes, poder de barganha dos fornecedores, ameaça de novos entrantes e ameaças de produtos substitutos. Além disso, ele explicita o nível de competitividade nele, fornecendo um panorama setorial significativo.
 Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é necessário uma modelagem das 5 forças de Porter nesse contexto, a figura a seguir mostra essa modelagem de forma resumida e logo após uma explicação mais aprofundada e como se aplica ao projeto.
@@ -144,7 +144,7 @@ Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é n
 
 &nbsp; &nbsp; &nbsp; &nbsp;Primeiramente, é válido pontuar que o mercado brasileiro apresenta diversas alternativas de mobilidade que competem com a necessidade de possuir um veículo individual próprio. Os aplicativos de transporte como Uber e 99 reduziram significativamente a necessidade de possuir um veículo próprio, especialmente em grandes centros urbanos, porém a Renault reconhece essa tendência e oferece seus modelos como Kwid e Sandero especificamente para motoristas de aplicativo. Outrossim, a invasão chinesa é outro aspecto importante a ser levado em consideração, a medida que, na realidade as montadoras chinesas estão se consolidando como produtos substitutos diretos em vários aspectos, transformando radicalmente a dinâmica competitiva do setor, como exemplo, a BYD superou a Renault em vendas nesse ano de 2025, e se consolidou como a oitava fabricante com mais vendas de automóveis no Brasil.
 
-### 3.1.2. Análise SWOT (sprint 1)
+### 3.1.2. Análise SWOT 
 
 &emsp;Segundo Rother e Shook (2012), a Análise SWOT é uma ferramenta de planejamento estratégico que organiza visualmente as forças, fraquezas, oportunidades e ameaças de um negócio. Seu objetivo é auxiliar na avaliação do ambiente interno e externo de uma empresa ou projeto, e orientar uma tomada de decisão mais embasada na realidade.
 
@@ -203,27 +203,7 @@ Dessa forma, a fim de compreender o setor no qual a Renault está inserida, é n
 
 - **Pesquisa e desenvolvimento em tecnologias de bateria:** As baterias são o coração dos veículos elétricos. Avanços nessa área podem reduzir custos e elevar o desempenho dos carros. A Renault pode investir em P&D para desenvolver baterias com maior autonomia, tempos de recarga menores e menor impacto ambiental.
 
-Bibliografia da análise SWOT:
-
-[1] = https://www.imprensa.renault.com.br/release/item/pelo-quarto-ano-consecutivo-renault-master-furgao-e-vencedor-do-premio-lotus-campeao-de-vendas-2025
-
-[2] = https://www.webmotors.com.br/wm1/noticias/carros-mais-vendidos-brasil-2024
-
-[3] = https://motorshow.com.br/quais-sao-os-suvs-mais-vendidos-do-brasil-veja-ranking
-
-[4] = https://autopapo.com.br/curta/renault-acaba-com-modelos-r-s-divisao-esportiva-sera-alpine
-
-[5] = https://infocar.com.br/blog/perspectivas-do-mercado-automatico-em-2025/
-
-[6] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
-
-[7] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
-
-[8] = https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil
-
-[9] = https://mundodoautomovelparapcd.com.br/suv-boreal-e-aposta-da-renault-em-segmento-muito-disputado/
-
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
+### 3.1.3. Descrição da Solução a ser Desenvolvida 
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
@@ -245,7 +225,7 @@ Bibliografia da análise SWOT:
 
 &nbsp; &nbsp; &nbsp; &nbsp; O projeto será bem sucedido se o sistema for capaz de garantir os seguintes requisitos: Detecção e classificação corretamente dos eventos de Squeak e Rattle, diferenciando-os de ruídos normais de operação. Geração de dados consistentes e de alta fidelidade, que possam ser de bom uso para os engenheiros da Renault. Por fim, a redução do tempo médio de diagnóstico das vibrações em relação ao processo atual. A medida usada para o avaliar será a taxa de acerto na identificação dos fenômenos físicos centrais ( comparando resultados automáticos com testes físicos de validação), além do tempo médio de detecção e análise (antes e depois da implementação do sistema). Em adição, o custo médio por teste (redução em comparação com o processo manual) e o índice de ruído residual em protótipos finais (comparando níveis de vibração antes e depois das correções).
 
-### 3.1.4. Value Proposition Canvas (sprint 1)
+### 3.1.4. Value Proposition Canvas 
 
 O Canvas de Proposta de Valor é uma ferramenta estratégica que auxilia na criação e análise de propostas de valor de produtos ou serviços, alinhando as necessidades dos clientes aos benefícios oferecidos pela empresa. Desenvolvido por Alexander Osterwalder, ele permite mapear de forma visual e estruturada os ganhos, dores e tarefas dos clientes, conectando-os às soluções propostas pela organização, promovendo um entendimento claro de como o produto ou serviço agrega valor. Essa metodologia é amplamente utilizada em processos de inovação e desenvolvimento de negócios, sendo essencial para empresas que buscam se diferenciar no mercado (OSTERWALDER et al., 2014).
 Dessa forma, utilizaremos o Canvas em nosso projeto para alinhar nossa solução com as necessidades de nosso parceiro de negócios, e para isso iremos identificaremos suas dores (pains), seus ganhos (gains) e as tarefas do cliente (customer jobs). Em seguida, definiremos nossa solução com base nos seguintes elementos: analgésicos (pain relievers), criadores de ganhos (gain creators) e, por fim, produtos e serviços (products & services).
@@ -264,6 +244,7 @@ Pensando nos consumidores, os analgésicos representam como a solução aliviar�
 
 </div>
 <br>
+
 ### 1. Dores:
 
 As dores dos clientes são os problemas que impactam suas atividades. São esses fatores que motivam a busca por uma solução.
@@ -300,7 +281,7 @@ Nesta seção, com base nas dores, desejos e tarefas do cliente, propõe-se a so
 
 -**Módulo de hardware embarcado:** conjunto de sensores piezoelétricos e acelerômetros conectados a um microcontrolador capaz de coletar e enviar dados em tempo real. -**Relatórios técnicos e comparativos automáticos:** ferramenta de análise que organiza os dados coletados e apresenta indicadores de vibração e desgaste. -**API MQTT para integração com sistema:** protocolo de comunicação que permite enviar os dados diretamente para plataformas de armazenamento e visualização, garantindo interoperabilidade e escalabilidade.
 
-### 3.1.5. Matriz de Riscos (sprint 1)
+### 3.1.5. Matriz de Riscos 
 
 A matriz de risco é uma ferramenta que ajuda a identificar e analisar possíveis desafios que podem impactar o progresso e a finalização de um projeto, além de apontar oportunidades para expandir seu escopo. Com uma organização em linhas e colunas que conecta a probabilidade e o impacto, essa matriz mensura e categoriza riscos e oportunidades, tornando-os mais claros e, por consequência, mais fáceis de serem gerenciados. Isso possibilita a elaboração de estratégias específicas para reduzir riscos e aproveitar oportunidades (Napoleão, 2020).
 
@@ -376,7 +357,7 @@ Com base nessa abordagem, a seguir estão os principais riscos e oportunidades l
 - Frequência: 70% — Alta probabilidade, considerando a natureza experimental e exploratória do projeto.
 - Ação Estratégica: Coletar e analisar novas amostras de dados vibracionais, integrando-as ao modelo para aumentar sua precisão e abrangência.
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
+### 3.1.6. Política de Privacidade de acordo com a LGPD 
 
 _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto.
 \_A Lei nº 13.709/2018, conhecida como Lei Geral de Proteção de Dados Pessoais (LGPD), define diretrizes essenciais e obrigatórias para a coleta, o tratamento e o armazenamento de dados pessoais. Inspirada na GDPR (General Data Protection Regulation), em vigor desde 2018 na União Europeia, essa legislação trouxe impactos significativos para empresas e consumidores. A LGPD tem papel fundamental na garantia dos direitos fundamentais de privacidade e liberdade, sendo aplicável tanto a grandes empresas quanto a pequenos negócios._
@@ -441,7 +422,7 @@ Se você deseja exercer algum dos direitos mencionados na Política de Privacida
 
 O Encarregado de Proteção de Dados (Data Protection Officer – DPO) tem a função essencial de assegurar que a organização esteja em conformidade com as diretrizes da Autoridade Nacional de Proteção de Dados (ANPD). Para entrar em contato com o DPO, utilize o e-mail [inteli@inteli.edu.br](https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=inteli@inteli.edu.br)
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
+### 3.1.7. Bill of Material (BOM) 
 
 A Bill of Material, ou simplesmente BOM, é uma ferramenta importante em qualquer projeto de engenharia. Ela funciona como uma lista completa de todos os componentes necessários para construir um produto, atuando como uma espécie de “receita” do projeto. Cada item da BOM traz informações, como o código do componente, o preço unitário e a quantidade necessária para finalizar o trabalho. Além de orientar a montagem, essa lista também ajuda no orçamento, na compra de materiais e no controle do estoque. Com o objetivo de estimar melhor o custo dos componentes, foram utilizadas diversas fontes para pequisa, que estão listadas abaixo. A partir dessa pesquisa e do uso da BOM, foi criada a tabela apresentada a seguir.
 
@@ -524,7 +505,7 @@ A criação da Bill of Material representa uma etapa essencial em qualquer proje
 
 &emsp; Para melhor visualização das personas, clique [aqui](https://www.figma.com/design/Go1QSCaaPeM8SssH1uWVwp/Untitled?node-id=0-1&t=W8gh416Fe9zUT2AF-1)
 
-### 3.2.2 Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2 Jornada do Usuário e Storyboard 
 
 # Mapa de Jornada do Usuário
 
@@ -717,7 +698,7 @@ RF02 e RF07: Asseguram a Conectividade IoT e a Visualização, transformando os 
 
 A evolução desses requisitos funcionais, conforme o desenvolvimento do projeto, levará à implementação do MVP e à consolidação da base tecnológica para futuras expansões, como a análise automatizada com IA (diferencial desejável).
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)
+### 3.3.2. Requisitos Não Funcionais 
 
 Os requisitos não funcionais representam as propriedades e restrições de qualidade que definem como o sistema deve se comportar durante sua operação. Diferentemente dos requisitos funcionais, que especificam o que o sistema faz, os não funcionais estabelecem parâmetros de desempenho, segurança, confiabilidade, disponibilidade, manutenção e usabilidade, assegurando que o sistema atenda aos padrões esperados de eficiência. De acordo com Sommerville (2011), os requisitos não funcionais são determinantes para a aceitação e qualidade global de uma solução tecnológica, pois influenciam diretamente a experiência do usuário e a viabilidade operacional do produto.
 
@@ -745,7 +726,7 @@ RNF05: Estabelece portabilidade e adaptabilidade do sistema, permitindo parametr
 
 Assim, os requisitos não funcionais contribuem para que o sistema desenvolvido seja confiável, seguro, eficiente e escalável, garantindo a continuidade operacional e fortalecendo a qualidade das análises e-line, alinhando-se às exigências técnicas e estratégicas da Renault.
 
-### 3.3.3. Arquitetura da Solução (sprint 3)
+### 3.3.3. Arquitetura da Solução 
 
 No mundo físico, é comum que projetos, como os de engenharia civil, contem com profissionais como os arquitetos, encarregados de planejar e desenhar as construções que serão erguidas. De modo semelhante, o universo da tecnologia segue a mesma lógica, pois a arquitetura de software estabelece as diretrizes, princípios e métodos que orientarão a criação de um sistema ou dispositivo (Camila Pessôa, 2024). Assim, a arquitetura de software pode ser entendida como a estrutura essencial de um sistema, delineando as bases do desenvolvimento e a forma como seus componentes se conectam entre si.
  Desse modo, a fim de construir a arquitetura da solução para o presente projeto, que tem como objetivo realizar o monitoramento de dados como força de aceleração vibrações dentro dos carros que podem virar ruídos, no caso os carros da Renault Brasil, nossa parceira de negócio e todos estes dados são fornceidos através de sensores analogicos (piezzo elétrico e acelerômetro). A seguir fornecemos uma tabela explicativa, listando todos os componentes e justificando a escolha de cada um deles. 
@@ -880,7 +861,7 @@ Com isso em vista nosso grupo resolveu separar a arquitetura da solução em dua
 
 Nesse vídeo apresentamos a nossa arquitetura, explicando como ela foi planejada e como se aplica em conjunto dos requsitos funcionais e não funcionais. Clique [aqui para assistir](https://drive.google.com/file/d/19MiQ18kpkcXSMQAwfGkd1FiAs-BQ_jyW/view?usp=sharing)
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+### 3.3.4. Arquitetura do Protótipo
 
 A visão Tecnológica (Technology Viewpoint) consiste na definição das tecnologias adotadas, plataformas de computação, ferramentas de visualização de dados (dashboards), garantindo a viabilidade técnica da solução. Dentro das nossas tecnologias estão o arduino, wifi, broker mqtt e um banco de dados persistente armazenados tanto no device quanto na nuvem.
 
@@ -954,7 +935,7 @@ loop {
 |                                                                               | **Cartão microSD**              | 1              | Cartão microSD Classe 10                                                       | Armazena os registros de vibração coletados durante os testes                                  | Inserido no suporte microSD conectado via SPI               |
 |                                                                             | **Suporte para cartão microSD** | 1              | Módulo leitor microSD com interface SPI                                        | Permite a leitura e escrita no cartão microSD pelo ESP32                                       | GPIOs 5 (CS), 18 (SCK), 19 (MISO), 23 (MOSI), VCC 3.3V, GND |
 
-### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
+### 3.3.5. Arquitetura Refinada da Solução 
 
 Essa sessão existe para melhorar a 3.3.3, portanto dessa forma irei mencionar e explicar as mudanças que ocorreram de uma sessão para a outra. Na sessão 3.3.3 o que fizemos foi um infográfico da solução. Diferentemente da 3.3.5 que iremos apresentar é um diagrama UML. 
 Diagrama UML (Unified Modeling Language) é uma linguagem padronizada de modelagem visual que permite representar estruturas, comportamentos e interações de sistemas complexos por meio de diversos tipos de diagramas, como de classes, sequências e casos de uso, facilitando a comunicação entre stakeholders e o desenvolvimento de software. Essa abordagem é especialmente relevante para explicar soluções IoT, pois lida com a heterogeneidade de componentes físicos e virtuais, promovendo a integração de sensores, redes e aplicações em uma visão unificada, o que auxilia no design, análise e resolução de desafios em ambientes conectados (GELLER; MENESES, 2021).
@@ -1091,7 +1072,7 @@ Para validar o comportamento, executamos os testes abaixo diretamente no simulad
 | 04  | Alternância de visualização        | Botão `SELECT` (GPIO 19) | Pulso LOW com pista fixa     | LCD 16x2            | Alterna entre pista e leitura do acelerômetro | Seleção confirmada permite alternar entre o nome da pista e as leituras XYZ/magnitude, testando o menu contextual. |
 | 05  | Retorno ao modo de seleção         | Botões `NEXT` + `SELECT` | Ambos em LOW > 200 ms        | LCD 16x2            | Reinicia mensagem “Seleção de pista”          | Pressionar ambos os botões reinicia o fluxo, mostrando que o reset de contexto está funcionando no simulador.      |
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
+### 3.4.2. Protótipo Físico do Projeto (offline) 
 
 O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), montado em protoboard, conectado a múltiplos sensores e atuadores. A interação do usuário é feita por botões e a saída principal de dados é um display LCD 16x2.
 
@@ -1162,7 +1143,7 @@ O protótipo físico consiste em um microcontrolador (aparentemente um ESP32), m
 | ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
 | 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
+### 3.4.3. Protótipo do Projeto com MQTT e I2C 
 
 O protótipo físico integra comunicação MQTT com a plataforma Ubidots para transmissão de dados em tempo real, mantendo todas as funcionalidades locais do sistema. O ESP32 estabelece conexão WiFi e publica periodicamente (a cada 3 segundos) a magnitude do acelerômetro e o valor do sensor piezoelétrico no dashboard Ubidots. O display LCD 16x2 continua operando via I2C para interface local, permitindo seleção de pista e visualização de dados do acelerômetro. O LED de alerta permanece ativo quando o valor do piezo ultrapassa o limiar de 2000, indicando vibração acentuada.
 
@@ -1283,7 +1264,7 @@ O protótipo físico integra comunicação MQTT com a plataforma Ubidots para tr
 - O debounce de 200ms nos botões previne leituras múltiplas acidentais, melhorando a experiência do usuário.
 - A magnitude do acelerômetro é calculada e publicada, fornecendo uma medida unificada da intensidade de vibração, complementando os valores individuais de X, Y e Z exibidos localmente.
 
-### 3.4.4. Protótipo Físico do Projeto (Online) (Sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (Online) 
 
 Nesta seção, o protótipo físico da solução, LogBait, foi submetido a testes integrados para validar a robustez do sistema IoT em cenários reais de aplicação na pista de testes da Renault. O foco não foi apenas mostrar os casos de sucesso, mas na resiliência do dispositivo frente a falhas de hardware e conectividade, garantindo que os dados de Squeak & Rattle sejam preservados ou que o piloto seja alertado em caso de erro.
 
@@ -1488,11 +1469,11 @@ Simulação de condições extremas do ambiente veicular para garantir a integri
   <em>Figura 10: Comportamento assíncrono em rede instável</em>
 </p>
 
-#### 3.4.4.4. Conclusão Preliminar dos Testes (Sprint 4)
+#### 3.4.4.4. Conclusão Preliminar dos Testes 
 
 &emsp; Com base na bateria de testes realizada, o protótipo demonstrou estabilidade satisfatória para a coleta de dados de Squeak & Rattle. O sistema foi capaz de recuperar-se autonomamente de falhas de conectividade (CT-003-06) e tratou corretamente erros de hardware (CT-003-07), atendendo aos requisitos de robustez. As validações confirmam que a arquitetura IoT via MQTT e a interface local estão prontas para a integração final e encapsulamento na próxima etapa.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+### 3.4.5. Protótipo Final do Projeto 
 Nesta Sprint final, o foco desta etapa foi validar o sistema como produto final, garantindo estabilidade, rastreabilidade dos fluxos de uso, clareza na modelagem UML e coerência entre hardware, software embarcado e dashboard. As principais modificações incluem a adição de uma case para o protótipo, que facilita o uso do mesmo, garantindo também maior durabilidade e eficiência do uso dos sensores como o piezo elétrico.
 
 Foram revisadas as situações de uso do sistema, atualizados os diagramas UML de sequência para refletir o comportamento final do firmware e executados testes finais de verificação funcional e robustez, comprovando o correto funcionamento do protótipo em condições reais de operação.
@@ -1629,6 +1610,25 @@ MAGRETTA, Joan. Entendendo Michael Porter. Rio de Janeiro: Elsevier, 2019. 312 p
 Value Proposition Design: How to Create Products and Services Customers Want. Hoboken: Wiley, 2014.
 
 [3] SOMMERVILLE, I. Engenharia de Software. 9. ed. São Paulo: Pearson, 2011.
+
+Referencias Análise SWOT:
+[1] = https://www.imprensa.renault.com.br/release/item/pelo-quarto-ano-consecutivo-renault-master-furgao-e-vencedor-do-premio-lotus-campeao-de-vendas-2025
+
+[2] = https://www.webmotors.com.br/wm1/noticias/carros-mais-vendidos-brasil-2024
+
+[3] = https://motorshow.com.br/quais-sao-os-suvs-mais-vendidos-do-brasil-veja-ranking
+
+[4] = https://autopapo.com.br/curta/renault-acaba-com-modelos-r-s-divisao-esportiva-sera-alpine
+
+[5] = https://infocar.com.br/blog/perspectivas-do-mercado-automatico-em-2025/
+
+[6] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[7] = https://www.reuters.com/business/autos-transportation/renault-geely-produce-low-emission-vehicles-brazil-2025-02-17
+
+[8] = https://www.geely.com/en/news-test/2025/geely-auto-renault-group-announce-sale-geely-ex5-brazil
+
+[9] = https://mundodoautomovelparapcd.com.br/suv-boreal-e-aposta-da-renault-em-segmento-muito-disputado/
 
 ## <a name="c6"></a>6. Anexos
 

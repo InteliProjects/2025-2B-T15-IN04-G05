@@ -13,10 +13,10 @@
 ## 👨‍🎓 Integrantes:
 
 - <a href="https://www.linkedin.com/in/eduardo-jesus-">Eduardo Jesus</a>
-- <a href="www.linkedin.com/in/lucas-pomin">Lucas Pomin</a>
+- <a href="https://www.linkedin.com/in/lucas-pomin/">Lucas Pomin</a>
 - <a href="https://www.linkedin.com/in/joao-agmont-b82228359/">João Agmont</a>
 - <a href="https://www.linkedin.com/in/leandro-precaro-barankiewicz-filho-8a293a345/">Leandro Filho</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Lucas Lopes</a>
+- <a href="https://www.linkedin.com/in/lucas-lopes-8072b235a/">Lucas Lopes</a>
 - <a href="https://www.linkedin.com/in/leonardo-corbi/">Leonardo Corbi</a>
 - <a href="https://www.linkedin.com/in/victorbarq/">Guilherme Schmidt</a>
 
