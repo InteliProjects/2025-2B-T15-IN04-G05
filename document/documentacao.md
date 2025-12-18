@@ -1392,7 +1392,7 @@ Simulação de condições extremas do ambiente veicular para garantir a integri
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo.
 
 Nesta Sprint final, o foco desta etapa foi validar o sistema como produto final, garantindo estabilidade, rastreabilidade dos fluxos de uso, clareza na modelagem UML e coerência entre hardware, software embarcado e dashboard. As principais modificações incluem a adição de uma case para o protótipo, que facilita o uso do mesmo, garantindo também maior durabilidade e eficiência do uso dos sensores como o piezo elétrico.
 
@@ -1442,6 +1442,7 @@ O diagrama UML final apresentado descreve a arquitetura lógica do sistema embar
 Por fim, os fluxos representados neste diagrama UML dão suporte direto aos casos de teste descritos na Seção 3.4.5.2, especialmente aqueles relacionados à inicialização do sistema, coleta de dados, conectividade Wi-Fi, armazenamento no MicroSD, seleção de pista e sinalização de falhas.
 
 #### 3.4.5.4 Vídeos e Testes
+**Para fins de testar os casos de teste foi retirado a case do protótipo**
 
 **CT-009** - Vídeo demonstrando caso de teste: 
 
