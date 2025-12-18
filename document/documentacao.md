@@ -1493,13 +1493,19 @@ Simulação de condições extremas do ambiente veicular para garantir a integri
 &emsp; Com base na bateria de testes realizada, o protótipo demonstrou estabilidade satisfatória para a coleta de dados de Squeak & Rattle. O sistema foi capaz de recuperar-se autonomamente de falhas de conectividade (CT-003-06) e tratou corretamente erros de hardware (CT-003-07), atendendo aos requisitos de robustez. As validações confirmam que a arquitetura IoT via MQTT e a interface local estão prontas para a integração final e encapsulamento na próxima etapa.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
-
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
-
 Nesta Sprint final, o foco desta etapa foi validar o sistema como produto final, garantindo estabilidade, rastreabilidade dos fluxos de uso, clareza na modelagem UML e coerência entre hardware, software embarcado e dashboard. As principais modificações incluem a adição de uma case para o protótipo, que facilita o uso do mesmo, garantindo também maior durabilidade e eficiência do uso dos sensores como o piezo elétrico.
 
 Foram revisadas as situações de uso do sistema, atualizados os diagramas UML de sequência para refletir o comportamento final do firmware e executados testes finais de verificação funcional e robustez, comprovando o correto funcionamento do protótipo em condições reais de operação.
+
+<p align="center">
+  <img src="assets/prototipo-final.jpeg" width="auto"><br>
+  <em>Figura 1: Protótipo final</em>
+</p>
+
+<p align="center">
+  <img src="assets/ubidots-finl.jpeg" width="auto"><br>
+  <em>Figura 1: Diagrama UML do uso do sistema</em>
+</p>
 
 #### 3.4.5.1 Evidências do protótipo final
 As figuras a seguir apresentam a versão final do protótipo físico e o dashboard definitivo no Ubidots, utilizados como referência para validação do sistema.
@@ -1519,7 +1525,6 @@ As figuras a seguir apresentam a versão final do protótipo físico e o dashboa
 | **CT-009** | Validar alerta sonoro por falha de sensor | 1. Inicializar sistema sem MPU ou Piezo. | Quando o sistema for inicializado sem os sensores MPU ou Piezo conectados, o buzzer deve ser acionado para alertar o usuário de que houve uma falha de sensor. | Passou |
 | **CT-010** | Validar comportamento sem MicroSD | 1. Inicializar sistema sem cartão SD. | Sistema sinaliza falha e bloqueia salvamento local. | Passou |
 
-// FALTA FOTOS DOS CASOS DE TESTE
 Os fluxos descritos nos casos de teste CT-001 a CT-010 são representados nos diagramas de sequência UML apresentados na Seção 3.4.5.3, os quais detalham o comportamento do sistema durante a inicialização, operação normal, falhas de conectividade e interação do usuário.
 
 #### 3.4.5.3 Visão Geral do Sistema Atualizado 
@@ -1528,8 +1533,8 @@ O objetivo dessa subseção é apresentar a estrutura lógica do sistema final, 
 Evidenciado pelo seguinte diagrama:
 
 <p align="center">
-  <img src="assets/Diagrama-3.4.5.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
-  <em>Figura 1: Diagrama UML do uso do sistema</em>
+  <img src="assets/Diagrama-3.4.5.png" width="auto"><br>
+  <em>Figura 3: Diagrama UML do uso do sistema</em>
 </p>
 
 O diagrama UML final apresentado descreve a arquitetura lógica do sistema embarcado baseado no ESP32. O microcontrolador atua como elemento central, sendo responsável por inicializar os módulos, coordenar a coleta de dados e gerenciar a interação entre sensores, interface do usuário e comunicação IoT.
@@ -1545,22 +1550,23 @@ O diagrama UML final apresentado descreve a arquitetura lógica do sistema embar
 Por fim, os fluxos representados neste diagrama UML dão suporte direto aos casos de teste descritos na Seção 3.4.5.2, especialmente aqueles relacionados à inicialização do sistema, coleta de dados, conectividade Wi-Fi, armazenamento no MicroSD, seleção de pista e sinalização de falhas.
 
 #### 3.4.5.4 Vídeos e Testes
+**Para fins de testar os casos de teste foi retirado a case do protótipo**
 
-**CT-009** - Vídeo demonstrando caso de teste: 
+**CT-009** - [Clique aqui](https://youtu.be/UCAfbU6iNwI?si=8nXltcBFy-Ol8Yku) para acompanhar o vídeo demonstrativo desse teste.
 
 Diagrama:
 <p align="center">
-  <img src="assets/Diagrama-CT001.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
-  <em>Figura 2: Diagrama UML do caso de teste 9</em>
+  <img src="assets/Diagrama-CT001.png" width="auto"><br>
+  <em>Figura 4: Diagrama UML do caso de teste 9</em>
 </p>
 O diagrama de sequência representa o fluxo de inicialização do sistema quando ocorre falha na comunicação com os sensores MPU ou Piezo, resultando no acionamento do buzzer como alerta sonoro e na exibição de mensagem de erro ao usuário. <br>
 
-<br>**CT-010** - Vídeo demonstrando caso de teste:
+**CT-010** - [Clique aqui](https://youtu.be/VcCzGYhYK3o?si=33lNiYh0qXBm8wbc) para acompanhar o vídeo demonstrativo desse teste.
 
 Diagrama:
 <p align="center">
-  <img src="assets/Diagrama-CT010.png" alt="Diagrama de Sequência UML - Latência de Rede" width="auto"><br>
-  <em>Figura 2: Diagrama UML do caso de teste 10</em>
+  <img src="assets/Diagrama-CT010.png" width="auto"><br>
+  <em>Figura 5: Diagrama UML do caso de teste 10</em>
 </p>
 Este diagrama de sequência ilustra o comportamento do sistema quando o cartão MicroSD não é detectado durante a inicialização, ocasionando a sinalização de erro no display e o bloqueio do armazenamento local de dados.
 
